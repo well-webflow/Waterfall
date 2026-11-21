@@ -2,7 +2,7 @@
 function fe(e = "") {
   return e.trim().split(" ").filter((t) => !!t.trim());
 }
-function Ht(e) {
+function Vt(e) {
   Object.keys(e).forEach((t) => {
     try {
       e[t] = null;
@@ -20,11 +20,11 @@ function Se(e, t = 0) {
 function ae() {
   return Date.now();
 }
-function Ft(e) {
+function Wt(e) {
   return window.getComputedStyle(e, null);
 }
 function Ke(e, t = "x") {
-  const s = Ft(e), a = s.transform || s.webkitTransform;
+  const s = Wt(e), a = s.transform || s.webkitTransform;
   if (!a || a === "none")
     return 0;
   const n = new DOMMatrixReadOnly(a);
@@ -33,20 +33,20 @@ function Ke(e, t = "x") {
 function xe(e) {
   return typeof e == "object" && e !== null && !!e.constructor && Object.prototype.toString.call(e).slice(8, -1) === "Object";
 }
-function ke(e) {
+function $e(e) {
   if (!e || typeof e != "object")
     return !1;
   const s = e.ownerDocument?.defaultView?.HTMLElement ?? (typeof HTMLElement < "u" ? HTMLElement : void 0);
   return !!s && e instanceof s;
 }
-function Vt(e) {
+function Yt(e) {
   return typeof HTMLElement < "u" && e instanceof HTMLElement ? !0 : !!e && typeof e == "object" && (e.nodeType === 1 || e.nodeType === 11);
 }
 function se(e, ...t) {
   const s = Object(e);
   for (let a = 0; a < t.length; a += 1) {
     const n = t[a];
-    if (n == null || Vt(n))
+    if (n == null || Yt(n))
       continue;
     const i = n, u = Object.keys(Object(i));
     for (let d = 0, l = u.length; d < l; d += 1) {
@@ -80,7 +80,7 @@ function Q(e, t = "") {
   const s = [...e.children];
   return e instanceof HTMLSlotElement && s.push(...e.assignedElements()), t ? s.filter((a) => a.matches(t)) : s;
 }
-function Wt(e, t) {
+function Xt(e, t) {
   const s = [t];
   for (; s.length > 0; ) {
     const a = s.shift();
@@ -90,9 +90,9 @@ function Wt(e, t) {
   }
   return !1;
 }
-function Yt(e, t) {
+function Ut(e, t) {
   let s = t.contains(e);
-  return !s && t instanceof HTMLSlotElement && (s = [...t.assignedElements()].includes(e), s || (s = Wt(e, t))), s;
+  return !s && t instanceof HTMLSlotElement && (s = [...t.assignedElements()].includes(e), s || (s = Xt(e, t))), s;
 }
 function Ne(e) {
   try {
@@ -111,14 +111,14 @@ function ze(e) {
     left: t.left - (e.clientLeft || 0)
   };
 }
-function Xt(e, t) {
+function qt(e, t) {
   const s = [];
   let a = e.previousElementSibling;
   for (; a; )
     (!t || a.matches(t)) && s.push(a), a = a.previousElementSibling;
   return s;
 }
-function Ut(e, t) {
+function jt(e, t) {
   const s = [];
   let a = e.nextElementSibling;
   for (; a; )
@@ -153,7 +153,7 @@ function Ze(e, t, s) {
 function X(e) {
   return (Array.isArray(e) ? e : [e]).filter((t) => !!t);
 }
-function $e(e) {
+function ke(e) {
   return (t) => Math.abs(t) > 0 && e.browser && e.browser.need3dFix && Math.abs(t) % 90 === 0 ? t + 1e-3 : t;
 }
 function le(e, t = "") {
@@ -161,33 +161,33 @@ function le(e, t = "") {
   typeof s < "u" ? e.innerHTML = s.createPolicy("html", { createHTML: (a) => a }).createHTML(t) : e.innerHTML = t;
 }
 let We;
-function qt() {
+function Kt() {
   return typeof window > "u" ? { touch: !1 } : {
     touch: "ontouchstart" in window || navigator.maxTouchPoints > 0
   };
 }
-function Et() {
-  return We || (We = qt()), We;
+function yt() {
+  return We || (We = Kt()), We;
 }
 let Ye;
-function jt({ userAgent: e } = {}) {
+function Zt({ userAgent: e } = {}) {
   if (typeof window > "u")
     return { ios: !1, android: !1 };
-  const t = Et(), s = navigator.platform, a = e || navigator.userAgent, n = { ios: !1, android: !1 }, i = /(Android);?[\s/]+([\d.]+)?/.test(a), u = /(iPhone\sOS|iOS|iPod)/.test(a), d = /iPad/.test(a), l = s === "MacIntel" && t.touch && navigator.maxTouchPoints > 1, p = d || l;
+  const t = yt(), s = navigator.platform, a = e || navigator.userAgent, n = { ios: !1, android: !1 }, i = /(Android);?[\s/]+([\d.]+)?/.test(a), u = /(iPhone\sOS|iOS|iPod)/.test(a), d = /iPad/.test(a), l = s === "MacIntel" && t.touch && navigator.maxTouchPoints > 1, p = d || l;
   return i && !(s === "Win32") && (n.os = "android", n.android = !0), (p || u) && (n.os = "ios", n.ios = !0), n;
 }
-function St(e = {}) {
-  return Ye || (Ye = jt(e)), Ye;
+function bt(e = {}) {
+  return Ye || (Ye = Zt(e)), Ye;
 }
 let Xe;
-function Kt() {
+function Qt() {
   if (typeof window > "u")
     return { isSafari: !1, isWebView: !1, need3dFix: !1 };
-  const e = St(), t = navigator.userAgent, s = t.toLowerCase(), a = s.includes("safari") && !s.includes("chrome") && !s.includes("android"), n = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(t), i = a || n && e.ios;
+  const e = bt(), t = navigator.userAgent, s = t.toLowerCase(), a = s.includes("safari") && !s.includes("chrome") && !s.includes("android"), n = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(t), i = a || n && e.ios;
   return { isSafari: a, isWebView: n, need3dFix: i };
 }
-function yt() {
-  return Xe || (Xe = Kt()), Xe;
+function At() {
+  return Xe || (Xe = Qt()), Xe;
 }
 const Qe = (e, t) => {
   if (!e || e.destroyed || !e.params || !e.params.lazyPreload)
@@ -207,7 +207,7 @@ const Qe = (e, t) => {
     return;
   const s = e.slides[t].querySelector('[loading="lazy"]');
   s && s.removeAttribute("loading");
-}, bt = (e) => {
+}, _t = (e) => {
   if (!e || e.destroyed || !e.params || !e.params.lazyPreload)
     return;
   let t = e.params.lazyPreloadPrevNext;
@@ -233,7 +233,7 @@ const Qe = (e, t) => {
     for (let u = Math.max(n - t, 0); u <= Math.min(i + t, s - 1); u += 1)
       u !== n && (u > i || u < n) && Ue(e, u);
 };
-function Zt(e, t = "window", s) {
+function Jt(e, t = "window", s) {
   if (!e || t === "container" && !s)
     return;
   let a = !1;
@@ -251,23 +251,23 @@ function Zt(e, t = "window", s) {
   }
   return a || "max";
 }
-const it = (e, t) => !!(e.grid && t.grid && t.grid.rows > 1);
-function Qt() {
+const lt = (e, t) => !!(e.grid && t.grid && t.grid.rows > 1);
+function es() {
   const e = this, { realIndex: t, initialized: s, params: a, el: n } = e, i = a.breakpoints;
   if (!i || i && Object.keys(i).length === 0)
     return;
   const u = a.breakpointsBase === "window" || !a.breakpointsBase ? a.breakpointsBase : "container", d = ["window", "container"].includes(a.breakpointsBase) || !a.breakpointsBase ? e.el : document.querySelector(a.breakpointsBase), l = e.getBreakpoint(i, u, d);
   if (!l || e.currentBreakpoint === l)
     return;
-  const p = i, f = (l in p ? p[l] : void 0) || e.originalParams, T = it(e, a), o = it(e, f), r = e.params.grabCursor, h = f.grabCursor, E = a.enabled;
+  const p = i, f = (l in p ? p[l] : void 0) || e.originalParams, T = lt(e, a), o = lt(e, f), r = e.params.grabCursor, h = f.grabCursor, E = a.enabled;
   T && !o ? (n.classList.remove(`${a.containerModifierClass}grid`, `${a.containerModifierClass}grid-column`), e.emitContainerClasses()) : !T && o && (n.classList.add(`${a.containerModifierClass}grid`), (f.grid.fill && f.grid.fill === "column" || !f.grid.fill && a.grid.fill === "column") && n.classList.add(`${a.containerModifierClass}grid-column`), e.emitContainerClasses()), r && !h ? e.unsetGrabCursor() : !r && h && e.setGrabCursor();
   const S = (A, O) => A[O];
   ["navigation", "pagination", "scrollbar"].forEach((A) => {
     const O = S(f, A);
     if (typeof O > "u")
       return;
-    const C = S(a, A), k = typeof C == "object" && C !== null && C.enabled, _ = typeof O == "object" && O !== null && O.enabled, b = e[A];
-    k && !_ && b?.disable?.(), !k && _ && b?.enable?.();
+    const C = S(a, A), $ = typeof C == "object" && C !== null && C.enabled, _ = typeof O == "object" && O !== null && O.enabled, b = e[A];
+    $ && !_ && b?.disable?.(), !$ && _ && b?.enable?.();
   });
   const g = f.direction && f.direction !== a.direction, m = a.loop && (f.slidesPerView !== a.slidesPerView || g), v = a.loop;
   g && s && e.changeDirection(), se(e.params, f);
@@ -278,8 +278,8 @@ function Qt() {
     allowSlidePrev: e.params.allowSlidePrev
   }), E && !y ? e.disable() : !E && y && e.enable(), e.currentBreakpoint = l, e.emit("_beforeBreakpoint", f), s && (m ? (e.loopDestroy(), e.updateSlides(), e.loopCreate(t)) : !v && L ? (e.updateSlides(), e.loopCreate(t)) : v && !L && e.loopDestroy()), e.emit("breakpoint", f);
 }
-var Jt = { setBreakpoint: Qt, getBreakpoint: Zt };
-function es() {
+var ts = { setBreakpoint: es, getBreakpoint: Jt };
+function ss() {
   const e = this, { isLocked: t, params: s } = e, { slidesOffsetBefore: a } = s;
   if (a) {
     const n = e.slides.length - 1, i = e.slidesGrid[n] + e.slidesSizesGrid[n] + a * 2;
@@ -288,8 +288,8 @@ function es() {
     e.isLocked = e.snapGrid.length === 1;
   s.allowSlideNext === !0 && (e.allowSlideNext = !e.isLocked), s.allowSlidePrev === !0 && (e.allowSlidePrev = !e.isLocked), t && t !== e.isLocked && (e.isEnd = !1), t !== e.isLocked && e.emit(e.isLocked ? "lock" : "unlock");
 }
-var ts = { checkOverflow: es };
-function ss(e, t) {
+var as = { checkOverflow: ss };
+function ns(e, t) {
   const s = [];
   return e.forEach((a) => {
     typeof a == "object" ? Object.keys(a).forEach((n) => {
@@ -297,8 +297,8 @@ function ss(e, t) {
     }) : typeof a == "string" && s.push(t + a);
   }), s;
 }
-function as() {
-  const e = this, { classNames: t, params: s, rtl: a, el: n, device: i } = e, u = ss([
+function is() {
+  const e = this, { classNames: t, params: s, rtl: a, el: n, device: i } = e, u = ns([
     "initialized",
     s.direction,
     { "free-mode": e.params.freeMode && s.freeMode.enabled },
@@ -314,12 +314,12 @@ function as() {
   ], s.containerModifierClass);
   t.push(...u), n.classList.add(...t), e.emitContainerClasses();
 }
-function ns() {
+function rs() {
   const e = this, { el: t, classNames: s } = e;
   !t || typeof t == "string" || (t.classList.remove(...s), e.emitContainerClasses());
 }
-var is = { addClasses: as, removeClasses: ns };
-const At = {
+var ls = { addClasses: is, removeClasses: rs };
+const xt = {
   init: !0,
   direction: "horizontal",
   oneWayMovement: !1,
@@ -437,7 +437,7 @@ const At = {
   // Internals
   _emitClasses: !1
 };
-var rs = {
+var os = {
   on(e, t, s) {
     const a = this;
     if (!a.eventsListeners || a.destroyed || typeof t != "function")
@@ -498,19 +498,19 @@ var rs = {
     }), t;
   }
 };
-function ls(e) {
+function ds(e) {
   const t = this;
   t.destroyed || t.enabled && (t.allowClick || (t.params.preventClicks && e.preventDefault(), t.params.preventClicksPropagation && t.animating && (e.stopPropagation(), e.stopImmediatePropagation())));
 }
-function os() {
+function cs() {
   const e = this;
   e.destroyed || e.documentTouchHandlerProceeded || (e.documentTouchHandlerProceeded = !0, e.params.touchReleaseOnEdges && (e.el.style.touchAction = "auto"));
 }
-function ds(e) {
+function fs(e) {
   const t = this;
   t.destroyed || (Qe(t, e.target), !(e.type === "error" || t.params.cssMode || t.params.slidesPerView !== "auto" && !t.params.autoHeight) && t.update());
 }
-function cs() {
+function us() {
   const e = this, { params: t, el: s } = e;
   if (s && s.offsetWidth === 0)
     return;
@@ -534,23 +534,23 @@ function cs() {
   }
   e.allowSlidePrev = u, e.allowSlideNext = i, e.params.watchOverflow && d !== e.snapGrid && e.checkOverflow();
 }
-function _t(e) {
+function Ct(e) {
   let t, s;
   const a = e.el;
   return typeof e.params.width < "u" && e.params.width !== null ? t = e.params.width : t = a.clientWidth, typeof e.params.height < "u" && e.params.height !== null ? s = e.params.height : s = a.clientHeight, t === 0 && e.isHorizontal() || s === 0 && e.isVertical() ? null : (t = t - parseInt(ue(a, "padding-left") || "0", 10) - parseInt(ue(a, "padding-right") || "0", 10), s = s - parseInt(ue(a, "padding-top") || "0", 10) - parseInt(ue(a, "padding-bottom") || "0", 10), Number.isNaN(t) && (t = 0), Number.isNaN(s) && (s = 0), { width: t, height: s });
 }
-function xt(e) {
+function Lt(e) {
   const { params: t, el: s } = e;
   if (!t.updateOnWindowResize || !t.resizeObserver || typeof window.ResizeObserver > "u")
     return !1;
   const a = e.isHorizontal(), n = a ? s.clientWidth : s.clientHeight;
   if (n === e._clientSize)
     return !1;
-  const i = _t(e);
+  const i = Ct(e);
   return !i || (a ? i.width : i.height) !== e.size ? !0 : (e._clientSize = n, !1);
 }
-function fs() {
-  const e = this, t = e.el, s = _t(e);
+function ps() {
+  const e = this, t = e.el, s = Ct(e);
   if (!s)
     return;
   const { width: a, height: n } = s;
@@ -561,19 +561,19 @@ function fs() {
     _clientSize: e.isHorizontal() ? t.clientWidth : t.clientHeight
   });
 }
-function us() {
+function ms() {
   const e = this;
   if (e.destroyed)
     return;
   const { wrapperEl: t, rtlTranslate: s, enabled: a } = e;
-  if (!a || xt(e))
+  if (!a || Lt(e))
     return;
   e.previousTranslate = e.translate, e.isHorizontal() ? e.translate = -t.scrollLeft : e.translate = -t.scrollTop, e.translate === 0 && (e.translate = 0), e.updateActiveIndex(), e.updateSlidesClasses();
   let n;
   const i = e.maxTranslate() - e.minTranslate();
   i === 0 ? n = 0 : n = (e.translate - e.minTranslate()) / i, n !== e.progress && e.updateProgress(s ? -e.translate : e.translate), e.emit("setTranslate", e.translate, !1);
 }
-function ps(e) {
+function hs(e) {
   const t = this;
   if (t.destroyed)
     return;
@@ -638,7 +638,7 @@ function ps(e) {
     t.navigation && (a.target === t.navigation.nextEl || a.target === t.navigation.prevEl) ? a.target === t.navigation.nextEl ? t.slideTo(r + m) : t.slideTo(r) : (t.swipeDirection === "next" && t.slideTo(E !== null ? E : r + m), t.swipeDirection === "prev" && t.slideTo(S !== null ? S : r));
   }
 }
-function ms(e) {
+function gs(e) {
   const t = this;
   if (t.destroyed)
     return;
@@ -762,7 +762,7 @@ function ms(e) {
     }
   !a.followFinger || a.cssMode || ((a.freeMode && a.freeMode.enabled && t.freeMode || a.watchSlidesProgress) && (t.updateActiveIndex(), t.updateSlidesClasses()), a.freeMode && a.freeMode.enabled && t.freeMode && t.freeMode.onTouchMove(), t.updateProgress(s.currentTranslate), t.setTranslate(s.currentTranslate ?? 0));
 }
-function hs(e, t) {
+function Ts(e, t) {
   function s(a) {
     if (!a || a === document || a === window)
       return null;
@@ -776,11 +776,11 @@ function hs(e, t) {
   }
   return s(t);
 }
-function rt(e, t, s) {
+function ot(e, t, s) {
   const { params: a } = e, n = a.edgeSwipeDetection, i = a.edgeSwipeThreshold;
   return n && (s <= i || s >= window.innerWidth - i) ? n === "prevent" ? (t.preventDefault(), !0) : !1 : !0;
 }
-function gs(e) {
+function vs(e) {
   const t = this;
   if (t.destroyed)
     return;
@@ -792,7 +792,7 @@ function gs(e) {
     a.pointerId = g.pointerId;
   } else s.type === "touchstart" && s.targetTouches.length === 1 && (a.touchId = s.targetTouches[0].identifier);
   if (s.type === "touchstart") {
-    rt(t, s, s.targetTouches[0].pageX);
+    ot(t, s, s.targetTouches[0].pageX);
     return;
   }
   const { params: n, touches: i, enabled: u } = t;
@@ -800,7 +800,7 @@ function gs(e) {
     return;
   !t.animating && n.cssMode && n.loop && t.loopFix();
   let d = s.target;
-  if (n.touchEventsTarget === "wrapper" && !Yt(d, t.wrapperEl))
+  if (n.touchEventsTarget === "wrapper" && !Ut(d, t.wrapperEl))
     return;
   const l = s;
   if (typeof l.which == "number" && l.which === 3 || typeof l.button == "number" && l.button > 0 || a.isTouched && a.isMoved)
@@ -808,7 +808,7 @@ function gs(e) {
   const p = !!n.noSwipingClass && n.noSwipingClass !== "", c = s.composedPath ? s.composedPath() : s.path;
   p && s.target && s.target.shadowRoot && c && (d = c[0]);
   const f = n.noSwipingSelector ? n.noSwipingSelector : `.${n.noSwipingClass}`, T = !!(s.target && s.target.shadowRoot);
-  if (n.noSwiping && (T ? hs(f, d) : d.closest(f))) {
+  if (n.noSwiping && (T ? Ts(f, d) : d.closest(f))) {
     t.allowClick = !0;
     return;
   }
@@ -817,7 +817,7 @@ function gs(e) {
   const o = s;
   i.currentX = o.pageX, i.currentY = o.pageY;
   const r = i.currentX, h = i.currentY;
-  if (!rt(t, s, r))
+  if (!ot(t, s, r))
     return;
   Object.assign(a, {
     isTouched: !0,
@@ -831,7 +831,7 @@ function gs(e) {
   const S = E && t.allowTouchMove && n.touchStartPreventDefault;
   (n.touchStartForcePreventDefault || S) && !d.isContentEditable && s.preventDefault(), n.freeMode && n.freeMode.enabled && t.freeMode && t.animating && !n.cssMode && t.freeMode.onTouchStart(), t.emit("touchStart", s);
 }
-const Ct = (e, t) => {
+const Mt = (e, t) => {
   const { params: s, el: a, wrapperEl: n, device: i } = e, u = !!s.nested, d = t === "on" ? "addEventListener" : "removeEventListener", l = t;
   if (!a || typeof a == "string")
     return;
@@ -846,22 +846,22 @@ const Ct = (e, t) => {
     capture: u
   }), document[d]("touchend", e.onTouchEnd, { passive: !0 }), document[d]("pointerup", e.onTouchEnd, { passive: !0 }), document[d]("pointercancel", e.onTouchEnd, { passive: !0 }), document[d]("touchcancel", e.onTouchEnd, { passive: !0 }), document[d]("pointerout", e.onTouchEnd, { passive: !0 }), document[d]("pointerleave", e.onTouchEnd, { passive: !0 }), document[d]("contextmenu", e.onTouchEnd, { passive: !0 }), (s.preventClicks || s.preventClicksPropagation) && a[d]("click", e.onClick, !0), s.cssMode && n[d]("scroll", e.onScroll);
   const p = (c) => {
-    e[l](c, cs, !0);
+    e[l](c, us, !0);
   };
   s.updateOnWindowResize ? p(i.ios || i.android ? "resize orientationchange observerUpdate" : "resize observerUpdate") : p("observerUpdate"), s.lazyPreload && (a[d]("load", e.onLoad, { capture: !0 }), a[d]("error", e.onLoad, { capture: !0 }));
 };
-function Ts() {
+function Es() {
   const e = this, { params: t } = e;
-  e.onTouchStart = gs.bind(e), e.onTouchMove = ms.bind(e), e.onTouchEnd = ps.bind(e), e.onDocumentTouchStart = os.bind(e), t.cssMode && (e.onScroll = us.bind(e)), e.onClick = ls.bind(e), e.onLoad = ds.bind(e), Ct(e, "on");
+  e.onTouchStart = vs.bind(e), e.onTouchMove = gs.bind(e), e.onTouchEnd = hs.bind(e), e.onDocumentTouchStart = cs.bind(e), t.cssMode && (e.onScroll = ms.bind(e)), e.onClick = ds.bind(e), e.onLoad = fs.bind(e), Mt(e, "on");
 }
-function vs() {
-  Ct(this, "off");
+function Ss() {
+  Mt(this, "off");
 }
-var Es = {
-  attachEvents: Ts,
-  detachEvents: vs
+var ys = {
+  attachEvents: Es,
+  detachEvents: Ss
 };
-function Ss(e) {
+function bs(e) {
   const t = this;
   if (!t.params.simulateTouch || t.params.watchOverflow && t.isLocked || t.params.cssMode)
     return;
@@ -870,17 +870,17 @@ function Ss(e) {
     t.__preventObserver__ = !1;
   });
 }
-function ys() {
+function As() {
   const e = this;
   e.params.watchOverflow && e.isLocked || e.params.cssMode || (e.isElement && (e.__preventObserver__ = !0), e[e.params.touchEventsTarget === "container" ? "el" : "wrapperEl"].style.cursor = "", e.isElement && requestAnimationFrame(() => {
     e.__preventObserver__ = !1;
   }));
 }
-var bs = {
-  setGrabCursor: Ss,
-  unsetGrabCursor: ys
+var _s = {
+  setGrabCursor: bs,
+  unsetGrabCursor: As
 };
-function As(e, t) {
+function xs(e, t) {
   const s = this, { params: a, slidesEl: n } = s;
   if (!a.loop || s.virtual && s.params.virtual?.enabled)
     return;
@@ -924,7 +924,7 @@ function As(e, t) {
     initial: t
   });
 }
-function _s() {
+function Cs() {
   const e = this, { params: t, slidesEl: s } = e;
   if (!t.loop || !s || e.virtual && e.params.virtual?.enabled)
     return;
@@ -939,7 +939,7 @@ function _s() {
     s.append(n);
   }), e.recalcSlides(), e.slideTo(e.realIndex, 0);
 }
-function xs(e = {}) {
+function Ls(e = {}) {
   const { slideRealIndex: t, slideTo: s = !0, direction: a, setTranslate: n, activeSlideIndex: i, initial: u, byController: d, byMousewheel: l } = e;
   let p = i;
   const c = this;
@@ -957,15 +957,15 @@ function xs(e = {}) {
   }
   let y = h.slidesPerView;
   y === "auto" ? y = c.slidesPerViewDynamic() : (y = Math.ceil(parseFloat(String(h.slidesPerView))), v && y % 2 === 0 && (y = y + 1));
-  const L = h.slidesPerGroupAuto ? y : h.slidesPerGroup, A = (R) => (typeof R == "function" ? R.call(c) : R) || 0, O = c.slidesGrid.length > 1 ? (c.slidesGrid[c.slidesGrid.length - 1] - c.slidesGrid[0]) / (c.slidesGrid.length - 1) : c.size, C = O > 0 ? A(S) / O : 0, k = O > 0 ? A(g) / O : 0;
-  let _ = v ? Math.max(L, (E ? Math.ceil(y / 2) : 0) + Math.ceil(Math.max(C, k))) : L;
+  const L = h.slidesPerGroupAuto ? y : h.slidesPerGroup, A = (R) => (typeof R == "function" ? R.call(c) : R) || 0, O = c.slidesGrid.length > 1 ? (c.slidesGrid[c.slidesGrid.length - 1] - c.slidesGrid[0]) / (c.slidesGrid.length - 1) : c.size, C = O > 0 ? A(S) / O : 0, $ = O > 0 ? A(g) / O : 0;
+  let _ = v ? Math.max(L, (E ? Math.ceil(y / 2) : 0) + Math.ceil(Math.max(C, $))) : L;
   _ % L !== 0 && (_ += L - _ % L), _ += h.loopAdditionalSlides, c.loopedSlides = _;
   const b = c.grid && h.grid && h.grid.rows > 1;
   f.length < y + _ || c.params.effect === "cards" && f.length < y + _ * 2 ? Ne("Swiper Loop Warning: The number of slides is not enough for loop mode, it will be disabled or not function properly. You need to add more slides (or make duplicates) or lower the values of slidesPerView and slidesPerGroup parameters") : b && h.grid.fill === "row" && Ne("Swiper Loop Warning: Loop mode is not compatible with grid.fill = `row`");
   const M = [], x = [], I = b ? Math.ceil(f.length / h.grid.rows) : f.length;
   _ > (I - y) / 2 && (_ = Math.max(L, Math.floor((I - y - 1) / 2 / L) * L), c.loopedSlides = _);
-  const $ = u && I - m < y && !v;
-  let V = $ ? m : c.activeIndex;
+  const k = u && I - m < y && !v;
+  let V = k ? m : c.activeIndex;
   typeof p > "u" ? p = c.getSlideIndex(f.find((R) => R.classList.contains(h.slideActiveClass))) : V = p;
   const j = a === "next" || !a, P = a === "prev" || !a;
   let z = 0, G = 0;
@@ -982,7 +982,7 @@ function xs(e = {}) {
         M.push(I - N - 1);
     }
   } else if (q + y > I - _) {
-    G = Math.max(q - (I - _ * 2), L), $ && (G = Math.max(G, y - I + m + 1)), G = Math.max(G, Math.ceil(q + y - I));
+    G = Math.max(q - (I - _ * 2), L), k && (G = Math.max(G, y - I + m + 1)), G = Math.max(G, Math.ceil(q + y - I));
     for (let R = 0; R < G; R += 1) {
       const N = R - Math.floor(R / I) * I;
       b ? f.forEach((B, K) => {
@@ -1040,12 +1040,12 @@ function xs(e = {}) {
   }
   c.__loopFixInProgress__ = !1, c.emit("loopFix");
 }
-var Cs = {
-  loopCreate: As,
-  loopFix: xs,
-  loopDestroy: _s
+var Ms = {
+  loopCreate: xs,
+  loopFix: Ls,
+  loopDestroy: Cs
 };
-function Ls(e, t) {
+function Is(e, t) {
   return function(a = {}) {
     const n = Object.keys(a)[0], i = a[n];
     if (typeof i != "object" || i === null) {
@@ -1059,7 +1059,7 @@ function Ls(e, t) {
     typeof e[n] == "object" && !("enabled" in e[n]) && (e[n].enabled = !0), e[n] || (e[n] = { enabled: !1 }), se(t, a);
   };
 }
-const Ms = ({ swiper: e, extendParams: t, on: s }) => {
+const Ps = ({ swiper: e, extendParams: t, on: s }) => {
   const a = [], n = (d, l = {}) => {
     const p = window.MutationObserver || window.WebkitMutationObserver;
     if (!p)
@@ -1102,7 +1102,7 @@ const Ms = ({ swiper: e, extendParams: t, on: s }) => {
     observeParents: !1,
     observeSlideChildren: !1
   }), s("init", i), s("destroy", u);
-}, Is = ({ swiper: e, on: t, emit: s }) => {
+}, Rs = ({ swiper: e, on: t, emit: s }) => {
   let a = null, n = null;
   const i = () => {
     !e || e.destroyed || !e.initialized || (s("beforeResize"), s("resize"));
@@ -1136,7 +1136,7 @@ const Ms = ({ swiper: e, extendParams: t, on: s }) => {
     d(), window.removeEventListener("resize", i), window.removeEventListener("orientationchange", l);
   });
 };
-function Ps(e, t = !0, s) {
+function Os(e, t = !0, s) {
   const a = this, { enabled: n, params: i, animating: u } = a;
   if (!n || a.destroyed)
     return a;
@@ -1154,7 +1154,7 @@ function Ps(e, t = !0, s) {
   }
   return i.rewind && a.isEnd ? a.slideTo(0, e, t, s) : a.slideTo(a.activeIndex + l, e, t, s);
 }
-function Rs(e, t = !0, s) {
+function ws(e, t = !0, s) {
   const a = this, { params: n, snapGrid: i, slidesGrid: u, rtlTranslate: d, enabled: l, animating: p } = a;
   if (!l || a.destroyed)
     return a;
@@ -1191,12 +1191,12 @@ function Rs(e, t = !0, s) {
     }), !0;
   return a.slideTo(S, e, t, s);
 }
-function Os(e, t = !0, s) {
+function Ds(e, t = !0, s) {
   const a = this;
   if (!a.destroyed)
     return typeof e > "u" && (e = a.params.speed), a.slideTo(a.activeIndex, e, t, s);
 }
-function ws(e = 0, t, s = !0, a, n) {
+function Ns(e = 0, t, s = !0, a, n) {
   typeof e == "string" && (e = parseInt(e, 10));
   const i = this;
   let u = e;
@@ -1211,8 +1211,8 @@ function ws(e = 0, t, s = !0, a, n) {
   const S = -l[E];
   if (d.normalizeSlideIndex)
     for (let A = 0; A < p.length; A += 1) {
-      const O = -Math.floor(S * 100), C = Math.floor(p[A] * 100), k = Math.floor(p[A + 1] * 100);
-      typeof p[A + 1] < "u" ? O >= C && O < k - (k - C) / 2 ? u = A : O >= C && O < k && (u = A + 1) : O >= C && (u = A);
+      const O = -Math.floor(S * 100), C = Math.floor(p[A] * 100), $ = Math.floor(p[A + 1] * 100);
+      typeof p[A + 1] < "u" ? O >= C && O < $ - ($ - C) / 2 ? u = A : O >= C && O < $ && (u = A + 1) : O >= C && (u = A);
     }
   if (i.initialized && u !== f && (!i.allowSlideNext && (T ? S > i.translate && S > i.minTranslate() : S < i.translate && S < i.minTranslate()) || !i.allowSlidePrev && S > i.translate && S > i.maxTranslate() && (f || 0) !== u))
     return !1;
@@ -1223,7 +1223,7 @@ function ws(e = 0, t, s = !0, a, n) {
   if (!(m && n) && (T && -S === i.translate || !T && S === i.translate))
     return i.updateActiveIndex(u), d.autoHeight && i.updateAutoHeight(), i.updateSlidesClasses(), d.effect !== "slide" && i.setTranslate(S), g !== "reset" && (i.transitionStart(s, g), i.transitionEnd(s, g)), !1;
   if (d.cssMode) {
-    xt(i) && i.updateActiveIndex(u);
+    Lt(i) && i.updateActiveIndex(u);
     const A = i.isHorizontal(), O = T ? S : -S;
     return t === 0 ? (m && (i.wrapperEl.style.scrollSnapType = "none", i._immediateVirtual = !0), m && !i._cssModeVirtualInitialSet && (i.params.initialSlide ?? 0) > 0 ? (i._cssModeVirtualInitialSet = !0, requestAnimationFrame(() => {
       o[A ? "scrollLeft" : "scrollTop"] = O;
@@ -1234,12 +1234,12 @@ function ws(e = 0, t, s = !0, a, n) {
       behavior: "smooth"
     }), !0;
   }
-  const L = yt().isSafari;
+  const L = At().isSafari;
   return m && !n && L && i.isElement && i.virtual.update(!1, !1, u), i.setTransition(t), i.setTranslate(S), i.updateActiveIndex(u), i.updateSlidesClasses(), i.emit("beforeTransitionStart", t, a), i.transitionStart(s, g), t === 0 ? i.transitionEnd(s, g) : i.animating || (i.animating = !0, i.onSlideToWrapperTransitionEnd || (i.onSlideToWrapperTransitionEnd = function(O) {
     !i || i.destroyed || O.target === this && (i.wrapperEl.removeEventListener("transitionend", i.onSlideToWrapperTransitionEnd), i.onSlideToWrapperTransitionEnd = null, delete i.onSlideToWrapperTransitionEnd, i.transitionEnd(s, g));
   }), i.wrapperEl.addEventListener("transitionend", i.onSlideToWrapperTransitionEnd)), !0;
 }
-function Ds() {
+function zs() {
   const e = this;
   if (e.destroyed)
     return;
@@ -1258,7 +1258,7 @@ function Ds() {
   } else
     e.slideTo(u);
 }
-function Ns(e, t = !0, s, a = 0.5) {
+function $s(e, t = !0, s, a = 0.5) {
   const n = this;
   if (n.destroyed)
     return;
@@ -1274,7 +1274,7 @@ function Ns(e, t = !0, s, a = 0.5) {
   }
   return i = Math.max(i, 0), i = Math.min(i, n.slidesGrid.length - 1), n.slideTo(i, e, t, s);
 }
-function zs(e = 0, t, s = !0, a) {
+function ks(e = 0, t, s = !0, a) {
   typeof e == "string" && (e = parseInt(e, 10));
   const n = this;
   if (n.destroyed)
@@ -1319,38 +1319,38 @@ function zs(e = 0, t, s = !0, a) {
     n.slideTo(u, t, s, a);
   }), n;
 }
-var ks = {
-  slideTo: ws,
-  slideToLoop: zs,
-  slideNext: Ps,
-  slidePrev: Rs,
-  slideReset: Os,
-  slideToClosest: Ns,
-  slideToClickedSlide: Ds
+var Gs = {
+  slideTo: Ns,
+  slideToLoop: ks,
+  slideNext: Os,
+  slidePrev: ws,
+  slideReset: Ds,
+  slideToClosest: $s,
+  slideToClickedSlide: zs
 };
-function $s(e, t) {
+function Bs(e, t) {
   const s = this;
   s.params.cssMode || (s.wrapperEl.style.transitionDuration = `${e}ms`, s.wrapperEl.style.transitionDelay = e === 0 ? "0ms" : ""), s.emit("setTransition", e, t);
 }
-function Lt({ swiper: e, runCallbacks: t, direction: s, step: a }) {
+function It({ swiper: e, runCallbacks: t, direction: s, step: a }) {
   const { activeIndex: n, previousIndex: i } = e;
   let u = s;
   u || (n > i ? u = "next" : n < i ? u = "prev" : u = "reset"), e.emit(`transition${a}`), t && u === "reset" ? e.emit(`slideResetTransition${a}`) : t && n !== i && (e.emit(`slideChangeTransition${a}`), u === "next" ? e.emit(`slideNextTransition${a}`) : e.emit(`slidePrevTransition${a}`));
 }
-function Gs(e = !0, t) {
+function Hs(e = !0, t) {
   const s = this, { params: a } = s;
-  s.animating = !1, !a.cssMode && (s.setTransition(0), Lt({ swiper: s, runCallbacks: e, direction: t, step: "End" }));
+  s.animating = !1, !a.cssMode && (s.setTransition(0), It({ swiper: s, runCallbacks: e, direction: t, step: "End" }));
 }
-function Bs(e = !0, t) {
+function Fs(e = !0, t) {
   const s = this, { params: a } = s;
-  a.cssMode || (a.autoHeight && s.updateAutoHeight(), Lt({ swiper: s, runCallbacks: e, direction: t, step: "Start" }));
+  a.cssMode || (a.autoHeight && s.updateAutoHeight(), It({ swiper: s, runCallbacks: e, direction: t, step: "Start" }));
 }
-var Hs = {
-  setTransition: $s,
-  transitionStart: Bs,
-  transitionEnd: Gs
+var Vs = {
+  setTransition: Bs,
+  transitionStart: Fs,
+  transitionEnd: Hs
 };
-function Fs(e = this.isHorizontal() ? "x" : "y") {
+function Ws(e = this.isHorizontal() ? "x" : "y") {
   const t = this, { params: s, rtlTranslate: a, translate: n, wrapperEl: i } = t;
   if (s.virtualTranslate)
     return a ? -n : n;
@@ -1359,13 +1359,13 @@ function Fs(e = this.isHorizontal() ? "x" : "y") {
   let u = Ke(i, e);
   return u += t.cssOverflowAdjustment(), a && (u = -u), u || 0;
 }
-function Vs() {
+function Ys() {
   return -this.snapGrid[this.snapGrid.length - 1];
 }
-function Ws() {
+function Xs() {
   return -this.snapGrid[0];
 }
-function Ys(e, t) {
+function Us(e, t) {
   const s = this, { rtlTranslate: a, params: n, wrapperEl: i, progress: u } = s;
   let d = 0, l = 0;
   const p = 0;
@@ -1374,7 +1374,7 @@ function Ys(e, t) {
   const f = s.maxTranslate() - s.minTranslate();
   f === 0 ? c = 0 : c = (e - s.minTranslate()) / f, c !== u && s.updateProgress(e), s.emit("setTranslate", s.translate, t);
 }
-function Xs(e = 0, t = this.params.speed, s = !0, a = !0, n) {
+function qs(e = 0, t = this.params.speed, s = !0, a = !0, n) {
   const i = this, { params: u, wrapperEl: d } = i;
   if (i.animating && u.preventInteractionOnTransition)
     return !1;
@@ -1391,21 +1391,21 @@ function Xs(e = 0, t = this.params.speed, s = !0, a = !0, n) {
     !i || i.destroyed || T.target === this && (i.wrapperEl.removeEventListener("transitionend", i.onTranslateToWrapperTransitionEnd), i.onTranslateToWrapperTransitionEnd = null, delete i.onTranslateToWrapperTransitionEnd, i.animating = !1, s && i.emit("transitionEnd"));
   }), i.wrapperEl.addEventListener("transitionend", i.onTranslateToWrapperTransitionEnd))), !0;
 }
-var Us = {
-  getTranslate: Fs,
-  setTranslate: Ys,
-  minTranslate: Ws,
-  maxTranslate: Vs,
-  translateTo: Xs
+var js = {
+  getTranslate: Ws,
+  setTranslate: Us,
+  minTranslate: Xs,
+  maxTranslate: Ys,
+  translateTo: qs
 };
-function qs(e) {
+function Ks(e) {
   const { slidesGrid: t, params: s } = e, a = e.rtlTranslate ? e.translate : -e.translate;
   let n;
   for (let i = 0; i < t.length; i += 1)
     typeof t[i + 1] < "u" ? a >= t[i] && a < t[i + 1] - (t[i + 1] - t[i]) / 2 ? n = i : a >= t[i] && a < t[i + 1] && (n = i + 1) : a >= t[i] && (n = i);
   return s.normalizeSlideIndex && (n < 0 || typeof n > "u") && (n = 0), n;
 }
-function js(e) {
+function Zs(e) {
   const t = this, s = t.rtlTranslate ? t.translate : -t.translate, { snapGrid: a, params: n, activeIndex: i, realIndex: u, snapIndex: d } = t;
   let l = e, p;
   const c = (o) => {
@@ -1413,7 +1413,7 @@ function js(e) {
     let h = o - (t.virtual.slidesBefore ?? 0);
     return h < 0 && (h = r.length + h), h >= r.length && (h -= r.length), h;
   };
-  if (typeof l > "u" && (l = qs(t)), a.indexOf(s) >= 0)
+  if (typeof l > "u" && (l = Ks(t)), a.indexOf(s) >= 0)
     p = a.indexOf(s);
   else {
     const o = Math.min(n.slidesPerGroupSkip, l);
@@ -1447,9 +1447,9 @@ function js(e) {
     realIndex: T,
     previousIndex: i,
     activeIndex: l
-  }), t.initialized && bt(t), !t.__loopFixInProgress__ && (t.emit("activeIndexChange"), t.emit("snapIndexChange"), (t.initialized || t.params.runCallbacksOnInit) && ((t.__lastEmittedRealIndex__ ?? u) !== T && t.emit("realIndexChange"), t.emit("slideChange")), t.__lastEmittedRealIndex__ = T);
+  }), t.initialized && _t(t), !t.__loopFixInProgress__ && (t.emit("activeIndexChange"), t.emit("snapIndexChange"), (t.initialized || t.params.runCallbacksOnInit) && ((t.__lastEmittedRealIndex__ ?? u) !== T && t.emit("realIndexChange"), t.emit("slideChange")), t.__lastEmittedRealIndex__ = T);
 }
-function Ks(e) {
+function Qs(e) {
   const t = this, s = [], a = t.virtual && t.params.virtual?.enabled;
   let n = 0, i;
   typeof e == "number" ? t.setTransition(e) : e === !0 && t.setTransition(t.params.speed);
@@ -1478,7 +1478,7 @@ function Ks(e) {
     }
   (n || n === 0) && (t.wrapperEl.style.height = `${n}px`);
 }
-function Zs(e, t) {
+function Js(e, t) {
   const s = this, a = s.params;
   let n = e.closest(`.${a.slideClass}, swiper-slide`);
   !n && s.isElement && t && t.length > 1 && t.includes(e) && [...t.slice(t.indexOf(e) + 1, t.length)].forEach((d) => {
@@ -1500,7 +1500,7 @@ function Zs(e, t) {
   }
   a.slideToClickedSlide && s.clickedIndex !== void 0 && s.clickedIndex !== s.activeIndex && s.slideToClickedSlide();
 }
-function Qs(e) {
+function ea(e) {
   const t = this;
   if (typeof e > "u") {
     const c = t.rtlTranslate ? -1 : 1;
@@ -1527,7 +1527,7 @@ function Qs(e) {
     isEnd: u
   }), (s.watchSlidesProgress || s.centeredSlides && s.autoHeight) && t.updateSlidesProgress(e), i && !l && t.emit("reachBeginning toEdge"), u && !p && t.emit("reachEnd toEdge"), (l && !i || p && !u) && t.emit("fromEdge"), t.emit("progress", n);
 }
-function Js() {
+function ta() {
   const e = this;
   function t(_, b) {
     return parseFloat(_.getPropertyValue(e.getDirectionLabel(b)) || "0");
@@ -1544,7 +1544,7 @@ function Js() {
   const O = s.grid && s.grid.rows > 1 && e.grid;
   O ? e.grid.initSlides(p) : e.grid && e.grid.unsetSlides();
   let C = 0;
-  const k = s.slidesPerView === "auto" && s.breakpoints && Object.keys(s.breakpoints).filter((_) => typeof s.breakpoints[_]?.slidesPerView < "u").length > 0;
+  const $ = s.slidesPerView === "auto" && s.breakpoints && Object.keys(s.breakpoints).filter((_) => typeof s.breakpoints[_]?.slidesPerView < "u").length > 0;
   for (let _ = 0; _ < c; _ += 1) {
     C = 0;
     const b = p[_];
@@ -1552,17 +1552,17 @@ function Js() {
       if (d && s.slidesPerView === "auto")
         s.virtual?.slidesPerViewAutoSlideSize && (C = s.virtual.slidesPerViewAutoSlideSize), C && b && (s.roundLengths && (C = Math.floor(C)), b.style[e.getDirectionLabel("width")] = `${C}px`);
       else if (s.slidesPerView === "auto") {
-        k && (b.style[e.getDirectionLabel("width")] = "");
+        $ && (b.style[e.getDirectionLabel("width")] = "");
         const M = getComputedStyle(b), x = b.style.transform, I = b.style.webkitTransform;
         if (x && (b.style.transform = "none"), I && (b.style.webkitTransform = "none"), s.roundLengths)
           C = e.isHorizontal() ? Ze(b, "width") : Ze(b, "height");
         else {
-          const $ = t(M, "width"), V = t(M, "padding-left"), j = t(M, "padding-right"), P = t(M, "margin-left"), z = t(M, "margin-right"), G = M.getPropertyValue("box-sizing");
+          const k = t(M, "width"), V = t(M, "padding-left"), j = t(M, "padding-right"), P = t(M, "margin-left"), z = t(M, "margin-right"), G = M.getPropertyValue("box-sizing");
           if (G && G === "border-box")
-            C = $ + P + z;
+            C = k + P + z;
           else {
-            const { clientWidth: F, offsetWidth: q } = b;
-            C = $ + V + j + P + z + (q - F);
+            const { clientWidth: H, offsetWidth: q } = b;
+            C = k + V + j + P + z + (q - H);
           }
         }
         x && (b.style.transform = x), I && (b.style.webkitTransform = I), s.roundLengths && (C = Math.floor(C));
@@ -1578,8 +1578,8 @@ function Js() {
       let I;
       if (s.slidesPerView === "auto") {
         I = 1;
-        let $ = 0;
-        for (let V = o.length - 1; V >= 0 && ($ += o[V] + (V < o.length - 1 ? v : 0), $ <= m); V -= 1)
+        let k = 0;
+        for (let V = o.length - 1; V >= 0 && (k += o[V] + (V < o.length - 1 ? v : 0), k <= m); V -= 1)
           I = o.length - V;
       } else
         I = Math.floor(s.slidesPerView);
@@ -1587,17 +1587,17 @@ function Js() {
     }
     const x = [];
     for (let I = 0; I < f.length; I += 1) {
-      let $ = f[I];
-      s.roundLengths && ($ = Math.floor($)), b ? I <= M && x.push($) : f[I] <= e.virtualSize - m && x.push($);
+      let k = f[I];
+      s.roundLengths && (k = Math.floor(k)), b ? I <= M && x.push(k) : f[I] <= e.virtualSize - m && x.push(k);
     }
     f = x, Math.floor(e.virtualSize - m) - Math.floor(f[f.length - 1]) > 1 && (b || f.push(e.virtualSize - m));
   }
   if (d && s.loop) {
     const _ = o[0] + v, b = e.virtual.slidesBefore ?? 0, M = e.virtual.slidesAfter ?? 0, x = b + M;
     if (s.slidesPerGroup > 1) {
-      const I = Math.ceil(x / s.slidesPerGroup), $ = _ * s.slidesPerGroup;
+      const I = Math.ceil(x / s.slidesPerGroup), k = _ * s.slidesPerGroup;
       for (let V = 0; V < I; V += 1)
-        f.push(f[f.length - 1] + $);
+        f.push(f[f.length - 1] + k);
     }
     for (let I = 0; I < x; I += 1)
       s.slidesPerGroup === 1 && f.push(f[f.length - 1] + _), T.push(T[T.length - 1] + _), e.virtualSize += _;
@@ -1647,7 +1647,7 @@ function Js() {
 const qe = (e, t, s) => {
   t && !e.classList.contains(s) ? e.classList.add(s) : !t && e.classList.contains(s) && e.classList.remove(s);
 };
-function ea() {
+function sa() {
   const e = this, { slides: t, params: s, slidesEl: a, activeIndex: n } = e, i = !!(e.virtual && s.virtual?.enabled), u = e.grid && s.grid && s.grid.rows > 1, d = (f) => Q(a, `.${s.slideClass}${f}, swiper-slide${f}`)[0];
   let l, p, c;
   if (i)
@@ -1658,19 +1658,19 @@ function ea() {
     } else
       l = d(`[data-swiper-slide-index="${n}"]`);
   else u ? (l = t.find((f) => f.column === n), c = t.find((f) => f.column === n + 1), p = t.find((f) => f.column === n - 1)) : l = t[n];
-  l && (u || (c = Ut(l, `.${s.slideClass}, swiper-slide`)[0], s.loop && !c && (c = t[0]), p = Xt(l, `.${s.slideClass}, swiper-slide`)[0], s.loop && !p === 0 && (p = t[t.length - 1]))), t.forEach((f) => {
+  l && (u || (c = jt(l, `.${s.slideClass}, swiper-slide`)[0], s.loop && !c && (c = t[0]), p = qt(l, `.${s.slideClass}, swiper-slide`)[0], s.loop && !p === 0 && (p = t[t.length - 1]))), t.forEach((f) => {
     qe(f, f === l, s.slideActiveClass), qe(f, f === c, s.slideNextClass), qe(f, f === p, s.slidePrevClass);
   }), e.emitSlidesClasses();
 }
-function ta() {
+function aa() {
   const e = this, t = e.slides, s = e.isElement ? e.isHorizontal() ? e.wrapperEl.offsetLeft : e.wrapperEl.offsetTop : 0;
   for (let a = 0; a < t.length; a += 1)
     t[a].swiperSlideOffset = (e.isHorizontal() ? t[a].offsetLeft : t[a].offsetTop) - s - e.cssOverflowAdjustment();
 }
-const lt = (e, t, s) => {
+const dt = (e, t, s) => {
   t && !e.classList.contains(s) ? e.classList.add(s) : !t && e.classList.contains(s) && e.classList.remove(s);
 };
-function sa(e = this && this.translate || 0) {
+function na(e = this && this.translate || 0) {
   const t = this, s = t.params, { slides: a, rtlTranslate: n, snapGrid: i } = t;
   if (a.length === 0)
     return;
@@ -1684,32 +1684,32 @@ function sa(e = this && this.translate || 0) {
     let c = p.swiperSlideOffset ?? 0;
     s.cssMode && s.centeredSlides && (c -= a[0].swiperSlideOffset ?? 0);
     const f = p.swiperSlideSize ?? 0, T = (u + (s.centeredSlides ? t.minTranslate() : 0) - c) / (f + d), o = (u - i[0] + (s.centeredSlides ? t.minTranslate() : 0) - c) / (f + d), r = -(u - c), h = r + t.slidesSizesGrid[l], E = r >= 0 && r <= t.size - t.slidesSizesGrid[l], S = r >= 0 && r < t.size - 1 || h > 1 && h <= t.size || r <= 0 && h >= t.size;
-    S && (t.visibleSlides.push(p), t.visibleSlidesIndexes.push(l)), lt(p, S, s.slideVisibleClass), lt(p, E, s.slideFullyVisibleClass), p.progress = n ? -T : T, p.originalProgress = n ? -o : o;
+    S && (t.visibleSlides.push(p), t.visibleSlidesIndexes.push(l)), dt(p, S, s.slideVisibleClass), dt(p, E, s.slideFullyVisibleClass), p.progress = n ? -T : T, p.originalProgress = n ? -o : o;
   }
 }
-var aa = {
-  updateSize: fs,
-  updateSlides: Js,
-  updateAutoHeight: Ks,
-  updateSlidesOffset: ta,
-  updateSlidesProgress: sa,
-  updateProgress: Qs,
-  updateSlidesClasses: ea,
-  updateActiveIndex: js,
-  updateClickedSlide: Zs
+var ia = {
+  updateSize: ps,
+  updateSlides: ta,
+  updateAutoHeight: Qs,
+  updateSlidesOffset: aa,
+  updateSlidesProgress: na,
+  updateProgress: ea,
+  updateSlidesClasses: sa,
+  updateActiveIndex: Zs,
+  updateClickedSlide: Js
 };
-const na = {
-  eventsEmitter: rs,
-  update: aa,
-  translate: Us,
-  transition: Hs,
-  slide: ks,
-  loop: Cs,
-  grabCursor: bs,
-  events: Es,
-  breakpoints: Jt,
-  checkOverflow: ts,
-  classes: is
+const ra = {
+  eventsEmitter: os,
+  update: ia,
+  translate: js,
+  transition: Vs,
+  slide: Gs,
+  loop: Ms,
+  grabCursor: _s,
+  events: ys,
+  breakpoints: ts,
+  checkOverflow: as,
+  classes: ls
 }, Je = {};
 class te {
   static extendedDefaults;
@@ -1724,7 +1724,7 @@ class te {
       }), d;
     }
     const n = this;
-    n.__swiper__ = !0, n.support = Et(), n.device = St({ userAgent: a.userAgent ?? void 0 }), n.browser = yt(), n.eventsListeners = {}, n.eventsAnyListeners = [], n.modules = [...n.__modules__ || []], a.modules && Array.isArray(a.modules) && a.modules.forEach((d) => {
+    n.__swiper__ = !0, n.support = yt(), n.device = bt({ userAgent: a.userAgent ?? void 0 }), n.browser = At(), n.eventsListeners = {}, n.eventsAnyListeners = [], n.modules = [...n.__modules__ || []], a.modules && Array.isArray(a.modules) && a.modules.forEach((d) => {
       const l = d;
       typeof l == "function" && n.modules.indexOf(l) < 0 && n.modules.push(l);
     });
@@ -1733,14 +1733,14 @@ class te {
       d({
         params: a,
         swiper: n,
-        extendParams: Ls(a, i),
+        extendParams: Is(a, i),
         on: n.on.bind(n),
         once: n.once.bind(n),
         off: n.off.bind(n),
         emit: n.emit.bind(n)
       });
     });
-    const u = se({}, At, i);
+    const u = se({}, xt, i);
     if (n.params = se({}, u, Je, a), n.originalParams = se({}, n.params), n.passedParams = se({}, a), n.params && n.params.on) {
       const d = n.params.on;
       Object.keys(d).forEach((l) => {
@@ -1989,7 +1989,7 @@ class te {
       return !1;
     const a = t ?? s.params.el;
     let n = null;
-    if (typeof a == "string" ? n = document.querySelector(a) : ke(a) && (n = a), !n)
+    if (typeof a == "string" ? n = document.querySelector(a) : $e(a) && (n = a), !n)
       return !1;
     n.swiper = s;
     const i = n.parentNode;
@@ -2027,7 +2027,7 @@ class te {
         i.complete && Qe(s, i);
       });
     }
-    return s.initialized = !0, bt(s), s.emit("init"), s.emit("afterInit"), s;
+    return s.initialized = !0, _t(s), s.emit("init"), s.emit("afterInit"), s;
   }
   /**
    * Destroy slider instance and detach all events listeners
@@ -2042,7 +2042,7 @@ class te {
       l.classList.remove(n.slideVisibleClass, n.slideFullyVisibleClass, n.slideActiveClass, n.slideNextClass, n.slidePrevClass), l.removeAttribute("style"), l.removeAttribute("data-swiper-slide-index");
     })), a.emit("destroy"), Object.keys(a.eventsListeners).forEach((l) => {
       a.off(l);
-    }), t !== !1 && (a.el && typeof a.el != "string" && (a.el.swiper = null), Ht(a)), a.destroyed = !0), null;
+    }), t !== !1 && (a.el && typeof a.el != "string" && (a.el.swiper = null), Vt(a)), a.destroyed = !0), null;
   }
   static extendDefaults(t) {
     se(Je, t);
@@ -2063,18 +2063,18 @@ Object.defineProperty(te, "extendedDefaults", {
 });
 Object.defineProperty(te, "defaults", {
   get() {
-    return At;
+    return xt;
   }
 });
-const ot = na, ia = te.prototype;
-Object.keys(ot).forEach((e) => {
-  const t = ot[e];
+const ct = ra, la = te.prototype;
+Object.keys(ct).forEach((e) => {
+  const t = ct[e];
   Object.keys(t).forEach((s) => {
-    ia[s] = t[s];
+    la[s] = t[s];
   });
 });
-te.use([Is, Ms]);
-const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+te.use([Rs, Ps]);
+const oa = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   t({
     virtual: {
       enabled: !1,
@@ -2124,30 +2124,30 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
     const { slidesPerGroup: S, centeredSlides: g, slidesPerView: m, loop: v, initialSlide: y } = e.params;
     if (h && !v && (y ?? 0) > 0)
       return;
-    const { addSlidesBefore: L, addSlidesAfter: A, slidesPerViewAutoSlideSize: O } = i(), { from: C, to: k, slides: _, slidesGrid: b, offset: M } = e.virtual;
+    const { addSlidesBefore: L, addSlidesAfter: A, slidesPerViewAutoSlideSize: O } = i(), { from: C, to: $, slides: _, slidesGrid: b, offset: M } = e.virtual;
     e.params.cssMode || e.updateActiveIndex();
     const x = typeof E > "u" ? e.activeIndex || 0 : E;
     let I;
     e.rtlTranslate ? I = "right" : I = e.isHorizontal() ? "left" : "top";
-    let $;
+    let k;
     if (m === "auto")
       if (O) {
         let W = e.size;
-        W || (W = e.isHorizontal() ? e.el.getBoundingClientRect().width : e.el.getBoundingClientRect().height), $ = Math.max(1, Math.ceil(W / O));
+        W || (W = e.isHorizontal() ? e.el.getBoundingClientRect().width : e.el.getBoundingClientRect().height), k = Math.max(1, Math.ceil(W / O));
       } else
-        $ = 1;
+        k = 1;
     else
-      $ = m ?? 1;
+      k = m ?? 1;
     const V = S ?? 1;
     let j, P;
-    g ? (j = Math.floor($ / 2) + V + A, P = Math.floor($ / 2) + V + L) : (j = $ + (V - 1) + A, P = (v ? $ : V) + L);
+    g ? (j = Math.floor(k / 2) + V + A, P = Math.floor(k / 2) + V + L) : (j = k + (V - 1) + A, P = (v ? k : V) + L);
     let z = x - P, G = x + j;
     v || (z = Math.max(z, 0), G = Math.min(G, _.length - 1));
-    let F = (e.slidesGrid[z] || 0) - (e.slidesGrid[0] || 0);
-    v && x >= P ? (z -= P, g || (F += e.slidesGrid[0])) : v && x < P && (z = -P, g && (F += e.slidesGrid[0])), Object.assign(e.virtual, {
+    let H = (e.slidesGrid[z] || 0) - (e.slidesGrid[0] || 0);
+    v && x >= P ? (z -= P, g || (H += e.slidesGrid[0])) : v && x < P && (z = -P, g && (H += e.slidesGrid[0])), Object.assign(e.virtual, {
       from: z,
       to: G,
-      offset: F,
+      offset: H,
       slidesGrid: e.slidesGrid,
       slidesBefore: P,
       slidesAfter: j
@@ -2155,9 +2155,9 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
     function q() {
       e.updateSlides(), e.updateProgress(), e.updateSlidesClasses(), a("virtualUpdate");
     }
-    if (C === z && k === G && !r) {
-      e.slidesGrid !== b && F !== M && e.slides.forEach((W) => {
-        W.style.setProperty(I, `${F - Math.abs(e.cssOverflowAdjustment())}px`);
+    if (C === z && $ === G && !r) {
+      e.slidesGrid !== b && H !== M && e.slides.forEach((W) => {
+        W.style.setProperty(I, `${H - Math.abs(e.cssOverflowAdjustment())}px`);
       }), e.updateProgress(), a("virtualUpdate");
       return;
     }
@@ -2167,7 +2167,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
       for (let U = z; U <= G; U += 1)
         W.push(_[U]);
       w.renderExternal.call(e, {
-        offset: F,
+        offset: H,
         from: z,
         to: G,
         slides: W
@@ -2183,18 +2183,18 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
         W.remove();
       });
     else
-      for (let W = C; W <= k; W += 1)
+      for (let W = C; W <= $; W += 1)
         if (W < z || W > G) {
           const U = B(W);
           e.slides.filter((J) => J.matches(`.${e.params.slideClass}[data-swiper-slide-index="${U}"], swiper-slide[data-swiper-slide-index="${U}"]`)).forEach((J) => {
             J.remove();
           });
         }
-    const K = v ? -_.length : 0, ie = v ? _.length * 2 : _.length;
-    for (let W = K; W < ie; W += 1)
+    const K = v ? -_.length : 0, re = v ? _.length * 2 : _.length;
+    for (let W = K; W < re; W += 1)
       if (W >= z && W <= G) {
         const U = B(W);
-        typeof k > "u" || r ? N.push(U) : (W > k && N.push(U), W < C && R.push(U));
+        typeof $ > "u" || r ? N.push(U) : (W > $ && N.push(U), W < C && R.push(U));
       }
     if (N.forEach((W) => {
       e.slidesEl.append(l(_[W], W));
@@ -2208,7 +2208,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
         e.slidesEl.prepend(l(_[W], W));
       });
     Q(e.slidesEl, ".swiper-slide, swiper-slide").forEach((W) => {
-      W.style.setProperty(I, `${F - Math.abs(e.cssOverflowAdjustment())}px`);
+      W.style.setProperty(I, `${H - Math.abs(e.cssOverflowAdjustment())}px`);
     }), q();
   }
   function c(r) {
@@ -2286,7 +2286,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
     removeAllSlides: o,
     update: p
   });
-}, la = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+}, da = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   t({
     keyboard: {
       enabled: !1,
@@ -2313,7 +2313,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
       let L = !1;
       if (me(e.el, `.${e.params.slideClass}, swiper-slide`).length > 0 && me(e.el, `.${e.params.slideActiveClass}`).length === 0)
         return;
-      const A = e.el, O = A.clientWidth, C = A.clientHeight, k = window.innerWidth, _ = window.innerHeight, b = ze(A);
+      const A = e.el, O = A.clientWidth, C = A.clientHeight, $ = window.innerWidth, _ = window.innerHeight, b = ze(A);
       p && (b.left -= A.scrollLeft);
       const M = [
         [b.left, b.top],
@@ -2323,7 +2323,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
       ];
       for (let x = 0; x < M.length; x += 1) {
         const I = M[x];
-        if (I[0] >= 0 && I[0] <= k && I[1] >= 0 && I[1] <= _) {
+        if (I[0] >= 0 && I[0] <= $ && I[1] >= 0 && I[1] <= _) {
           if (I[0] === 0 && I[1] === 0)
             continue;
           L = !0;
@@ -2350,7 +2350,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   }), s("destroy", () => {
     e.keyboard.enabled && d();
   });
-}, oa = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+}, ca = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   t({
     mousewheel: {
       enabled: !1,
@@ -2371,11 +2371,11 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   }
   function c(m) {
     const A = m;
-    let O = 0, C = 0, k = 0, _ = 0;
-    return A.detail !== void 0 && (C = A.detail), A.wheelDelta !== void 0 && (C = -A.wheelDelta / 120), A.wheelDeltaY !== void 0 && (C = -A.wheelDeltaY / 120), A.wheelDeltaX !== void 0 && (O = -A.wheelDeltaX / 120), A.axis !== void 0 && A.HORIZONTAL_AXIS !== void 0 && A.axis === A.HORIZONTAL_AXIS && (O = C, C = 0), k = O * 10, _ = C * 10, A.deltaY !== void 0 && (_ = A.deltaY), A.deltaX !== void 0 && (k = A.deltaX), A.shiftKey && !k && (k = _, _ = 0), (k || _) && A.deltaMode && (A.deltaMode === 1 ? (k *= 40, _ *= 40) : (k *= 800, _ *= 800)), k && !O && (O = k < 1 ? -1 : 1), _ && !C && (C = _ < 1 ? -1 : 1), {
+    let O = 0, C = 0, $ = 0, _ = 0;
+    return A.detail !== void 0 && (C = A.detail), A.wheelDelta !== void 0 && (C = -A.wheelDelta / 120), A.wheelDeltaY !== void 0 && (C = -A.wheelDeltaY / 120), A.wheelDeltaX !== void 0 && (O = -A.wheelDeltaX / 120), A.axis !== void 0 && A.HORIZONTAL_AXIS !== void 0 && A.axis === A.HORIZONTAL_AXIS && (O = C, C = 0), $ = O * 10, _ = C * 10, A.deltaY !== void 0 && (_ = A.deltaY), A.deltaX !== void 0 && ($ = A.deltaX), A.shiftKey && !$ && ($ = _, _ = 0), ($ || _) && A.deltaMode && (A.deltaMode === 1 ? ($ *= 40, _ *= 40) : ($ *= 800, _ *= 800)), $ && !O && (O = $ < 1 ? -1 : 1), _ && !C && (C = _ < 1 ? -1 : 1), {
       spinX: O,
       spinY: C,
-      pixelX: k,
+      pixelX: $,
       pixelY: _
     };
   }
@@ -2412,11 +2412,11 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
     if (!d && !O && !L.releaseOnEdges)
       return !0;
     let C = 0;
-    const k = e.rtlTranslate ? -1 : 1, _ = c(v);
+    const $ = e.rtlTranslate ? -1 : 1, _ = c(v);
     if (L.forceToAxis)
       if (e.isHorizontal())
         if (Math.abs(_.pixelX) > Math.abs(_.pixelY))
-          C = -_.pixelX * k;
+          C = -_.pixelX * $;
         else
           return !0;
       else if (Math.abs(_.pixelY) > Math.abs(_.pixelX))
@@ -2424,7 +2424,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
       else
         return !0;
     else
-      C = Math.abs(_.pixelX) > Math.abs(_.pixelY) ? -_.pixelX * k : -_.pixelY;
+      C = Math.abs(_.pixelX) > Math.abs(_.pixelY) ? -_.pixelX * $ : -_.pixelY;
     if (C === 0)
       return !0;
     L.invert && (C = -C);
@@ -2450,9 +2450,9 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
       }, I = u && x.time < u.time + 500 && x.delta <= u.delta && x.direction === u.direction;
       if (!I) {
         u = void 0;
-        let $ = e.getTranslate() + C * (L.sensitivity ?? 1);
+        let k = e.getTranslate() + C * (L.sensitivity ?? 1);
         const V = e.isBeginning, j = e.isEnd;
-        if ($ >= e.minTranslate() && ($ = e.minTranslate()), $ <= e.maxTranslate() && ($ = e.maxTranslate()), e.setTransition(0), e.setTranslate($), e.updateProgress(), e.updateActiveIndex(), e.updateSlidesClasses(), (!V && e.isBeginning || !j && e.isEnd) && e.updateSlidesClasses(), e.params.loop && e.loopFix({
+        if (k >= e.minTranslate() && (k = e.minTranslate()), k <= e.maxTranslate() && (k = e.maxTranslate()), e.setTransition(0), e.setTranslate(k), e.updateProgress(), e.updateActiveIndex(), e.updateSlidesClasses(), (!V && e.isBeginning || !j && e.isEnd) && e.updateSlidesClasses(), e.params.loop && e.loopFix({
           direction: x.direction < 0 ? "next" : "prev",
           byMousewheel: !0
         }), M?.sticky) {
@@ -2461,21 +2461,21 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
           if (l.push(x), z && (x.delta > z.delta || x.direction !== z.direction))
             l.splice(0);
           else if (l.length >= 15 && G && x.time - G.time < 500 && G.delta - x.delta >= 1 && x.delta <= 6) {
-            const F = C > 0 ? 0.8 : 0.2;
+            const H = C > 0 ? 0.8 : 0.2;
             u = x, l.splice(0), n = Se(() => {
-              e.destroyed || !e.params || e.slideToClosest(e.params.speed, !0, void 0, F);
+              e.destroyed || !e.params || e.slideToClosest(e.params.speed, !0, void 0, H);
             }, 0);
           }
           n || (n = Se(() => {
             if (e.destroyed || !e.params)
               return;
-            const F = 0.5;
-            u = x, l.splice(0), e.slideToClosest(e.params.speed, !0, void 0, F);
+            const H = 0.5;
+            u = x, l.splice(0), e.slideToClosest(e.params.speed, !0, void 0, H);
           }, 500));
         }
         I || a("scroll", v);
         const P = e.params.autoplay;
-        if (e.params.autoplay && P?.disableOnInteraction && e.autoplay.stop(), L.releaseOnEdges && ($ === e.minTranslate() || $ === e.maxTranslate()))
+        if (e.params.autoplay && P?.disableOnInteraction && e.autoplay.stop(), L.releaseOnEdges && (k === e.minTranslate() || k === e.maxTranslate()))
           return !0;
       }
     }
@@ -2503,7 +2503,7 @@ const ra = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
     e.params.cssMode && S(), e.mousewheel.enabled && g();
   });
 };
-function st(e, t, s, a) {
+function nt(e, t, s, a) {
   const n = s ?? {}, i = t ?? {};
   return e.params.createElements && Object.keys(a).forEach((u) => {
     if (!n[u] && n.auto === !0) {
@@ -2512,7 +2512,7 @@ function st(e, t, s, a) {
     }
   }), n;
 }
-const dt = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="0 0.28 11 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.38296 20.0762C0.111788 19.805 0.111788 19.3654 0.38296 19.0942L9.19758 10.2796L0.38296 1.46497C0.111788 1.19379 0.111788 0.754138 0.38296 0.482966C0.654131 0.211794 1.09379 0.211794 1.36496 0.482966L10.4341 9.55214C10.8359 9.9539 10.8359 10.6053 10.4341 11.007L1.36496 20.0762C1.09379 20.3474 0.654131 20.3474 0.38296 20.0762Z" fill="currentColor"/></svg>', da = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+const ft = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="0 0.28 11 20" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.38296 20.0762C0.111788 19.805 0.111788 19.3654 0.38296 19.0942L9.19758 10.2796L0.38296 1.46497C0.111788 1.19379 0.111788 0.754138 0.38296 0.482966C0.654131 0.211794 1.09379 0.211794 1.36496 0.482966L10.4341 9.55214C10.8359 9.9539 10.8359 10.6053 10.4341 11.007L1.36496 20.0762C1.09379 20.3474 0.654131 20.3474 0.38296 20.0762Z" fill="currentColor"/></svg>', fa = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   t({
     navigation: {
       nextEl: null,
@@ -2527,7 +2527,7 @@ const dt = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="
   }), e.navigation = {
     nextEl: null,
     prevEl: null,
-    arrowSvg: dt
+    arrowSvg: ft
   };
   function n() {
     return e.params.navigation;
@@ -2557,7 +2557,7 @@ const dt = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="
     r.preventDefault(), !(e.isEnd && !e.params.loop && !e.params.rewind) && (e.slideNext(), a("navigationNext"));
   }
   function c() {
-    e.params.navigation = st(e, e.originalParams.navigation, e.params.navigation, {
+    e.params.navigation = nt(e, e.originalParams.navigation, e.params.navigation, {
       nextEl: "swiper-button-next",
       prevEl: "swiper-button-prev"
     });
@@ -2573,7 +2573,7 @@ const dt = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="
       if (v) {
         if (r.addIcons && v.matches(".swiper-button-next,.swiper-button-prev") && !v.querySelector("svg")) {
           const L = document.createElement("div");
-          le(L, dt);
+          le(L, ft);
           const A = L.querySelector("svg");
           A && v.appendChild(A), L.remove();
         }
@@ -2634,12 +2634,12 @@ const dt = '<svg class="swiper-navigation-icon" width="11" height="20" viewBox="
 function de(e = "") {
   return `.${e.trim().replace(/([.:!+/()[\]#>~*^$|=,'"@{}\\])/g, "\\$1").replace(/ /g, ".")}`;
 }
-const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.params.freeMode?.enabled, ct = (e) => {
-  if (ca(e))
+const ua = (e) => !!e.virtual && !!e.params.virtual?.enabled, pa = (e) => !!e.params.freeMode?.enabled, ut = (e) => {
+  if (ua(e))
     return e.virtual.slides.length;
   const t = e.params.grid?.rows;
   return e.grid && t && t > 1 ? e.slides.length / Math.ceil(t) : e.slides.length;
-}, ua = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+}, ma = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   const n = "swiper-pagination";
   t({
     pagination: {
@@ -2716,16 +2716,16 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
       return;
     const v = X(e.pagination.el);
     let y, L;
-    const A = ct(e), O = e.params.loop ? Math.ceil(A / (e.params.slidesPerGroup ?? 1)) : e.snapGrid.length;
+    const A = ut(e), O = e.params.loop ? Math.ceil(A / (e.params.slidesPerGroup ?? 1)) : e.snapGrid.length;
     if (e.params.loop ? (L = e.previousRealIndex || 0, y = (e.params.slidesPerGroup ?? 1) > 1 ? Math.floor(e.realIndex / (e.params.slidesPerGroup ?? 1)) : e.realIndex) : typeof e.snapIndex < "u" ? (y = e.snapIndex, L = e.previousSnapIndex) : (L = e.previousIndex || 0, y = e.activeIndex || 0), m.type === "bullets" && e.pagination.bullets && e.pagination.bullets.length > 0) {
       const C = e.pagination.bullets;
-      let k = 0, _ = 0, b = 0;
+      let $ = 0, _ = 0, b = 0;
       if (m.dynamicBullets) {
         i = Ze(C[0], e.isHorizontal() ? "width" : "height");
         const M = e.isHorizontal() ? "width" : "height";
         v.forEach((x) => {
           x.style[M] = `${(i ?? 0) * (m.dynamicMainBullets + 4)}px`;
-        }), m.dynamicMainBullets > 1 && L !== void 0 && (u += y - (L || 0), u > m.dynamicMainBullets - 1 ? u = m.dynamicMainBullets - 1 : u < 0 && (u = 0)), k = Math.max(y - u, 0), _ = k + (Math.min(C.length, m.dynamicMainBullets) - 1), b = (_ + k) / 2;
+        }), m.dynamicMainBullets > 1 && L !== void 0 && (u += y - (L || 0), u > m.dynamicMainBullets - 1 ? u = m.dynamicMainBullets - 1 : u < 0 && (u = 0)), $ = Math.max(y - u, 0), _ = $ + (Math.min(C.length, m.dynamicMainBullets) - 1), b = (_ + $) / 2;
       }
       if (C.forEach((M) => {
         const x = [
@@ -2740,27 +2740,27 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
       }), v.length > 1)
         C.forEach((M) => {
           const x = Le(M);
-          x === y ? M.classList.add(...m.bulletActiveClass.split(" ")) : e.isElement && M.setAttribute("part", "bullet"), m.dynamicBullets && x !== void 0 && (x >= k && x <= _ && M.classList.add(...`${m.bulletActiveClass}-main`.split(" ")), x === k && p(M, "prev"), x === _ && p(M, "next"));
+          x === y ? M.classList.add(...m.bulletActiveClass.split(" ")) : e.isElement && M.setAttribute("part", "bullet"), m.dynamicBullets && x !== void 0 && (x >= $ && x <= _ && M.classList.add(...`${m.bulletActiveClass}-main`.split(" ")), x === $ && p(M, "prev"), x === _ && p(M, "next"));
         });
       else {
         const M = C[y];
         if (M && M.classList.add(...m.bulletActiveClass.split(" ")), e.isElement && C.forEach((x, I) => {
           x.setAttribute("part", I === y ? "bullet-active" : "bullet");
         }), m.dynamicBullets) {
-          const x = C[k], I = C[_];
-          for (let $ = k; $ <= _; $ += 1)
-            C[$] && C[$].classList.add(...`${m.bulletActiveClass}-main`.split(" "));
+          const x = C[$], I = C[_];
+          for (let k = $; k <= _; k += 1)
+            C[k] && C[k].classList.add(...`${m.bulletActiveClass}-main`.split(" "));
           p(x, "prev"), p(I, "next");
         }
       }
       if (m.dynamicBullets) {
-        const M = Math.min(C.length, m.dynamicMainBullets + 4), x = ((i ?? 0) * M - (i ?? 0)) / 2 - b * (i ?? 0), I = g ? "right" : "left", $ = e.isHorizontal() ? I : "top";
+        const M = Math.min(C.length, m.dynamicMainBullets + 4), x = ((i ?? 0) * M - (i ?? 0)) / 2 - b * (i ?? 0), I = g ? "right" : "left", k = e.isHorizontal() ? I : "top";
         C.forEach((V) => {
-          V.style[$] = `${x}px`;
+          V.style[k] = `${x}px`;
         });
       }
     }
-    v.forEach((C, k) => {
+    v.forEach((C, $) => {
       if (m.type === "fraction" && (C.querySelectorAll(de(m.currentClass)).forEach((_) => {
         _.textContent = String(m.formatFractionCurrent(y + 1));
       }), C.querySelectorAll(de(m.totalClass)).forEach((_) => {
@@ -2774,18 +2774,18 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
           I.style.transform = `translate3d(0,0,0) scaleX(${M}) scaleY(${x})`, I.style.transitionDuration = `${e.params.speed}ms`;
         });
       }
-      m.type === "custom" && m.renderCustom ? (le(C, m.renderCustom(e, y + 1, O)), k === 0 && a("paginationRender", C)) : (k === 0 && a("paginationRender", C), a("paginationUpdate", C)), e.params.watchOverflow && e.enabled && C.classList[e.isLocked ? "add" : "remove"](m.lockClass);
+      m.type === "custom" && m.renderCustom ? (le(C, m.renderCustom(e, y + 1, O)), $ === 0 && a("paginationRender", C)) : ($ === 0 && a("paginationRender", C), a("paginationUpdate", C)), e.params.watchOverflow && e.enabled && C.classList[e.isLocked ? "add" : "remove"](m.lockClass);
     });
   }
   function o() {
     const g = d();
     if (l())
       return;
-    const m = ct(e), v = X(e.pagination.el);
+    const m = ut(e), v = X(e.pagination.el);
     let y = "";
     if (g.type === "bullets") {
       let L = e.params.loop ? Math.ceil(m / (e.params.slidesPerGroup ?? 1)) : e.snapGrid.length;
-      e.params.freeMode && fa(e) && L > m && (L = m);
+      e.params.freeMode && pa(e) && L > m && (L = m);
       for (let A = 0; A < L; A += 1)
         g.renderBullet ? y += g.renderBullet.call(e, A, g.bulletClass) : y += `<${g.bulletElement} ${e.isElement ? 'part="bullet"' : ""} class="${g.bulletClass}"></${g.bulletElement}>`;
     }
@@ -2794,7 +2794,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     }), g.type !== "custom" && a("paginationRender", v[0]);
   }
   function r() {
-    e.params.pagination = st(e, e.originalParams.pagination, e.params.pagination, { el: "swiper-pagination" });
+    e.params.pagination = nt(e, e.originalParams.pagination, e.params.pagination, { el: "swiper-pagination" });
     const g = d();
     if (!g.el)
       return;
@@ -2873,7 +2873,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     init: r,
     destroy: h
   });
-}, pa = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+}, ha = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   let n = !1, i = null, u = null, d = 0, l = 0, p = 0, c = 0;
   t({
     scrollbar: {
@@ -2897,8 +2897,8 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }
   function T() {
     const { rtlTranslate: b } = e, { dragEl: M } = e.scrollbar, x = e.params.loop ? e.progressLoop ?? 0 : e.progress;
-    let I = l, $ = (p - l) * x;
-    b ? ($ = -$, $ > 0 ? (I = l - $, $ = 0) : -$ + l > p && (I = p + $)) : $ < 0 ? (I = l + $, $ = 0) : $ + l > p && (I = p - $), e.isHorizontal() ? (M.style.transform = `translate3d(${$}px, 0, 0)`, M.style.width = `${I}px`) : (M.style.transform = `translate3d(0px, ${$}px, 0)`, M.style.height = `${I}px`);
+    let I = l, k = (p - l) * x;
+    b ? (k = -k, k > 0 ? (I = l - k, k = 0) : -k + l > p && (I = p + k)) : k < 0 ? (I = l + k, k = 0) : k + l > p && (I = p - k), e.isHorizontal() ? (M.style.transform = `translate3d(${k}px, 0, 0)`, M.style.width = `${I}px`) : (M.style.transform = `translate3d(0px, ${k}px, 0)`, M.style.height = `${I}px`);
   }
   function o() {
     const b = f();
@@ -2924,31 +2924,31 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }
   function S(b) {
     const { scrollbar: M, rtlTranslate: x } = e, { el: I } = M;
-    let $;
-    $ = (E(b) - ze(I)[e.isHorizontal() ? "left" : "top"] - (d !== null ? d : l / 2)) / (p - l), $ = Math.max(Math.min($, 1), 0), x && ($ = 1 - $);
-    const V = e.minTranslate() + (e.maxTranslate() - e.minTranslate()) * $;
+    let k;
+    k = (E(b) - ze(I)[e.isHorizontal() ? "left" : "top"] - (d !== null ? d : l / 2)) / (p - l), k = Math.max(Math.min(k, 1), 0), x && (k = 1 - k);
+    const V = e.minTranslate() + (e.maxTranslate() - e.minTranslate()) * k;
     e.updateProgress(V), e.setTranslate(V), e.updateActiveIndex(), e.updateSlidesClasses();
   }
   function g(b) {
-    const M = f(), { scrollbar: x, wrapperEl: I } = e, { el: $, dragEl: V } = x;
-    n = !0, d = b.target === V ? E(b) - b.target.getBoundingClientRect()[e.isHorizontal() ? "left" : "top"] : null, b.preventDefault(), b.stopPropagation(), I.style.transitionDuration = "100ms", V.style.transitionDuration = "100ms", S(b), u && clearTimeout(u), $.style.transitionDuration = "0ms", M.hide && ($.style.opacity = "1"), e.params.cssMode && (e.wrapperEl.style.scrollSnapType = "none"), a("scrollbarDragStart", b);
+    const M = f(), { scrollbar: x, wrapperEl: I } = e, { el: k, dragEl: V } = x;
+    n = !0, d = b.target === V ? E(b) - b.target.getBoundingClientRect()[e.isHorizontal() ? "left" : "top"] : null, b.preventDefault(), b.stopPropagation(), I.style.transitionDuration = "100ms", V.style.transitionDuration = "100ms", S(b), u && clearTimeout(u), k.style.transitionDuration = "0ms", M.hide && (k.style.opacity = "1"), e.params.cssMode && (e.wrapperEl.style.scrollSnapType = "none"), a("scrollbarDragStart", b);
   }
   function m(b) {
-    const { scrollbar: M, wrapperEl: x } = e, { el: I, dragEl: $ } = M;
-    n && (b.cancelable && b.preventDefault(), S(b), x.style.transitionDuration = "0ms", I.style.transitionDuration = "0ms", $.style.transitionDuration = "0ms", a("scrollbarDragMove", b));
+    const { scrollbar: M, wrapperEl: x } = e, { el: I, dragEl: k } = M;
+    n && (b.cancelable && b.preventDefault(), S(b), x.style.transitionDuration = "0ms", I.style.transitionDuration = "0ms", k.style.transitionDuration = "0ms", a("scrollbarDragMove", b));
   }
   function v(b) {
-    const M = f(), { scrollbar: x, wrapperEl: I } = e, { el: $ } = x;
+    const M = f(), { scrollbar: x, wrapperEl: I } = e, { el: k } = x;
     n && (n = !1, e.params.cssMode && (e.wrapperEl.style.scrollSnapType = "", I.style.transitionDuration = ""), M.hide && (u && clearTimeout(u), u = Se(() => {
-      $.style.opacity = "0", $.style.transitionDuration = "400ms";
+      k.style.opacity = "0", k.style.transitionDuration = "400ms";
     }, 1e3)), a("scrollbarDragEnd", b), M.snapOnRelease && e.slideToClosest());
   }
   function y(b) {
     const { scrollbar: M, params: x } = e, I = M.el;
     if (!I)
       return;
-    const $ = x.passiveListeners ? { passive: !1, capture: !1 } : !1, V = x.passiveListeners ? { passive: !0, capture: !1 } : !1, j = b === "on" ? "addEventListener" : "removeEventListener";
-    I[j]("pointerdown", g, $), document[j]("pointermove", m, $), document[j]("pointerup", v, V);
+    const k = x.passiveListeners ? { passive: !1, capture: !1 } : !1, V = x.passiveListeners ? { passive: !0, capture: !1 } : !1, j = b === "on" ? "addEventListener" : "removeEventListener";
+    I[j]("pointerdown", g, k), document[j]("pointermove", m, k), document[j]("pointerup", v, V);
   }
   function L() {
     !f().el || !e.scrollbar.el || y("on");
@@ -2958,7 +2958,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }
   function O() {
     const { scrollbar: b, el: M } = e;
-    e.params.scrollbar = st(e, e.originalParams.scrollbar, e.params.scrollbar, { el: "swiper-scrollbar" });
+    e.params.scrollbar = nt(e, e.originalParams.scrollbar, e.params.scrollbar, { el: "swiper-scrollbar" });
     const x = f();
     if (!x.el)
       return;
@@ -2968,13 +2968,13 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
         return;
     } else I || (I = x.el);
     e.params.uniqueNavElements && typeof x.el == "string" && I.length > 1 && M.querySelectorAll(x.el).length === 1 && (I = M.querySelector(x.el)), I.length > 0 && (I = I[0]);
-    const $ = I;
-    $.classList.add(e.isHorizontal() ? x.horizontalClass : x.verticalClass);
+    const k = I;
+    k.classList.add(e.isHorizontal() ? x.horizontalClass : x.verticalClass);
     let V = null;
-    $ && (V = $.querySelector(de(x.dragClass)), V || (V = ne("div", x.dragClass), $.append(V))), Object.assign(b, {
-      el: $,
+    k && (V = k.querySelector(de(x.dragClass)), V || (V = ne("div", x.dragClass), k.append(V))), Object.assign(b, {
+      el: k,
       dragEl: V
-    }), x.draggable && L(), $ && $.classList[e.enabled ? "remove" : "add"](...fe(x.lockClass));
+    }), x.draggable && L(), k && k.classList[e.enabled ? "remove" : "add"](...fe(x.lockClass));
   }
   function C() {
     const b = f(), M = e.scrollbar.el;
@@ -3001,7 +3001,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }), s("destroy", () => {
     C();
   });
-  const k = () => {
+  const $ = () => {
     const b = f();
     e.el.classList.remove(...fe(b.scrollbarDisabledClass)), e.scrollbar.el && e.scrollbar.el.classList.remove(...fe(b.scrollbarDisabledClass)), O(), h(), o();
   }, _ = () => {
@@ -3009,14 +3009,14 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     e.el.classList.add(...fe(b.scrollbarDisabledClass)), e.scrollbar.el && e.scrollbar.el.classList.add(...fe(b.scrollbarDisabledClass)), C();
   };
   Object.assign(e.scrollbar, {
-    enable: k,
+    enable: $,
     disable: _,
     updateSize: h,
     setTranslate: o,
     init: O,
     destroy: C
   });
-}, ma = ({ swiper: e, extendParams: t, on: s }) => {
+}, ga = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     parallax: {
       enabled: !1
@@ -3070,7 +3070,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }), s("setTransition", (l, p) => {
     a().enabled && d(p);
   });
-}, ha = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
+}, Ta = ({ swiper: e, extendParams: t, on: s, emit: a }) => {
   t({
     zoom: {
       enabled: !1,
@@ -3203,12 +3203,12 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     const R = n(), N = e.zoom, B = T.findIndex((K) => K.pointerId === w.pointerId);
     B >= 0 && T.splice(B, 1), !(!c || !f) && (c = !1, f = !1, o.imageEl && (N.scale = Math.max(Math.min(N.scale, o.maxRatio), R.minRatio), o.imageEl.style.transitionDuration = `${e.params.speed}ms`, o.imageEl.style.transform = `translate3d(0,0,0) scale(${N.scale})`, i = N.scale, u = !1, N.scale > 1 && o.slideEl ? o.slideEl.classList.add(`${R.zoomedSlideClass}`) : N.scale <= 1 && o.slideEl && o.slideEl.classList.remove(`${R.zoomedSlideClass}`), N.scale === 1 && (o.originX = 0, o.originY = 0, o.slideEl = void 0)));
   }
-  let k;
+  let $;
   function _() {
     e.touchEventsData.preventTouchMoveFromPointerMove = !1;
   }
   function b() {
-    k !== void 0 && clearTimeout(k), e.touchEventsData.preventTouchMoveFromPointerMove = !0, k = setTimeout(() => {
+    $ !== void 0 && clearTimeout($), e.touchEventsData.preventTouchMoveFromPointerMove = !0, $ = setTimeout(() => {
       e.destroyed || _();
     });
   }
@@ -3235,8 +3235,8 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
       return;
     }
     r.isMoved || (r.width = o.imageEl.offsetWidth || o.imageEl.clientWidth, r.height = o.imageEl.offsetHeight || o.imageEl.clientHeight, r.startX = Ke(o.imageWrapEl, "x") || 0, r.startY = Ke(o.imageWrapEl, "y") || 0, o.slideWidth = o.slideEl.offsetWidth, o.slideHeight = o.slideEl.offsetHeight, o.imageWrapEl.style.transitionDuration = "0ms");
-    const K = r.width * B.scale, ie = r.height * B.scale;
-    r.minX = Math.min(o.slideWidth / 2 - K / 2, 0), r.maxX = -r.minX, r.minY = Math.min(o.slideHeight / 2 - ie / 2, 0), r.maxY = -r.minY, r.touchesCurrent.x = T.length > 0 ? T[0].pageX : w.pageX, r.touchesCurrent.y = T.length > 0 ? T[0].pageY : w.pageY, Math.max(Math.abs(r.touchesCurrent.x - (r.touchesStart.x ?? 0)), Math.abs(r.touchesCurrent.y - (r.touchesStart.y ?? 0))) > 5 && (e.allowClick = !1);
+    const K = r.width * B.scale, re = r.height * B.scale;
+    r.minX = Math.min(o.slideWidth / 2 - K / 2, 0), r.maxX = -r.minX, r.minY = Math.min(o.slideHeight / 2 - re / 2, 0), r.maxY = -r.minY, r.touchesCurrent.x = T.length > 0 ? T[0].pageX : w.pageX, r.touchesCurrent.y = T.length > 0 ? T[0].pageY : w.pageY, Math.max(Math.abs(r.touchesCurrent.x - (r.touchesStart.x ?? 0)), Math.abs(r.touchesCurrent.y - (r.touchesStart.y ?? 0))) > 5 && (e.allowClick = !1);
     const U = r.startX ?? 0, J = r.startY ?? 0;
     if (!r.isMoved && !u) {
       if (e.isHorizontal() && (Math.floor(r.minX) === Math.floor(U) && r.touchesCurrent.x < (r.touchesStart.x ?? 0) || Math.floor(r.maxX) === Math.floor(U) && r.touchesCurrent.x > (r.touchesStart.x ?? 0))) {
@@ -3262,14 +3262,14 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     }
     r.isTouched = !1, r.isMoved = !1;
     let R = 300, N = 300;
-    const B = h.x ?? 0, K = h.y ?? 0, ie = B * R, W = r.currentX + ie, U = K * N, J = r.currentY + U;
+    const B = h.x ?? 0, K = h.y ?? 0, re = B * R, W = r.currentX + re, U = K * N, J = r.currentY + U;
     B !== 0 && (R = Math.abs((W - r.currentX) / B)), K !== 0 && (N = Math.abs((J - r.currentY) / K));
     const Z = Math.max(R, N);
     r.currentX = W, r.currentY = J;
     const ee = r.width * w.scale, oe = r.height * w.scale;
     r.minX = Math.min(o.slideWidth / 2 - ee / 2, 0), r.maxX = -r.minX, r.minY = Math.min(o.slideHeight / 2 - oe / 2, 0), r.maxY = -r.minY, r.currentX = Math.max(Math.min(r.currentX, r.maxX), r.minX), r.currentY = Math.max(Math.min(r.currentY, r.maxY), r.minY), o.imageWrapEl.style.transitionDuration = `${Z}ms`, o.imageWrapEl.style.transform = `translate3d(${r.currentX}px, ${r.currentY}px,0)`;
   }
-  function $() {
+  function k() {
     const w = e.zoom;
     o.slideEl && e.activeIndex !== e.slides.indexOf(o.slideEl) && (o.imageEl && (o.imageEl.style.transform = "translate3d(0,0,0) scale(1)"), o.imageWrapEl && (o.imageWrapEl.style.transform = "translate3d(0,0,0)"), o.slideEl.classList.remove(`${n().zoomedSlideClass}`), w.scale = 1, i = 1, o.slideEl = void 0, o.imageEl = void 0, o.imageWrapEl = void 0, o.originX = 0, o.originY = 0);
   }
@@ -3281,15 +3281,15 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
       d = !0, l.x = w.clientX, l.y = w.clientY, r.startX = N.e, r.startY = N.f, r.width = o.imageEl.offsetWidth || o.imageEl.clientWidth, r.height = o.imageEl.offsetHeight || o.imageEl.clientHeight, o.slideWidth = o.slideEl.offsetWidth, o.slideHeight = o.slideEl.offsetHeight;
       return;
     }
-    const B = (w.clientX - l.x) * p, K = (w.clientY - l.y) * p, ie = r.width * i, W = r.height * i, U = o.slideWidth, J = o.slideHeight, Z = Math.min(U / 2 - ie / 2, 0), ee = -Z, oe = Math.min(J / 2 - W / 2, 0), Pe = -oe, ge = Math.max(Math.min(r.startX + B, ee), Z), Te = Math.max(Math.min(r.startY + K, Pe), oe);
+    const B = (w.clientX - l.x) * p, K = (w.clientY - l.y) * p, re = r.width * i, W = r.height * i, U = o.slideWidth, J = o.slideHeight, Z = Math.min(U / 2 - re / 2, 0), ee = -Z, oe = Math.min(J / 2 - W / 2, 0), Pe = -oe, ge = Math.max(Math.min(r.startX + B, ee), Z), Te = Math.max(Math.min(r.startY + K, Pe), oe);
     o.imageWrapEl.style.transitionDuration = "0ms", o.imageWrapEl.style.transform = `translate3d(${ge}px, ${Te}px, 0)`, l.x = w.clientX, l.y = w.clientY, r.startX = ge, r.startY = Te, r.currentX = ge, r.currentY = Te;
   }
   function j(w) {
     const R = e.zoom, N = n();
     if (!o.slideEl) {
       if (w && typeof w != "number" && "target" in w && w.target && (o.slideEl = w.target.closest(`.${e.params.slideClass}, swiper-slide`) ?? void 0), !o.slideEl) {
-        const nt = e.params.virtual;
-        nt && nt.enabled && e.virtual ? o.slideEl = Q(e.slidesEl, `.${e.params.slideActiveClass}`)[0] ?? void 0 : o.slideEl = e.slides[e.activeIndex];
+        const rt = e.params.virtual;
+        rt && rt.enabled && e.virtual ? o.slideEl = Q(e.slidesEl, `.${e.params.slideActiveClass}`)[0] ?? void 0 : o.slideEl = e.slides[e.activeIndex];
       }
       let Ee = o.slideEl?.querySelector(`.${N.containerClass}`) ?? null;
       Ee && (Ee = Ee.querySelectorAll("picture, img, svg, canvas, .swiper-zoom-target")[0] ?? null), o.imageEl = Ee ?? void 0, Ee ? o.imageWrapEl = me(Ee, `.${N.containerClass}`)[0] ?? void 0 : o.imageWrapEl = void 0;
@@ -3297,13 +3297,13 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     if (!o.imageEl || !o.imageWrapEl || !o.slideEl)
       return;
     o.maxRatio = g(), e.params.cssMode && (e.wrapperEl.style.overflow = "hidden", e.wrapperEl.style.touchAction = "none"), o.slideEl.classList.add(`${N.zoomedSlideClass}`);
-    let B, K, ie, W, U, J, Z, ee, oe, Pe, ge, Te, Re, Oe, Ge, Be, He, Fe;
-    const Bt = w && typeof w != "number";
-    typeof r.touchesStart.x > "u" && Bt ? (B = w.pageX, K = w.pageY) : (B = r.touchesStart.x, K = r.touchesStart.y);
+    let B, K, re, W, U, J, Z, ee, oe, Pe, ge, Te, Re, Oe, Ge, Be, He, Fe;
+    const Ft = w && typeof w != "number";
+    typeof r.touchesStart.x > "u" && Ft ? (B = w.pageX, K = w.pageY) : (B = r.touchesStart.x, K = r.touchesStart.y);
     const Ve = i, ve = typeof w == "number" ? w : null;
     i === 1 && ve && (B = void 0, K = void 0, r.touchesStart.x = void 0, r.touchesStart.y = void 0);
-    const at = g();
-    R.scale = ve || at, i = ve || at, w && !(i === 1 && ve) ? (He = o.slideEl.offsetWidth, Fe = o.slideEl.offsetHeight, ie = ze(o.slideEl).left + window.scrollX, W = ze(o.slideEl).top + window.scrollY, U = ie + He / 2 - (B ?? 0), J = W + Fe / 2 - (K ?? 0), oe = o.imageEl.offsetWidth || o.imageEl.clientWidth, Pe = o.imageEl.offsetHeight || o.imageEl.clientHeight, ge = oe * R.scale, Te = Pe * R.scale, Re = Math.min(He / 2 - ge / 2, 0), Oe = Math.min(Fe / 2 - Te / 2, 0), Ge = -Re, Be = -Oe, Ve > 0 && ve && typeof r.currentX == "number" && typeof r.currentY == "number" ? (Z = r.currentX * R.scale / Ve, ee = r.currentY * R.scale / Ve) : (Z = U * R.scale, ee = J * R.scale), Z < Re && (Z = Re), Z > Ge && (Z = Ge), ee < Oe && (ee = Oe), ee > Be && (ee = Be)) : (Z = 0, ee = 0), ve && R.scale === 1 && (o.originX = 0, o.originY = 0), r.currentX = Z, r.currentY = ee, o.imageWrapEl.style.transitionDuration = "300ms", o.imageWrapEl.style.transform = `translate3d(${Z}px, ${ee}px,0)`, o.imageEl.style.transitionDuration = "300ms", o.imageEl.style.transform = `translate3d(0,0,0) scale(${R.scale})`;
+    const it = g();
+    R.scale = ve || it, i = ve || it, w && !(i === 1 && ve) ? (He = o.slideEl.offsetWidth, Fe = o.slideEl.offsetHeight, re = ze(o.slideEl).left + window.scrollX, W = ze(o.slideEl).top + window.scrollY, U = re + He / 2 - (B ?? 0), J = W + Fe / 2 - (K ?? 0), oe = o.imageEl.offsetWidth || o.imageEl.clientWidth, Pe = o.imageEl.offsetHeight || o.imageEl.clientHeight, ge = oe * R.scale, Te = Pe * R.scale, Re = Math.min(He / 2 - ge / 2, 0), Oe = Math.min(Fe / 2 - Te / 2, 0), Ge = -Re, Be = -Oe, Ve > 0 && ve && typeof r.currentX == "number" && typeof r.currentY == "number" ? (Z = r.currentX * R.scale / Ve, ee = r.currentY * R.scale / Ve) : (Z = U * R.scale, ee = J * R.scale), Z < Re && (Z = Re), Z > Ge && (Z = Ge), ee < Oe && (ee = Oe), ee > Be && (ee = Be)) : (Z = 0, ee = 0), ve && R.scale === 1 && (o.originX = 0, o.originY = 0), r.currentX = Z, r.currentY = ee, o.imageWrapEl.style.transitionDuration = "300ms", o.imageWrapEl.style.transform = `translate3d(${Z}px, ${ee}px,0)`, o.imageEl.style.transitionDuration = "300ms", o.imageEl.style.transform = `translate3d(0,0,0) scale(${R.scale})`;
   }
   function P() {
     const w = e.zoom, R = n();
@@ -3323,7 +3323,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     const w = e.params.passiveListeners ? { passive: !0, capture: !1 } : !1, R = e.params.passiveListeners ? { passive: !1, capture: !0 } : !0;
     return { passiveListener: w, activeListenerWithCapture: R };
   }
-  function F() {
+  function H() {
     const w = e.zoom;
     if (w.enabled)
       return;
@@ -3344,7 +3344,7 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
     }), e.wrapperEl.removeEventListener("pointermove", x, N);
   }
   s("init", () => {
-    n().enabled && F();
+    n().enabled && H();
   }), s("destroy", () => {
     q();
   }), s("touchStart", (w, R) => {
@@ -3354,18 +3354,18 @@ const ca = (e) => !!e.virtual && !!e.params.virtual?.enabled, fa = (e) => !!e.pa
   }), s("doubleTap", (w, R) => {
     !e.animating && n().enabled && e.zoom.enabled && n().toggle && z(R);
   }), s("transitionEnd", () => {
-    e.zoom.enabled && n().enabled && $();
+    e.zoom.enabled && n().enabled && k();
   }), s("slideChange", () => {
-    e.zoom.enabled && n().enabled && e.params.cssMode && $();
+    e.zoom.enabled && n().enabled && e.params.cssMode && k();
   }), Object.assign(e.zoom, {
-    enable: F,
+    enable: H,
     disable: q,
     in: j,
     out: P,
     toggle: z
   });
 };
-class ft {
+class pt {
   x;
   y;
   lastIndex;
@@ -3385,7 +3385,7 @@ class ft {
     return (t - this.x[a]) * (this.y[s] - this.y[a]) / (this.x[s] - this.x[a]) + this.y[a];
   }
 }
-const ga = ({ swiper: e, extendParams: t, on: s }) => {
+const va = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     controller: {
       control: void 0,
@@ -3400,7 +3400,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     return e.params.controller;
   }
   function n(l) {
-    e.controller.spline = e.params.loop ? new ft(e.slidesGrid, l.slidesGrid) : new ft(e.snapGrid, l.snapGrid);
+    e.controller.spline = e.params.loop ? new pt(e.slidesGrid, l.slidesGrid) : new pt(e.snapGrid, l.snapGrid);
   }
   function i(l, p) {
     const c = e.controller.control;
@@ -3440,7 +3440,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }
   s("beforeInit", () => {
     const l = a().control;
-    if (typeof window < "u" && (typeof l == "string" || ke(l))) {
+    if (typeof window < "u" && (typeof l == "string" || $e(l))) {
       (typeof l == "string" ? [...document.querySelectorAll(l)] : [l]).forEach((c) => {
         e.controller.control || (e.controller.control = []);
         const f = e.controller.control;
@@ -3471,7 +3471,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     setTranslate: i,
     setTransition: u
   });
-}, ut = (e) => !!e.virtual && !!e.params.virtual?.enabled, Ta = ({ swiper: e, extendParams: t, on: s }) => {
+}, mt = (e) => !!e.virtual && !!e.params.virtual?.enabled, Ea = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     a11y: {
       enabled: !0,
@@ -3517,28 +3517,28 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     });
   }
   function T(P, z) {
-    X(P).forEach((F) => {
-      F.setAttribute("role", z);
+    X(P).forEach((H) => {
+      H.setAttribute("role", z);
     });
   }
   function o(P, z) {
-    X(P).forEach((F) => {
-      F.setAttribute("aria-roledescription", z);
+    X(P).forEach((H) => {
+      H.setAttribute("aria-roledescription", z);
     });
   }
   function r(P, z) {
-    X(P).forEach((F) => {
-      F.setAttribute("aria-label", z);
+    X(P).forEach((H) => {
+      H.setAttribute("aria-label", z);
     });
   }
   function h(P, z) {
-    X(P).forEach((F) => {
-      F.setAttribute("id", z);
+    X(P).forEach((H) => {
+      H.setAttribute("id", z);
     });
   }
   function E(P, z) {
-    X(P).forEach((F) => {
-      F.setAttribute("aria-live", z);
+    X(P).forEach((H) => {
+      H.setAttribute("aria-live", z);
     });
   }
   function S(P) {
@@ -3554,13 +3554,13 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   function m(P) {
     if (P.keyCode !== 13 && P.keyCode !== 32)
       return;
-    const z = d(), G = e.params.pagination, F = P.target;
-    if (!(e.pagination && e.pagination.el && (F === e.pagination.el || e.pagination.el.contains(F)) && !F.matches(de(G?.bulletClass)))) {
+    const z = d(), G = e.params.pagination, H = P.target;
+    if (!(e.pagination && e.pagination.el && (H === e.pagination.el || e.pagination.el.contains(H)) && !H.matches(de(G?.bulletClass)))) {
       if (e.navigation && e.navigation.prevEl && e.navigation.nextEl) {
         const q = X(e.navigation.prevEl);
-        X(e.navigation.nextEl).includes(F) && (e.isEnd && !e.params.loop || e.slideNext(), e.isEnd ? l(z.lastSlideMessage) : l(z.nextSlideMessage)), q.includes(F) && (e.isBeginning && !e.params.loop || e.slidePrev(), e.isBeginning ? l(z.firstSlideMessage) : l(z.prevSlideMessage));
+        X(e.navigation.nextEl).includes(H) && (e.isEnd && !e.params.loop || e.slideNext(), e.isEnd ? l(z.lastSlideMessage) : l(z.nextSlideMessage)), q.includes(H) && (e.isBeginning && !e.params.loop || e.slidePrev(), e.isBeginning ? l(z.firstSlideMessage) : l(z.prevSlideMessage));
       }
-      e.pagination && F.matches(de(G?.bulletClass)) && F.click();
+      e.pagination && H.matches(de(G?.bulletClass)) && H.click();
     }
   }
   function v() {
@@ -3589,7 +3589,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     c(P), P.tagName !== "BUTTON" && (T(P, "button"), P.addEventListener("keydown", m)), r(P, G);
   }, C = (P) => {
     i && i !== P.target && !i.contains(P.target) && (n = !0), e.a11y.clicked = !0;
-  }, k = () => {
+  }, $ = () => {
     n = !1, requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         e.destroyed || (e.a11y.clicked = !1);
@@ -3607,65 +3607,65 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     const G = P.target?.closest?.(`.${e.params.slideClass}, swiper-slide`);
     if (!G || !e.slides.includes(G))
       return;
-    const F = parseInt(G.getAttribute("data-swiper-slide-index") || "", 10);
-    if (Number.isNaN(F))
+    const H = parseInt(G.getAttribute("data-swiper-slide-index") || "", 10);
+    if (Number.isNaN(H))
       return;
-    const q = ut(e) ? e.virtual.slides.length : e.slides.length;
-    (P.shiftKey ? F === 0 : F === q - 1) && (M(), e.slides.forEach((R) => {
+    const q = mt(e) ? e.virtual.slides.length : e.slides.length;
+    (P.shiftKey ? H === 0 : H === q - 1) && (M(), e.slides.forEach((R) => {
       R === G || R.hasAttribute("inert") || (R.setAttribute("inert", ""), b.push(R));
     }), setTimeout(M, 0));
   }, I = (P) => {
     const z = d();
     if (e.a11y.clicked || !z.scrollOnFocus || (/* @__PURE__ */ new Date()).getTime() - u < 100)
       return;
-    const F = P.target.closest(`.${e.params.slideClass}, swiper-slide`);
-    if (!F || !e.slides.includes(F))
+    const H = P.target.closest(`.${e.params.slideClass}, swiper-slide`);
+    if (!H || !e.slides.includes(H))
       return;
-    i = F;
-    const q = ut(e), w = (q ? parseInt(F.getAttribute("data-swiper-slide-index") || "0", 10) : e.slides.indexOf(F)) === e.activeIndex, R = e.params.watchSlidesProgress && e.visibleSlides && e.visibleSlides.includes(F);
+    i = H;
+    const q = mt(e), w = (q ? parseInt(H.getAttribute("data-swiper-slide-index") || "0", 10) : e.slides.indexOf(H)) === e.activeIndex, R = e.params.watchSlidesProgress && e.visibleSlides && e.visibleSlides.includes(H);
     if (w || R)
       return;
     const N = P.sourceCapabilities;
     N && N.firesTouchEvents || (e.isHorizontal() ? e.el.scrollLeft = 0 : e.el.scrollTop = 0, requestAnimationFrame(() => {
-      n || (e.params.loop ? e.slideToLoop(e.getSlideIndexWhenGrid(parseInt(F.getAttribute("data-swiper-slide-index") || "0", 10)), 0) : q ? e.slideTo(e.getSlideIndexWhenGrid(parseInt(F.getAttribute("data-swiper-slide-index") || "0", 10)), 0) : e.slideTo(e.getSlideIndexWhenGrid(e.slides.indexOf(F)), 0), n = !1);
+      n || (e.params.loop ? e.slideToLoop(e.getSlideIndexWhenGrid(parseInt(H.getAttribute("data-swiper-slide-index") || "0", 10)), 0) : q ? e.slideTo(e.getSlideIndexWhenGrid(parseInt(H.getAttribute("data-swiper-slide-index") || "0", 10)), 0) : e.slideTo(e.getSlideIndexWhenGrid(e.slides.indexOf(H)), 0), n = !1);
     }));
-  }, $ = () => {
+  }, k = () => {
     const P = d();
     P.itemRoleDescriptionMessage && o(e.slides, P.itemRoleDescriptionMessage), P.slideRole && T(e.slides, P.slideRole);
     const z = e.slides.length, G = P.slideLabelMessage;
-    G && e.slides.forEach((F, q) => {
-      const w = e.params.loop ? parseInt(F.getAttribute("data-swiper-slide-index") || "0", 10) : q, R = G.replace(/\{\{index\}\}/, String(w + 1)).replace(/\{\{slidesLength\}\}/, String(z));
-      r(F, R);
+    G && e.slides.forEach((H, q) => {
+      const w = e.params.loop ? parseInt(H.getAttribute("data-swiper-slide-index") || "0", 10) : q, R = G.replace(/\{\{index\}\}/, String(w + 1)).replace(/\{\{slidesLength\}\}/, String(z));
+      r(H, R);
     });
   }, V = () => {
     const P = d();
     a && e.el.append(a);
     const z = e.el;
     P.containerRoleDescriptionMessage && o(z, P.containerRoleDescriptionMessage), P.containerMessage && r(z, P.containerMessage), P.containerRole && T(z, P.containerRole);
-    const G = e.wrapperEl, F = String(P.id || G.getAttribute("id") || `swiper-wrapper-${p(16)}`);
-    if (h(G, F), P.wrapperLiveRegion) {
+    const G = e.wrapperEl, H = String(P.id || G.getAttribute("id") || `swiper-wrapper-${p(16)}`);
+    if (h(G, H), P.wrapperLiveRegion) {
       const N = e.params.autoplay, B = e.params.autoplay && N?.enabled ? "off" : "polite";
       E(G, B);
     }
-    $();
+    k();
     const q = e.navigation ? e.navigation : { nextEl: void 0, prevEl: void 0 }, w = X(q.nextEl), R = X(q.prevEl);
-    w && w.forEach((N) => O(N, F, P.nextSlideMessage)), R && R.forEach((N) => O(N, F, P.prevSlideMessage)), L() && X(e.pagination.el).forEach((B) => {
+    w && w.forEach((N) => O(N, H, P.nextSlideMessage)), R && R.forEach((N) => O(N, H, P.prevSlideMessage)), L() && X(e.pagination.el).forEach((B) => {
       B.addEventListener("keydown", m);
-    }), document.addEventListener("visibilitychange", _), e.el.addEventListener("focus", I, !0), e.el.addEventListener("keydown", x, !0), e.el.addEventListener("pointerdown", C, !0), e.el.addEventListener("pointerup", k, !0);
+    }), document.addEventListener("visibilitychange", _), e.el.addEventListener("focus", I, !0), e.el.addEventListener("keydown", x, !0), e.el.addEventListener("pointerdown", C, !0), e.el.addEventListener("pointerup", $, !0);
   };
   function j() {
     a && a.remove();
     const P = e.navigation ? e.navigation : { nextEl: void 0, prevEl: void 0 }, z = X(P.nextEl), G = X(P.prevEl);
-    z && z.forEach((F) => F.removeEventListener("keydown", m)), G && G.forEach((F) => F.removeEventListener("keydown", m)), L() && X(e.pagination.el).forEach((q) => {
+    z && z.forEach((H) => H.removeEventListener("keydown", m)), G && G.forEach((H) => H.removeEventListener("keydown", m)), L() && X(e.pagination.el).forEach((q) => {
       q.removeEventListener("keydown", m);
-    }), document.removeEventListener("visibilitychange", _), e.el && typeof e.el != "string" && (e.el.removeEventListener("focus", I, !0), e.el.removeEventListener("keydown", x, !0), e.el.removeEventListener("pointerdown", C, !0), e.el.removeEventListener("pointerup", k, !0)), M();
+    }), document.removeEventListener("visibilitychange", _), e.el && typeof e.el != "string" && (e.el.removeEventListener("focus", I, !0), e.el.removeEventListener("keydown", x, !0), e.el.removeEventListener("pointerdown", C, !0), e.el.removeEventListener("pointerup", $, !0)), M();
   }
   s("beforeInit", () => {
     a = ne("span", d().notificationClass), a.setAttribute("aria-live", "assertive"), a.setAttribute("aria-atomic", "true");
   }), s("afterInit", () => {
     d().enabled && V();
   }), s("slidesLengthChange snapGridLengthChange slidesGridLengthChange", () => {
-    d().enabled && $();
+    d().enabled && k();
   }), s("fromEdge toEdge afterInit lock unlock", () => {
     d().enabled && v();
   }), s("paginationUpdate", () => {
@@ -3673,7 +3673,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }), s("destroy", () => {
     d().enabled && j();
   });
-}, va = ({ swiper: e, extendParams: t, on: s }) => {
+}, Sa = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     history: {
       enabled: !1,
@@ -3746,7 +3746,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }), s("slideChange", () => {
     a && e.params.cssMode && l(i().key, e.activeIndex);
   });
-}, je = (e) => !!e.virtual && !!e.params.virtual?.enabled, Ea = ({ swiper: e, extendParams: t, emit: s, on: a }) => {
+}, je = (e) => !!e.virtual && !!e.params.virtual?.enabled, ya = ({ swiper: e, extendParams: t, emit: s, on: a }) => {
   let n = !1;
   t({
     hashNavigation: {
@@ -3804,7 +3804,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }), a("slideChange", () => {
     n && e.params.cssMode && d();
   });
-}, Sa = ({ swiper: e, extendParams: t, on: s, emit: a, params: n }) => {
+}, ba = ({ swiper: e, extendParams: t, on: s, emit: a, params: n }) => {
   e.autoplay = {
     running: !1,
     paused: !1,
@@ -3843,7 +3843,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }, y = () => {
     let P;
     const z = !!e.params.virtual?.enabled;
-    if (e.virtual && z ? P = e.slides.find((F) => F.classList.contains("swiper-slide-active")) : P = e.slides[e.activeIndex], !P)
+    if (e.virtual && z ? P = e.slides.find((H) => H.classList.contains("swiper-slide-active")) : P = e.slides[e.activeIndex], !P)
       return;
     const G = P.getAttribute("data-swiper-autoplay");
     if (G != null)
@@ -3858,7 +3858,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     l !== void 0 && cancelAnimationFrame(l), v();
     let z = P;
     typeof z > "u" && (z = L(), p = z, c = z), f = z;
-    const G = e.params.speed, F = () => {
+    const G = e.params.speed, H = () => {
       if (!e || e.destroyed)
         return;
       const q = i();
@@ -3867,11 +3867,11 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
       }));
     };
     return z > 0 ? (d !== void 0 && clearTimeout(d), d = setTimeout(() => {
-      F();
+      H();
     }, z)) : requestAnimationFrame(() => {
-      F();
+      H();
     }), z;
-  }, O = () => e.destroyed ? !1 : (T = (/* @__PURE__ */ new Date()).getTime(), e.autoplay.running = !0, A(), a("autoplayStart"), !0), C = () => e.destroyed ? !1 : (e.autoplay.running = !1, d !== void 0 && clearTimeout(d), l !== void 0 && cancelAnimationFrame(l), a("autoplayStop"), !0), k = (P, z) => {
+  }, O = () => e.destroyed ? !1 : (T = (/* @__PURE__ */ new Date()).getTime(), e.autoplay.running = !0, A(), a("autoplayStart"), !0), C = () => e.destroyed ? !1 : (e.autoplay.running = !1, d !== void 0 && clearTimeout(d), l !== void 0 && cancelAnimationFrame(l), a("autoplayStop"), !0), $ = (P, z) => {
     if (e.destroyed || !e.autoplay.running)
       return;
     d !== void 0 && clearTimeout(d), P || (S = !0);
@@ -3886,14 +3886,14 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }, _ = () => {
     e.isEnd && f < 0 && !e.params.loop || e.destroyed || !e.autoplay.running || (T = (/* @__PURE__ */ new Date()).getTime(), S ? (S = !1, A(f)) : A(), e.autoplay.paused = !1, a("autoplayResume"));
   }, b = () => {
-    e.destroyed || !e.autoplay.running || (document.visibilityState === "hidden" && (S = !0, k(!0)), document.visibilityState === "visible" && _());
+    e.destroyed || !e.autoplay.running || (document.visibilityState === "hidden" && (S = !0, $(!0)), document.visibilityState === "visible" && _());
   }, M = (P) => {
-    P.pointerType === "mouse" && (S = !0, g = !0, !(e.animating || e.autoplay.paused) && k(!0));
+    P.pointerType === "mouse" && (S = !0, g = !0, !(e.animating || e.autoplay.paused) && $(!0));
   }, x = (P) => {
     P.pointerType === "mouse" && (g = !1, e.autoplay.paused && _());
   }, I = () => {
     i().pauseOnMouseEnter && (e.el.addEventListener("pointerenter", M), e.el.addEventListener("pointerleave", x));
-  }, $ = () => {
+  }, k = () => {
     e.el && typeof e.el != "string" && (e.el.removeEventListener("pointerenter", M), e.el.removeEventListener("pointerleave", x));
   }, V = () => {
     document.addEventListener("visibilitychange", b);
@@ -3903,13 +3903,13 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   s("init", () => {
     i().enabled && (I(), V(), O());
   }), s("destroy", () => {
-    $(), j(), e.autoplay.running && C();
+    k(), j(), e.autoplay.running && C();
   }), s("_freeModeStaticRelease", () => {
     (h || S) && _();
   }), s("_freeModeNoMomentumRelease", () => {
-    i().disableOnInteraction ? C() : k(!0, !0);
+    i().disableOnInteraction ? C() : $(!0, !0);
   }), s("beforeTransitionStart", (P, z, G) => {
-    e.destroyed || !e.autoplay.running || (G || !i().disableOnInteraction ? k(!0, !0) : C());
+    e.destroyed || !e.autoplay.running || (G || !i().disableOnInteraction ? $(!0, !0) : C());
   }), s("sliderFirstMove", () => {
     if (!(e.destroyed || !e.autoplay.running)) {
       if (i().disableOnInteraction) {
@@ -3917,7 +3917,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
         return;
       }
       r = !0, h = !1, S = !1, E = setTimeout(() => {
-        S = !0, h = !0, k(!0);
+        S = !0, h = !0, $(!0);
       }, 200);
     }
   }), s("touchEnd", () => {
@@ -3933,10 +3933,10 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   }), Object.assign(e.autoplay, {
     start: O,
     stop: C,
-    pause: k,
+    pause: $,
     resume: _
   });
-}, ya = ({ swiper: e, extendParams: t, on: s }) => {
+}, Aa = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     thumbs: {
       swiper: null,
@@ -4041,7 +4041,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
   s("beforeInit", () => {
     const f = e.params.thumbs;
     if (!(!f || !f.swiper))
-      if (typeof f.swiper == "string" || ke(f.swiper)) {
+      if (typeof f.swiper == "string" || $e(f.swiper)) {
         const T = () => {
           const r = typeof f.swiper == "string" ? document.querySelector(f.swiper) : f.swiper;
           if (r && r.swiper)
@@ -4074,7 +4074,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     init: l,
     update: p
   });
-}, ba = ({ swiper: e, extendParams: t, emit: s, once: a }) => {
+}, _a = ({ swiper: e, extendParams: t, emit: s, once: a }) => {
   t({
     freeMode: {
       enabled: !1,
@@ -4122,8 +4122,8 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     }
     if (r.momentum) {
       if (T.velocities.length > 1) {
-        const O = T.velocities.pop(), C = T.velocities.pop(), k = O.position - C.position, _ = O.time - C.time;
-        e.velocity = k / _, e.velocity /= 2, Math.abs(e.velocity) < r.minimumVelocity && (e.velocity = 0), (_ > 150 || ae() - O.time > 300) && (e.velocity = 0);
+        const O = T.velocities.pop(), C = T.velocities.pop(), $ = O.position - C.position, _ = O.time - C.time;
+        e.velocity = $ / _, e.velocity /= 2, Math.abs(e.velocity) < r.minimumVelocity && (e.velocity = 0), (_ > 150 || ae() - O.time > 300) && (e.velocity = 0);
       } else
         e.velocity = 0;
       e.velocity *= r.momentumVelocityRatio, T.velocities.length = 0;
@@ -4151,8 +4151,8 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
         e.loopFix();
       }), e.velocity !== 0) {
         if (c ? S = Math.abs((-m - e.translate) / e.velocity) : S = Math.abs((m - e.translate) / e.velocity), r.sticky) {
-          const O = Math.abs((c ? -m : m) - e.translate), C = e.slidesSizesGrid[e.activeIndex], k = o.speed;
-          O < C ? S = k : O < 2 * C ? S = k * 1.5 : S = k * 2.5;
+          const O = Math.abs((c ? -m : m) - e.translate), C = e.slidesSizesGrid[e.activeIndex], $ = o.speed;
+          O < C ? S = $ : O < 2 * C ? S = $ * 1.5 : S = $ * 2.5;
         }
       } else if (r.sticky) {
         e.slideToClosest();
@@ -4179,7 +4179,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     onTouchMove: u,
     onTouchEnd: d
   };
-}, Aa = ({ swiper: e, extendParams: t, on: s }) => {
+}, xa = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     grid: {
       rows: 1,
@@ -4205,13 +4205,13 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     });
   }, T = (E, S, g) => {
     const { slidesPerGroup: m } = e.params, v = l(), { rows: y, fill: L } = a(), A = p() ? e.virtual.slides.length : g.length;
-    let O, C, k;
+    let O, C, $;
     if (L === "row" && (m ?? 1) > 1) {
       const b = m ?? 1, M = Math.floor(E / (b * y)), x = E - y * b * M, I = M === 0 ? b : Math.min(Math.ceil((A - M * y * b) / y), b);
-      k = Math.floor(x / I), C = x - k * I + M * b, O = C + k * n / y, S.style.order = String(O);
-    } else L === "column" ? (C = Math.floor(E / y), k = E - C * y, (C > u || C === u && k === y - 1) && (k += 1, k >= y && (k = 0, C += 1))) : (k = Math.floor(E / i), C = E - k * i);
+      $ = Math.floor(x / I), C = x - $ * I + M * b, O = C + $ * n / y, S.style.order = String(O);
+    } else L === "column" ? (C = Math.floor(E / y), $ = E - C * y, (C > u || C === u && $ === y - 1) && ($ += 1, $ >= y && ($ = 0, C += 1))) : ($ = Math.floor(E / i), C = E - $ * i);
     const _ = S;
-    _.row = k, _.column = C, S.style.height = `calc((100% - ${(y - 1) * v}px) / ${y})`, S.style.setProperty(e.getDirectionLabel("margin-top"), k !== 0 && v ? `${v}px` : ""), _.swiperSlideGridSet = !0;
+    _.row = $, _.column = C, S.style.height = `calc((100% - ${(y - 1) * v}px) / ${y})`, S.style.setProperty(e.getDirectionLabel("margin-top"), $ !== 0 && v ? `${v}px` : ""), _.swiperSlideGridSet = !0;
   }, o = (E, S) => {
     const { centeredSlides: g, roundLengths: m } = e.params, v = l(), { rows: y } = a();
     if (e.virtualSize = (E + v) * n, e.virtualSize = Math.ceil(e.virtualSize / y) - v, e.params.cssMode || e.wrapperEl.style.setProperty(e.getDirectionLabel("width"), `${e.virtualSize + v}px`), g) {
@@ -4236,7 +4236,7 @@ const ga = ({ swiper: e, extendParams: t, on: s }) => {
     updateWrapperSize: o
   };
 };
-function _a(e, t) {
+function Ca(e, t) {
   const s = this, { params: a, activeIndex: n, slidesEl: i } = s;
   let u = n;
   a.loop && (u -= s.loopedSlides ?? 0, s.loopDestroy(), s.recalcSlides());
@@ -4267,7 +4267,7 @@ function _a(e, t) {
     i.append(p[c]);
   s.recalcSlides(), a.loop && s.loopCreate(), (!a.observer || s.isElement) && s.update(), a.loop ? s.slideTo(l + (s.loopedSlides ?? 0), 0, !1) : s.slideTo(l, 0, !1);
 }
-function xa(e) {
+function La(e) {
   const t = this, { params: s, slidesEl: a } = t;
   s.loop && t.loopDestroy();
   const n = (i) => {
@@ -4288,7 +4288,7 @@ function xa(e) {
     n(e);
   t.recalcSlides(), s.loop && t.loopCreate(), (!s.observer || t.isElement) && t.update();
 }
-function Ca(e) {
+function Ma(e) {
   const t = this, { params: s, activeIndex: a, slidesEl: n } = t;
   s.loop && t.loopDestroy();
   let i = a + 1;
@@ -4311,13 +4311,13 @@ function Ca(e) {
     u(e);
   t.recalcSlides(), s.loop && t.loopCreate(), (!s.observer || t.isElement) && t.update(), t.slideTo(i, 0, !1);
 }
-function La() {
+function Ia() {
   const e = this, t = [];
   for (let s = 0; s < e.slides.length; s += 1)
     t.push(s);
   e.removeSlide(t);
 }
-function Ma(e) {
+function Pa(e) {
   const t = this, { params: s, activeIndex: a } = t;
   let n = a;
   s.loop && (n -= t.loopedSlides ?? 0, t.loopDestroy());
@@ -4334,13 +4334,13 @@ function Ma(e) {
   }
   t.recalcSlides(), s.loop && t.loopCreate(), (!s.observer || t.isElement) && t.update(), s.loop ? t.slideTo(i + (t.loopedSlides ?? 0), 0, !1) : t.slideTo(i, 0, !1);
 }
-const Ia = ({ swiper: e }) => {
+const Ra = ({ swiper: e }) => {
   Object.assign(e, {
-    appendSlide: xa.bind(e),
-    prependSlide: Ca.bind(e),
-    addSlide: _a.bind(e),
-    removeSlide: Ma.bind(e),
-    removeAllSlides: La.bind(e)
+    appendSlide: La.bind(e),
+    prependSlide: Ma.bind(e),
+    addSlide: Ca.bind(e),
+    removeSlide: Pa.bind(e),
+    removeAllSlides: Ia.bind(e)
   });
 };
 function Ae(e) {
@@ -4380,7 +4380,7 @@ function Me({ swiper: e, duration: t, transformElements: s, allSlides: a }) {
   const { activeIndex: n } = e, i = (u) => {
     if (!u.parentElement)
       return e.slides.find((d) => d.shadowRoot && d.shadowRoot === u.parentNode);
-    if (ke(u.parentElement))
+    if ($e(u.parentElement))
       return u.parentElement;
   };
   if (e.params.virtualTranslate && t !== 0) {
@@ -4399,7 +4399,7 @@ function Me({ swiper: e, duration: t, transformElements: s, allSlides: a }) {
     });
   }
 }
-const Pa = ({ swiper: e, extendParams: t, on: s }) => {
+const Oa = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     fadeEffect: {
       crossFade: !1,
@@ -4467,7 +4467,7 @@ const Pa = ({ swiper: e, extendParams: t, on: s }) => {
       virtualTranslate: !e.params.cssMode
     })
   });
-}, Ra = ({ swiper: e, extendParams: t, on: s }) => {
+}, wa = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     cubeEffect: {
       slideShadows: !0,
@@ -4488,7 +4488,7 @@ const Pa = ({ swiper: e, extendParams: t, on: s }) => {
     swiper: e,
     on: s,
     setTranslate: () => {
-      const { el: l, wrapperEl: p, slides: c, width: f, height: T, rtlTranslate: o, size: r } = e, h = $e(e), E = a(), S = e.isHorizontal(), g = !!(e.virtual && e.params.virtual?.enabled);
+      const { el: l, wrapperEl: p, slides: c, width: f, height: T, rtlTranslate: o, size: r } = e, h = ke(e), E = a(), S = e.isHorizontal(), g = !!(e.virtual && e.params.virtual?.enabled);
       let m = 0, v = null;
       E.shadow && (S ? (v = e.wrapperEl.querySelector(".swiper-cube-shadow"), v || (v = ne("div", "swiper-cube-shadow"), e.wrapperEl.append(v)), v.style.height = `${f}px`) : (v = l.querySelector(".swiper-cube-shadow"), v || (v = ne("div", "swiper-cube-shadow"), l.append(v))));
       for (let y = 0; y < c.length; y += 1) {
@@ -4497,11 +4497,11 @@ const Pa = ({ swiper: e, extendParams: t, on: s }) => {
         g && (A = parseInt(L.getAttribute("data-swiper-slide-index") ?? "0", 10));
         let O = A * 90, C = Math.floor(O / 360);
         o && (O = -O, C = Math.floor(-O / 360));
-        const k = Math.max(Math.min(L.progress ?? 0, 1), -1);
+        const $ = Math.max(Math.min(L.progress ?? 0, 1), -1);
         let _ = 0, b = 0, M = 0;
         A % 4 === 0 ? (_ = -C * 4 * r, M = 0) : (A - 1) % 4 === 0 ? (_ = 0, M = -C * 4 * r) : (A - 2) % 4 === 0 ? (_ = r + C * 4 * r, M = r) : (A - 3) % 4 === 0 && (_ = -r, M = 3 * r + r * 4 * C), o && (_ = -_), S || (b = _, _ = 0);
         const x = `rotateX(${h(S ? 0 : -O)}deg) rotateY(${h(S ? O : 0)}deg) translate3d(${_}px, ${b}px, ${M}px)`;
-        k <= 1 && k > -1 && (m = A * 90 + k * 90, o && (m = -A * 90 - k * 90)), L.style.transform = x, E.slideShadows && n(L, k, S);
+        $ <= 1 && $ > -1 && (m = A * 90 + $ * 90, o && (m = -A * 90 - $ * 90)), L.style.transform = x, E.slideShadows && n(L, $, S);
       }
       if (p.style.transformOrigin = `50% 50% -${r / 2}px`, p.style.setProperty("-webkit-transform-origin", `50% 50% -${r / 2}px`), E.shadow && v)
         if (S)
@@ -4550,7 +4550,7 @@ function ye(e, t, s) {
   const d = ne("div", a.split(" "));
   return n.append(d), d;
 }
-const Oa = ({ swiper: e, extendParams: t, on: s }) => {
+const Da = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     flipEffect: {
       slideShadows: !0,
@@ -4569,7 +4569,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
     swiper: e,
     on: s,
     setTranslate: () => {
-      const { slides: l, rtlTranslate: p } = e, c = a(), f = $e(e);
+      const { slides: l, rtlTranslate: p } = e, c = a(), f = ke(e);
       for (let T = 0; T < l.length; T += 1) {
         const o = l[T];
         let r = o.progress ?? 0;
@@ -4606,7 +4606,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
       virtualTranslate: !e.params.cssMode
     })
   });
-}, wa = ({ swiper: e, extendParams: t, on: s }) => {
+}, Na = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     coverflowEffect: {
       rotate: 50,
@@ -4625,13 +4625,13 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
     swiper: e,
     on: s,
     setTranslate: () => {
-      const { width: u, height: d, slides: l, slidesSizesGrid: p } = e, c = a(), f = e.isHorizontal(), T = e.translate, o = f ? -T + u / 2 : -T + d / 2, r = f ? c.rotate : -c.rotate, h = c.depth, E = $e(e);
+      const { width: u, height: d, slides: l, slidesSizesGrid: p } = e, c = a(), f = e.isHorizontal(), T = e.translate, o = f ? -T + u / 2 : -T + d / 2, r = f ? c.rotate : -c.rotate, h = c.depth, E = ke(e);
       for (let S = 0, g = l.length; S < g; S += 1) {
         const m = l[S], v = p[S], y = m.swiperSlideOffset ?? 0, L = (o - y - v / 2) / v, A = typeof c.modifier == "function" ? c.modifier(L) : L * c.modifier;
-        let O = f ? r * A : 0, C = f ? 0 : r * A, k = -h * Math.abs(A), _ = typeof c.stretch == "string" && c.stretch.indexOf("%") !== -1 ? parseFloat(c.stretch) / 100 * v : c.stretch, b = f ? 0 : _ * A, M = f ? _ * A : 0, x = 1 - (1 - c.scale) * Math.abs(A);
-        Math.abs(M) < 1e-3 && (M = 0), Math.abs(b) < 1e-3 && (b = 0), Math.abs(k) < 1e-3 && (k = 0), Math.abs(O) < 1e-3 && (O = 0), Math.abs(C) < 1e-3 && (C = 0), Math.abs(x) < 1e-3 && (x = 0);
-        const I = `translate3d(${M}px,${b}px,${k}px)  rotateX(${E(C)}deg) rotateY(${E(O)}deg) scale(${x})`, $ = Ie(c, m);
-        if ($.style.transform = I, m.style.zIndex = String(-Math.abs(Math.round(A)) + 1), c.slideShadows) {
+        let O = f ? r * A : 0, C = f ? 0 : r * A, $ = -h * Math.abs(A), _ = typeof c.stretch == "string" && c.stretch.indexOf("%") !== -1 ? parseFloat(c.stretch) / 100 * v : c.stretch, b = f ? 0 : _ * A, M = f ? _ * A : 0, x = 1 - (1 - c.scale) * Math.abs(A);
+        Math.abs(M) < 1e-3 && (M = 0), Math.abs(b) < 1e-3 && (b = 0), Math.abs($) < 1e-3 && ($ = 0), Math.abs(O) < 1e-3 && (O = 0), Math.abs(C) < 1e-3 && (C = 0), Math.abs(x) < 1e-3 && (x = 0);
+        const I = `translate3d(${M}px,${b}px,${$}px)  rotateX(${E(C)}deg) rotateY(${E(O)}deg) scale(${x})`, k = Ie(c, m);
+        if (k.style.transform = I, m.style.zIndex = String(-Math.abs(Math.round(A)) + 1), c.slideShadows) {
           let V = f ? m.querySelector(".swiper-slide-shadow-left") : m.querySelector(".swiper-slide-shadow-top"), j = f ? m.querySelector(".swiper-slide-shadow-right") : m.querySelector(".swiper-slide-shadow-bottom");
           V || (V = ye("coverflow", m, f ? "left" : "top")), j || (j = ye("coverflow", m, f ? "right" : "bottom")), V && (V.style.opacity = String(A > 0 ? A : 0)), j && (j.style.opacity = String(-A > 0 ? -A : 0));
         }
@@ -4649,7 +4649,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
       watchSlidesProgress: !0
     })
   });
-}, Da = ({ swiper: e, extendParams: t, on: s }) => {
+}, za = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     creativeEffect: {
       limitProgress: 1,
@@ -4679,7 +4679,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
     swiper: e,
     on: s,
     setTranslate: () => {
-      const { slides: d, wrapperEl: l, slidesSizesGrid: p } = e, c = a(), { progressMultiplier: f } = c, T = e.params.centeredSlides, o = $e(e);
+      const { slides: d, wrapperEl: l, slidesSizesGrid: p } = e, c = a(), { progressMultiplier: f } = c, T = e.params.centeredSlides, o = ke(e);
       if (T) {
         const r = p[0] / 2 - (e.params.slidesOffsetBefore ?? 0);
         l.style.transform = `translateX(calc(50% - ${r}px))`;
@@ -4706,7 +4706,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
         }), y.forEach((x, I) => {
           y[I] = A.rotate[I] * Math.abs(S * f);
         }), h.style.zIndex = String(-Math.abs(Math.round(E)) + d.length);
-        const O = v.join(", "), C = `rotateX(${o(y[0])}deg) rotateY(${o(y[1])}deg) rotateZ(${o(y[2])}deg)`, k = g < 0 ? `scale(${1 + (1 - A.scale) * g * f})` : `scale(${1 - (1 - A.scale) * g * f})`, _ = g < 0 ? 1 + (1 - A.opacity) * g * f : 1 - (1 - A.opacity) * g * f, b = `translate3d(${O}) ${C} ${k}`;
+        const O = v.join(", "), C = `rotateX(${o(y[0])}deg) rotateY(${o(y[1])}deg) rotateZ(${o(y[2])}deg)`, $ = g < 0 ? `scale(${1 + (1 - A.scale) * g * f})` : `scale(${1 - (1 - A.scale) * g * f})`, _ = g < 0 ? 1 + (1 - A.opacity) * g * f : 1 - (1 - A.opacity) * g * f, b = `translate3d(${O}) ${C} ${$}`;
         if (L && A.shadow || !L) {
           let x = h.querySelector(".swiper-slide-shadow");
           if (!x && A.shadow && (x = ye("creative", h)), x) {
@@ -4732,7 +4732,7 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
       virtualTranslate: !e.params.cssMode
     })
   });
-}, Na = ({ swiper: e, extendParams: t, on: s }) => {
+}, $a = ({ swiper: e, extendParams: t, on: s }) => {
   t({
     cardsEffect: {
       slideShadows: !0,
@@ -4757,8 +4757,8 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
         let g = e.params.cssMode ? -S - e.translate : -S, m = 0;
         const v = -100 * Math.abs(E);
         let y = 1, L = -p.perSlideRotate * E, A = p.perSlideOffset - Math.abs(E) * 0.75;
-        const O = e.virtual && e.params.virtual?.enabled ? e.virtual.from + o : o, C = (O === d || O === d - 1) && E > 0 && E < 1 && (f || e.params.cssMode) && (T ?? 0) < (c ?? 0), k = (O === d || O === d + 1) && E < 0 && E > -1 && (f || e.params.cssMode) && (T ?? 0) > (c ?? 0);
-        if (C || k) {
+        const O = e.virtual && e.params.virtual?.enabled ? e.virtual.from + o : o, C = (O === d || O === d - 1) && E > 0 && E < 1 && (f || e.params.cssMode) && (T ?? 0) < (c ?? 0), $ = (O === d || O === d + 1) && E < 0 && E > -1 && (f || e.params.cssMode) && (T ?? 0) > (c ?? 0);
+        if (C || $) {
           const x = (1 - Math.abs((Math.abs(E) - 0.5) / 0.5)) ** 0.5;
           L += -28 * E * x, y += -0.5 * x, A += 96 * x, m = `${(p.rotate || e.isHorizontal() ? -25 : 0) * x * Math.abs(E)}%`;
         }
@@ -4797,13 +4797,11 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
       virtualTranslate: !e.params.cssMode
     })
   });
-}, za = [
-  ra,
-  la,
+}, ka = [
   oa,
   da,
-  ua,
-  pa,
+  ca,
+  fa,
   ma,
   ha,
   ga,
@@ -4814,24 +4812,31 @@ const Oa = ({ swiper: e, extendParams: t, on: s }) => {
   ya,
   ba,
   Aa,
-  Ia,
-  Pa,
+  _a,
+  xa,
   Ra,
   Oa,
   wa,
   Da,
-  Na
+  Na,
+  za,
+  $a
 ];
-te.use(za);
-function Mt(e) {
+te.use(ka);
+function Pt(e) {
   return e?.getAttribute("class")?.trim() || void 0;
 }
-function H(e, t, s) {
+function Ga(e, t) {
+  if (!e.classList || !t.classList) return "";
+  const s = Array.from(e.classList || []), a = Array.from(t.classList || []), n = s.filter((i) => i && !a.includes(i));
+  return n.length > 0 ? n.join(" ") : "";
+}
+function F(e, t, s) {
   const a = e.getAttribute(t)?.trim();
   if (!(!a || a === s))
     return a;
 }
-function It(e, t, s) {
+function Rt(e, t, s) {
   const a = e.getAttribute(t)?.trim();
   if (!a) return;
   if (a.toLowerCase() === "auto") return "auto";
@@ -4858,55 +4863,55 @@ function D(e, t, s) {
     if (a === "false") return s === !1 ? void 0 : !1;
   }
 }
-function pt(e) {
+function ht(e) {
   if (typeof e != "object" || e === null) return !1;
   const t = Object.getPrototypeOf(e);
   return t === Object.prototype || t === null;
 }
-function Pt(e) {
-  if (!pt(e)) return e;
+function Ot(e) {
+  if (!ht(e)) return e;
   const t = e;
   for (const s in t) {
     const a = t[s];
-    a == null ? delete t[s] : pt(a) && (Pt(a), Object.keys(a).length === 0 && delete t[s]);
+    a == null ? delete t[s] : ht(a) && (Ot(a), Object.keys(a).length === 0 && delete t[s]);
   }
   return e;
 }
-function Rt(e, t) {
+function wt(e, t) {
   return e.find((s) => s.name?.toLowerCase() === t?.toLowerCase());
 }
-function ka(e, t, s) {
-  const a = Rt(e, t);
+function Ba(e, t, s) {
+  const a = wt(e, t);
   return a ? a.swiper ? a : (console.error(`[MANIPULATION] Invalid Swiper instance in Waterfall "${t}"`), null) : (console.warn(`[MANIPULATION] No Waterfall found with name: "${t}"`, s), null);
 }
-function $a(e, t, s) {
+function Ha(e, t, s) {
   const a = e.filter((n) => n.name?.toLowerCase() === t?.toLowerCase()).map((n) => n.swiper);
   return s && console.log(`📊 Found ${a.length} matching waterfall(s) for "${t}"`), a;
 }
-function Ga() {
+function Fa() {
   document.querySelectorAll('[waterfall] .swiper-wrapper[role="list"]').forEach((e) => {
     e.removeAttribute("role");
   });
 }
-const ce = "waterfall", Ba = "waterfall-debug-mode", Ha = "waterfall-a11y-container-message", Fa = "waterfall-a11y-container-role", Va = "waterfall-a11y-container-role-description-message", Wa = "waterfall-a11y-enabled", Ya = "waterfall-a11y-first-slide-message", Xa = "waterfall-a11y-id", Ua = "waterfall-a11y-item-role-description-message", qa = "waterfall-a11y-last-slide-message", ja = "waterfall-a11y-next-slide-message", Ka = "waterfall-a11y-notification-class", Za = "waterfall-a11y-pagination-bullet-message", Qa = "waterfall-a11y-prev-slide-message", Ja = "waterfall-a11y-scroll-on-focus", en = "waterfall-a11y-slide-label-message", tn = "waterfall-a11y-slide-role", sn = ["mobile", "mobile-large", "tablet", "desktop", "desktop-small", "desktop-large"], an = (e, t) => `${e}-${t}`, et = "waterfall-controller-control", nn = "waterfall-controller-by", rn = "waterfall-controller-inverse", ln = "waterfall-fade-effect-mode", on = "waterfall-coverflow-effect-depth", dn = "waterfall-coverflow-effect-modifier", cn = "waterfall-coverflow-effect-rotate", fn = "waterfall-coverflow-effect-scale", un = "waterfall-coverflow-effect-slide-shadows", pn = "waterfall-coverflow-effect-stretch", mn = "waterfall-flip-effect-limit-rotation", hn = "waterfall-flip-effect-slide-shadows", gn = "waterfall-cube-effect-shadow", Tn = "waterfall-cube-effect-shadow-offset", vn = "waterfall-cube-effect-shadow-scale", En = "waterfall-cube-effect-slide-shadows", Sn = "waterfall-cards-effect-per-slide-offset", yn = "waterfall-cards-effect-per-slide-rotate", bn = "waterfall-cards-effect-rotate", An = "waterfall-cards-effect-slide-shadows", _n = "waterfall-allow-slide-next", xn = "waterfall-allow-slide-prev", Cn = "waterfall-allow-touch-move", Ln = "waterfall-auto-height", Mn = "waterfall-breakpoints-base", In = "waterfall-center-insufficient-slides", Ot = "waterfall-centered-slides", Pn = "waterfall-centered-slides-bounds", Rn = "waterfall-container-modifier-class", On = "waterfall-create-elements", wn = "waterfall-css-mode", Dn = "waterfall-direction", Nn = "waterfall-edge-swipe-detection", zn = "waterfall-edge-swipe-threshold", kn = "waterfall-effect", $n = "waterfall-enabled", Gn = "waterfall-events-prefix", Bn = "waterfall-focusable-elements", Hn = "waterfall-follow-finger", Fn = "waterfall-grab-cursor", Vn = "waterfall-height", Wn = "waterfall-init", Yn = "waterfall-initial-slide", Xn = "waterfall-lazy-preload-prev-next", Un = "waterfall-lazy-preloader-class", qn = "waterfall-long-swipes", jn = "waterfall-long-swipes-ms", Kn = "waterfall-long-swipes-ratio", mt = "waterfall-loop", Zn = "waterfall-loop-add-blank-slides", Qn = "waterfall-loop-additional-slides", Jn = "waterfall-loop-prevents-sliding", ei = "waterfall-max-backface-hidden-slides", ti = "waterfall-nested", si = "waterfall-no-swiping", ai = "waterfall-no-swiping-class", ni = "waterfall-no-swiping-selector", ii = "waterfall-normalize-slide-index", ri = "waterfall-observe-parents", li = "waterfall-observe-slide-children", oi = "waterfall-observer", di = "waterfall-one-way-movement", ci = "waterfall-passive-listeners", fi = "waterfall-prevent-clicks", ui = "waterfall-prevent-clicks-propagation", pi = "waterfall-prevent-interaction-on-transition", mi = "waterfall-resistance", hi = "waterfall-resistance-ratio", gi = "waterfall-resize-observer", ht = "waterfall-rewind", Ti = "waterfall-round-lengths", vi = "waterfall-run-callbacks-on-init", Ei = "waterfall-set-wrapper-size", Si = "waterfall-short-swipes", yi = "waterfall-simulate-touch", bi = "waterfall-slide-active-class", Ai = "waterfall-slide-class", _i = "waterfall-slide-blank-class", xi = "waterfall-slide-fully-visible-class", Ci = "waterfall-slide-next-class", Li = "waterfall-slide-prev-class", Mi = "waterfall-slide-to-clicked-slide", Ii = "waterfall-slide-visible-class", Pi = "waterfall-slides-offset-after", Ri = "waterfall-slides-offset-before", wt = "waterfall-slides-per-group", Oi = "waterfall-slides-per-group-auto", wi = "waterfall-slides-per-group-skip", Dt = "waterfall-slides-per-view", Nt = "waterfall-space-between", Di = "waterfall-speed", Ni = "waterfall-swipe-handler", zi = "waterfall-swiper-element-node-name", ki = "waterfall-threshold", $i = "waterfall-touch-angle", Gi = "waterfall-touch-events-target", Bi = "waterfall-touch-move-stop-propagation", Hi = "waterfall-touch-ratio", Fi = "waterfall-touch-release-on-edges", Vi = "waterfall-touch-start-force-prevent-default", Wi = "waterfall-touch-start-prevent-default", Yi = "waterfall-unique-nav-elements", Xi = "waterfall-update-on-window-resize", Ui = "waterfall-url", qi = "waterfall-user-agent", ji = "waterfall-virtual-translate", Ki = "waterfall-watch-overflow", Zi = "waterfall-watch-slides-progress", Qi = "waterfall-width", Ji = "waterfall-wrapper-class", er = "waterfall-hash-navigation-replace-state", tr = "waterfall-hash-navigation-watch-state", sr = "waterfall-history-keep-query", ar = "waterfall-history-key", nr = "waterfall-history-replace-state", ir = "waterfall-history-root", rr = "waterfall-keyboard-enabled", lr = "waterfall-keyboard-only-in-viewport", or = "waterfall-keyboard-page-up-down", dr = "waterfall-mousewheel-enabled", cr = "waterfall-mousewheel-events-target", fr = "waterfall-mousewheel-force-to-axis", ur = "waterfall-mousewheel-invert", pr = "waterfall-mousewheel-no-mousewheel-class", mr = "waterfall-mousewheel-release-on-edges", hr = "waterfall-mousewheel-sensitivity", gr = "waterfall-mousewheel-threshold-delta", Tr = "waterfall-mousewheel-threshold-time", vr = "waterfall-grid-rows", Er = "waterfall-grid-fill", Sr = "waterfall-navigation-disabled-class", yr = "waterfall-navigation-enabled", br = "waterfall-navigation-hidden-class", Ar = "waterfall-navigation-hide-on-click", _r = "waterfall-navigation-lock-class", xr = "waterfall-navigation-navigation-disabled-class", Cr = "waterfall-pagination-type", Lr = "waterfall-pagination-bullet-class", Mr = "waterfall-pagination-bullet-active-class", Ir = "waterfall-pagination-clickable", Pr = "waterfall-pagination-clickable-class", Rr = "waterfall-pagination-current-class", Or = "waterfall-pagination-dynamic-bullets", wr = "waterfall-pagination-dynamic-main-bullets", Dr = "waterfall-pagination-enabled", Nr = "waterfall-pagination-hidden-class", zr = "waterfall-pagination-hide-on-click", kr = "waterfall-pagination-horizontal-class", $r = "waterfall-pagination-lock-class", Gr = "waterfall-pagination-modifier-class", Br = "waterfall-pagination-pagination-disabled-class", Hr = "waterfall-pagination-progressbar-fill-class", Fr = "waterfall-pagination-progressbar-opposite", Vr = "waterfall-pagination-progressbar-opposite-class", Wr = "waterfall-pagination-total-class", Yr = "waterfall-pagination-vertical-class", zt = "waterfall-autoplay", kt = "waterfall-smooth-autoplay", Xr = "waterfall-autoplay-delay", Ur = "waterfall-autoplay-disable-on-interaction", qr = "waterfall-autoplay-reverse-direction", $t = "waterfall-autoplay-pause-on-mouse-enter", jr = "waterfall-autoplay-stop-on-last-slide", Kr = "waterfall-autoplay-wait-for-transition", Zr = "waterfall-autoplay-control-enabled", Qr = "waterfall-autoplay-control-default-state", Jr = "waterfall-free-mode-enabled", el = "waterfall-free-mode-minimum-velocity", tl = "waterfall-free-mode-momentum", sl = "waterfall-free-mode-momentum-bounce", al = "waterfall-free-mode-momentum-bounce-ratio", nl = "waterfall-free-mode-momentum-ratio", il = "waterfall-free-mode-momentum-velocity-ratio", rl = "waterfall-free-mode-sticky", ll = "waterfall-scrollbar-drag-class", ol = "waterfall-scrollbar-drag-size", dl = "waterfall-scrollbar-draggable", cl = "waterfall-scrollbar-enabled", fl = "waterfall-scrollbar-hide", ul = "waterfall-scrollbar-horizontal-class", pl = "waterfall-scrollbar-lock-class", ml = "waterfall-scrollbar-scrollbar-disabled-class", hl = "waterfall-scrollbar-vertical-class", gl = "waterfall-scrollbar-snap-on-release", tt = "waterfall-thumbs-swiper", Tl = "waterfall-thumbs-auto-scroll-offset", vl = "waterfall-thumbs-multiple-active-thumbs", El = "waterfall-thumbs-slide-thumb-active-class", Sl = "waterfall-thumbs-thumbs-container-class", yl = "waterfall-add-slide", gt = "waterfall-add-index", bl = "waterfall-append-slide", Al = "waterfall-prepend-slide", _l = "waterfall-remove-slide", Tt = "waterfall-remove-index", xl = "waterfall-zoom-container-class", Cl = "waterfall-zoom-limit-to-original-size", Ll = "waterfall-zoom-max-ratio", Ml = "waterfall-zoom-min-ratio", Il = "waterfall-zoom-pan-on-mouse-move", Pl = "waterfall-zoom-toggle", Rl = "waterfall-zoom-zoomed-slide-class", Ol = "waterfall-parallax-enabled", yo = "data-swiper-parallax", bo = "data-swiper-parallax-x", Ao = "data-swiper-parallax-y", _o = "data-swiper-parallax-scale", xo = "data-swiper-parallax-opacity", Co = "data-swiper-parallax-rotate", Lo = "data-swiper-parallax-duration", wl = "waterfall-callback-slide-change", re = "waterfall-el", Dl = "pagination", Nl = "pagination-bullet", zl = "navigation-next", kl = "navigation-prev", $l = "scrollbar", Gl = "scrollbar-drag", Bl = "slide-count", Hl = "autoplay-control", Fl = "autoplay-control-pause", Vl = "autoplay-control-play";
-function Wl(e, t, s) {
-  e.allowSlideNext = D(t, _n, !0), e.allowSlidePrev = D(t, xn, !0), e.navigation = {
-    disabledClass: H(t, Sr, "swiper-button-disabled"),
-    enabled: D(t, yr),
-    hiddenClass: H(t, br, "swiper-button-hidden"),
-    hideOnClick: D(t, Ar, !1),
-    lockClass: H(t, _r, "swiper-button-lock"),
-    navigationDisabledClass: H(t, xr, "swiper-navigation-disabled"),
-    nextEl: `[${ce}='${s}'] [${re}=${zl}]`,
-    prevEl: `[${ce}='${s}'] [${re}=${kl}]`
+const ce = "waterfall", Va = "waterfall-debug-mode", Wa = "waterfall-a11y-container-message", Ya = "waterfall-a11y-container-role", Xa = "waterfall-a11y-container-role-description-message", Ua = "waterfall-a11y-enabled", qa = "waterfall-a11y-first-slide-message", ja = "waterfall-a11y-id", Ka = "waterfall-a11y-item-role-description-message", Za = "waterfall-a11y-last-slide-message", Qa = "waterfall-a11y-next-slide-message", Ja = "waterfall-a11y-notification-class", en = "waterfall-a11y-pagination-bullet-message", tn = "waterfall-a11y-prev-slide-message", sn = "waterfall-a11y-scroll-on-focus", an = "waterfall-a11y-slide-label-message", nn = "waterfall-a11y-slide-role", rn = ["mobile", "mobile-large", "tablet", "desktop", "desktop-small", "desktop-large"], ln = (e, t) => `${e}-${t}`, et = "waterfall-controller-control", on = "waterfall-controller-by", dn = "waterfall-controller-inverse", cn = "waterfall-fade-effect-mode", fn = "waterfall-coverflow-effect-depth", un = "waterfall-coverflow-effect-modifier", pn = "waterfall-coverflow-effect-rotate", mn = "waterfall-coverflow-effect-scale", hn = "waterfall-coverflow-effect-slide-shadows", gn = "waterfall-coverflow-effect-stretch", Tn = "waterfall-flip-effect-limit-rotation", vn = "waterfall-flip-effect-slide-shadows", En = "waterfall-cube-effect-shadow", Sn = "waterfall-cube-effect-shadow-offset", yn = "waterfall-cube-effect-shadow-scale", bn = "waterfall-cube-effect-slide-shadows", An = "waterfall-cards-effect-per-slide-offset", _n = "waterfall-cards-effect-per-slide-rotate", xn = "waterfall-cards-effect-rotate", Cn = "waterfall-cards-effect-slide-shadows", Ln = "waterfall-allow-slide-next", Mn = "waterfall-allow-slide-prev", In = "waterfall-allow-touch-move", Pn = "waterfall-auto-height", Rn = "waterfall-breakpoints-base", On = "waterfall-center-insufficient-slides", Dt = "waterfall-centered-slides", wn = "waterfall-centered-slides-bounds", Dn = "waterfall-container-modifier-class", Nn = "waterfall-create-elements", zn = "waterfall-css-mode", $n = "waterfall-direction", kn = "waterfall-edge-swipe-detection", Gn = "waterfall-edge-swipe-threshold", Bn = "waterfall-effect", Hn = "waterfall-enabled", Fn = "waterfall-events-prefix", Vn = "waterfall-focusable-elements", Wn = "waterfall-follow-finger", Yn = "waterfall-grab-cursor", Xn = "waterfall-height", Un = "waterfall-init", qn = "waterfall-initial-slide", jn = "waterfall-lazy-preload-prev-next", Kn = "waterfall-lazy-preloader-class", Zn = "waterfall-long-swipes", Qn = "waterfall-long-swipes-ms", Jn = "waterfall-long-swipes-ratio", gt = "waterfall-loop", ei = "waterfall-loop-add-blank-slides", ti = "waterfall-loop-additional-slides", si = "waterfall-loop-prevents-sliding", ai = "waterfall-max-backface-hidden-slides", ni = "waterfall-nested", ii = "waterfall-no-swiping", ri = "waterfall-no-swiping-class", li = "waterfall-no-swiping-selector", oi = "waterfall-normalize-slide-index", di = "waterfall-observe-parents", ci = "waterfall-observe-slide-children", fi = "waterfall-observer", ui = "waterfall-one-way-movement", pi = "waterfall-passive-listeners", mi = "waterfall-prevent-clicks", hi = "waterfall-prevent-clicks-propagation", gi = "waterfall-prevent-interaction-on-transition", Ti = "waterfall-resistance", vi = "waterfall-resistance-ratio", Ei = "waterfall-resize-observer", Tt = "waterfall-rewind", Si = "waterfall-round-lengths", yi = "waterfall-run-callbacks-on-init", bi = "waterfall-set-wrapper-size", Ai = "waterfall-short-swipes", _i = "waterfall-simulate-touch", xi = "waterfall-slide-active-class", Ci = "waterfall-slide-class", Li = "waterfall-slide-blank-class", Mi = "waterfall-slide-fully-visible-class", Ii = "waterfall-slide-next-class", Pi = "waterfall-slide-prev-class", Ri = "waterfall-slide-to-clicked-slide", Oi = "waterfall-slide-visible-class", wi = "waterfall-slides-offset-after", Di = "waterfall-slides-offset-before", Nt = "waterfall-slides-per-group", Ni = "waterfall-slides-per-group-auto", zi = "waterfall-slides-per-group-skip", zt = "waterfall-slides-per-view", $t = "waterfall-space-between", $i = "waterfall-speed", ki = "waterfall-swipe-handler", Gi = "waterfall-swiper-element-node-name", Bi = "waterfall-threshold", Hi = "waterfall-touch-angle", Fi = "waterfall-touch-events-target", Vi = "waterfall-touch-move-stop-propagation", Wi = "waterfall-touch-ratio", Yi = "waterfall-touch-release-on-edges", Xi = "waterfall-touch-start-force-prevent-default", Ui = "waterfall-touch-start-prevent-default", qi = "waterfall-unique-nav-elements", ji = "waterfall-update-on-window-resize", Ki = "waterfall-url", Zi = "waterfall-user-agent", Qi = "waterfall-virtual-translate", Ji = "waterfall-watch-overflow", er = "waterfall-watch-slides-progress", tr = "waterfall-width", sr = "waterfall-wrapper-class", ar = "waterfall-hash-navigation-replace-state", nr = "waterfall-hash-navigation-watch-state", ir = "waterfall-history-keep-query", rr = "waterfall-history-key", lr = "waterfall-history-replace-state", or = "waterfall-history-root", dr = "waterfall-keyboard-enabled", cr = "waterfall-keyboard-only-in-viewport", fr = "waterfall-keyboard-page-up-down", ur = "waterfall-mousewheel-enabled", pr = "waterfall-mousewheel-events-target", mr = "waterfall-mousewheel-force-to-axis", hr = "waterfall-mousewheel-invert", gr = "waterfall-mousewheel-no-mousewheel-class", Tr = "waterfall-mousewheel-release-on-edges", vr = "waterfall-mousewheel-sensitivity", Er = "waterfall-mousewheel-threshold-delta", Sr = "waterfall-mousewheel-threshold-time", yr = "waterfall-grid-rows", br = "waterfall-grid-fill", Ar = "waterfall-navigation-disabled-class", _r = "waterfall-navigation-enabled", xr = "waterfall-navigation-hidden-class", Cr = "waterfall-navigation-hide-on-click", Lr = "waterfall-navigation-lock-class", Mr = "waterfall-navigation-navigation-disabled-class", Ir = "waterfall-pagination-type", Pr = "waterfall-pagination-clickable", Rr = "waterfall-pagination-clickable-class", Or = "waterfall-pagination-current-class", wr = "waterfall-pagination-dynamic-bullets", Dr = "waterfall-pagination-dynamic-main-bullets", Nr = "waterfall-pagination-enabled", zr = "waterfall-pagination-hidden-class", $r = "waterfall-pagination-hide-on-click", kr = "waterfall-pagination-horizontal-class", Gr = "waterfall-pagination-lock-class", Br = "waterfall-pagination-modifier-class", Hr = "waterfall-pagination-pagination-disabled-class", Fr = "waterfall-pagination-progressbar-fill-class", Vr = "waterfall-pagination-progressbar-opposite", Wr = "waterfall-pagination-progressbar-opposite-class", Yr = "waterfall-pagination-total-class", Xr = "waterfall-pagination-vertical-class", kt = "waterfall-autoplay", Gt = "waterfall-smooth-autoplay", Ur = "waterfall-autoplay-delay", qr = "waterfall-autoplay-disable-on-interaction", jr = "waterfall-autoplay-reverse-direction", Bt = "waterfall-autoplay-pause-on-mouse-enter", Kr = "waterfall-autoplay-stop-on-last-slide", Zr = "waterfall-autoplay-wait-for-transition", Qr = "waterfall-autoplay-control-enabled", Jr = "waterfall-autoplay-control-default-state", el = "waterfall-free-mode-enabled", tl = "waterfall-free-mode-minimum-velocity", sl = "waterfall-free-mode-momentum", al = "waterfall-free-mode-momentum-bounce", nl = "waterfall-free-mode-momentum-bounce-ratio", il = "waterfall-free-mode-momentum-ratio", rl = "waterfall-free-mode-momentum-velocity-ratio", ll = "waterfall-free-mode-sticky", ol = "waterfall-scrollbar-drag-size", dl = "waterfall-scrollbar-draggable", cl = "waterfall-scrollbar-enabled", fl = "waterfall-scrollbar-hide", ul = "waterfall-scrollbar-horizontal-class", pl = "waterfall-scrollbar-lock-class", ml = "waterfall-scrollbar-scrollbar-disabled-class", hl = "waterfall-scrollbar-vertical-class", gl = "waterfall-scrollbar-snap-on-release", tt = "waterfall-thumbs-swiper", Tl = "waterfall-thumbs-auto-scroll-offset", vl = "waterfall-thumbs-multiple-active-thumbs", El = "waterfall-thumbs-slide-thumb-active-class", Sl = "waterfall-thumbs-thumbs-container-class", yl = "waterfall-add-slide", vt = "waterfall-add-index", bl = "waterfall-append-slide", Al = "waterfall-prepend-slide", _l = "waterfall-remove-slide", Et = "waterfall-remove-index", xl = "waterfall-zoom-container-class", Cl = "waterfall-zoom-limit-to-original-size", Ll = "waterfall-zoom-max-ratio", Ml = "waterfall-zoom-min-ratio", Il = "waterfall-zoom-pan-on-mouse-move", Pl = "waterfall-zoom-toggle", Rl = "waterfall-zoom-zoomed-slide-class", Ol = "waterfall-parallax-enabled", bo = "data-swiper-parallax", Ao = "data-swiper-parallax-x", _o = "data-swiper-parallax-y", xo = "data-swiper-parallax-scale", Co = "data-swiper-parallax-opacity", Lo = "data-swiper-parallax-rotate", Mo = "data-swiper-parallax-duration", wl = "waterfall-callback-slide-change", ie = "waterfall-el", Dl = "pagination", st = "pagination-bullet", at = "pagination-bullet-active", Nl = "navigation-next", zl = "navigation-prev", $l = "scrollbar", kl = "scrollbar-drag", Gl = "slide-count", Bl = "autoplay-control", Hl = "autoplay-control-pause", Fl = "autoplay-control-play";
+function Vl(e, t, s) {
+  e.allowSlideNext = D(t, Ln, !0), e.allowSlidePrev = D(t, Mn, !0), e.navigation = {
+    disabledClass: F(t, Ar, "swiper-button-disabled"),
+    enabled: D(t, _r),
+    hiddenClass: F(t, xr, "swiper-button-hidden"),
+    hideOnClick: D(t, Cr, !1),
+    lockClass: F(t, Lr, "swiper-button-lock"),
+    navigationDisabledClass: F(t, Mr, "swiper-navigation-disabled"),
+    nextEl: `[${ce}='${s}'] [${ie}=${Nl}]`,
+    prevEl: `[${ce}='${s}'] [${ie}=${zl}]`
   };
 }
-const Yl = [
-  { key: "slidesPerView", attr: Dt, parse: It, swiperDefault: 1 },
-  { key: "slidesPerGroup", attr: wt, parse: Y, swiperDefault: 1 },
-  { key: "spaceBetween", attr: Nt, parse: Y, swiperDefault: 0 },
-  { key: "centeredSlides", attr: Ot, parse: D, swiperDefault: !1 }
-], Xl = [
+const Wl = [
+  { key: "slidesPerView", attr: zt, parse: Rt, swiperDefault: 1 },
+  { key: "slidesPerGroup", attr: Nt, parse: Y, swiperDefault: 1 },
+  { key: "spaceBetween", attr: $t, parse: Y, swiperDefault: 0 },
+  { key: "centeredSlides", attr: Dt, parse: D, swiperDefault: !1 }
+], Yl = [
   { minWidth: 0, cascade: ["mobile", "mobile-large", "tablet"] },
   // Mobile portrait: 479px and below
   { minWidth: 480, cascade: ["mobile-large", "tablet"] },
@@ -4920,62 +4925,93 @@ const Yl = [
   { minWidth: 1440, cascade: ["desktop-large", "desktop-small", "desktop"] }
   // 1440px and up
 ];
-function Ul(e, t) {
-  e.breakpointsBase = H(t, Mn, "window");
+function Xl(e, t) {
+  e.breakpointsBase = F(t, Rn, "window");
   const s = {};
-  Yl.forEach(({ key: a, attr: n, parse: i, swiperDefault: u }) => {
+  Wl.forEach(({ key: a, attr: n, parse: i, swiperDefault: u }) => {
     const d = {};
-    if (sn.forEach((p) => {
-      const c = i(t, an(n, p));
+    if (rn.forEach((p) => {
+      const c = i(t, ln(n, p));
       c !== void 0 && (d[p] = c);
     }), Object.keys(d).length === 0) return;
     const l = i(t, n) ?? u;
-    Xl.forEach(({ minWidth: p, cascade: c }) => {
+    Yl.forEach(({ minWidth: p, cascade: c }) => {
       const f = c.find((T) => d[T] !== void 0);
       s[p] = { ...s[p], [a]: f ? d[f] : l };
     });
   }), e.breakpoints = s;
 }
-function ql(e, t) {
-  const s = t.querySelector(`[${re}=${Dl}]`);
+function Ul(e, t) {
+  if (!t) return;
+  if (!e) {
+    console.warn(
+      `[PAGINATION] "${at}" needs a "${st}" beside it to tell the active class apart from a bullet's ordinary classes. Ignoring it.`,
+      t
+    );
+    return;
+  }
+  const s = Ga(t, e);
+  if (s) {
+    if (s.includes(" ")) {
+      console.warn(
+        `[PAGINATION] "${at}" adds more than one class ("${s}") on top of "${st}", and only one is supported. Ignoring it - give the active element exactly one class the resting one does not have.`,
+        t
+      );
+      return;
+    }
+    return s;
+  }
+}
+function ql(e) {
+  const t = e, s = t.__waterfallBulletDonation;
+  if (s) return s;
+  const a = e.querySelector(`[${ie}=${st}]`), n = e.querySelector(`[${ie}=${at}]`), i = {
+    bulletClass: Pt(a),
+    bulletActiveClass: Ul(a, n),
+    bulletElement: a?.tagName?.toLowerCase()
+  };
+  return t.__waterfallBulletDonation = i, i;
+}
+function jl(e, t) {
+  const s = t.querySelector(`[${ie}=${Dl}]`);
   if (!s) return;
-  const a = H(t, Cr), n = t.querySelector(`[${re}=${Nl}]`);
+  const a = F(t, Ir), n = ql(t);
   e.pagination = {
-    bulletActiveClass: H(t, Mr, "swiper-pagination-bullet-active"),
-    bulletClass: H(t, Lr) ?? Mt(n),
-    bulletElement: n?.tagName?.toLowerCase() || "span",
-    clickable: D(t, Ir, !1),
-    clickableClass: H(t, Pr, "swiper-pagination-clickable"),
-    currentClass: H(t, Rr, "swiper-pagination-current"),
-    dynamicBullets: D(t, Or, !1),
-    dynamicMainBullets: Y(t, wr, 1),
+    bulletActiveClass: n.bulletActiveClass,
+    bulletClass: n.bulletClass,
+    bulletElement: n.bulletElement || "span",
+    clickable: D(t, Pr, !1),
+    clickableClass: F(t, Rr, "swiper-pagination-clickable"),
+    currentClass: F(t, Or, "swiper-pagination-current"),
+    dynamicBullets: D(t, wr, !1),
+    dynamicMainBullets: Y(t, Dr, 1),
     el: s || null,
-    enabled: D(t, Dr),
-    hiddenClass: H(t, Nr, "swiper-pagination-hidden"),
-    hideOnClick: D(t, zr, !0),
-    horizontalClass: H(t, kr, "swiper-pagination-horizontal"),
-    lockClass: H(t, $r, "swiper-pagination-lock"),
-    modifierClass: H(t, Gr, "swiper-pagination-"),
-    paginationDisabledClass: H(
-      t,
-      Br,
-      "swiper-pagination-disabled"
-    ),
-    progressbarFillClass: H(
+    enabled: D(t, Nr),
+    hiddenClass: F(t, zr, "swiper-pagination-hidden"),
+    hideOnClick: D(t, $r, !0),
+    horizontalClass: F(t, kr, "swiper-pagination-horizontal"),
+    lockClass: F(t, Gr, "swiper-pagination-lock"),
+    modifierClass: F(t, Br, "swiper-pagination-"),
+    paginationDisabledClass: F(
       t,
       Hr,
+      "swiper-pagination-disabled"
+    ),
+    progressbarFillClass: F(
+      t,
+      Fr,
       "swiper-pagination-progressbar-fill"
     ),
-    progressbarOpposite: D(t, Fr, !1),
-    progressbarOppositeClass: H(
+    progressbarOpposite: D(t, Vr, !1),
+    progressbarOppositeClass: F(
       t,
-      Vr,
+      Wr,
       "swiper-pagination-progressbar-opposite"
     ),
     renderBullet: i(),
-    totalClass: H(t, Wr, "swiper-pagination-total"),
+    totalClass: F(t, Yr, "swiper-pagination-total"),
     type: u(),
-    verticalClass: H(t, Yr, "swiper-pagination-vertical")
+    verticalClass: F(t, Xr, "swiper-pagination-vertical")
   };
   function i() {
     if (a === "numberBullets")
@@ -4987,104 +5023,104 @@ function ql(e, t) {
     return a === "numberBullets" || a === "bullets" ? "bullets" : a === "fraction" ? "fraction" : a === "progressbar" ? "progressbar" : a === "custom" ? "custom" : "bullets";
   }
 }
-function jl(e, t) {
-  const s = t.querySelector(`[${re}=${$l}]`);
+function Kl(e, t) {
+  const s = t.querySelector(`[${ie}=${$l}]`);
   if (!s) return;
-  const a = s.querySelector(`[${re}=${Gl}]`), n = H(t, ll);
-  n && a?.remove(), e.scrollbar = {
-    dragClass: n ?? Mt(a),
+  const a = s.querySelector(`[${ie}=${kl}]`);
+  e.scrollbar = {
+    dragClass: Pt(a),
     dragSize: be(t, ol, "auto"),
     draggable: D(t, dl, !1),
     el: s || null,
     enabled: D(t, cl),
     hide: D(t, fl, !0),
-    horizontalClass: H(t, ul, "swiper-scrollbar-horizontal"),
-    lockClass: H(t, pl, "swiper-scrollbar-lock"),
-    scrollbarDisabledClass: H(t, ml, "swiper-scrollbar-disabled"),
+    horizontalClass: F(t, ul, "swiper-scrollbar-horizontal"),
+    lockClass: F(t, pl, "swiper-scrollbar-lock"),
+    scrollbarDisabledClass: F(t, ml, "swiper-scrollbar-disabled"),
     snapOnRelease: D(t, gl, !0),
     // NOTE doc says false but actually true
-    verticalClass: H(t, hl, "swiper-scrollbar-vertical")
+    verticalClass: F(t, hl, "swiper-scrollbar-vertical")
   };
 }
-function Kl(e, t) {
-  const s = D(t, mt, !1), a = D(t, ht, !1);
+function Zl(e, t) {
+  const s = D(t, gt, !1), a = D(t, Tt, !1);
   s && a && console.warn(
-    `[PLAYBACK] "${mt}" and "${ht}" cannot both be true. Using loop and ignoring rewind.`,
+    `[PLAYBACK] "${gt}" and "${Tt}" cannot both be true. Using loop and ignoring rewind.`,
     t
-  ), e.loop = s, e.rewind = s ? void 0 : a, e.loopAddBlankSlides = D(t, Zn, !0), e.loopAdditionalSlides = Y(t, Qn, 0), e.loopPreventsSliding = D(t, Jn, !0);
-  const n = D(t, zt, !1), i = D(t, kt, !1);
-  let u = Y(t, Xr, void 0);
+  ), e.loop = s, e.rewind = s ? void 0 : a, e.loopAddBlankSlides = D(t, ei, !0), e.loopAdditionalSlides = Y(t, ti, 0), e.loopPreventsSliding = D(t, si, !0);
+  const n = D(t, kt, !1), i = D(t, Gt, !1);
+  let u = Y(t, Ur, void 0);
   if (i && (u = 0), n) {
-    Zl();
-    const d = D(t, $t, !1);
+    Ql();
+    const d = D(t, Bt, !1);
     e.autoplay = {
       // Explicit, so that a slider with no other autoplay attributes still reaches Swiper with
       // autoplay on: removeNullOrUndefinedKeys drops an object whose every key parsed to undefined.
       enabled: !0,
       delay: u,
-      disableOnInteraction: D(t, Ur, !1),
+      disableOnInteraction: D(t, qr, !1),
       // documentation says default is true, doesn't appear to be correct
-      reverseDirection: D(t, qr, !1),
+      reverseDirection: D(t, jr, !1),
       // Swiper's own hover pause does nothing while a transition is running, which is all of the
       // time at delay 0. initSmoothAutoplayHover takes that case over.
       pauseOnMouseEnter: u === 0 ? !1 : d,
-      stopOnLastSlide: D(t, jr, !1),
-      waitForTransition: D(t, Kr, !0)
+      stopOnLastSlide: D(t, Kr, !1),
+      waitForTransition: D(t, Zr, !0)
     };
   }
-  e.speed = Y(t, Di, 300), e.oneWayMovement = D(t, di, !1);
+  e.speed = Y(t, $i, 300), e.oneWayMovement = D(t, ui, !1);
 }
-function Zl() {
-  document.querySelectorAll(`[${kt}='true'] .swiper-wrapper`).forEach((e) => {
+function Ql() {
+  document.querySelectorAll(`[${Gt}='true'] .swiper-wrapper`).forEach((e) => {
     e.style.transitionTimingFunction = "linear";
   });
 }
-function Ql(e, t) {
-  const s = H(t, kn, "slide");
-  e.effect = s, s === "fade" ? e.fadeEffect = { mode: be(t, ln, "default") } : s === "coverflow" ? e.coverflowEffect = {
-    depth: Y(t, on, 100),
-    modifier: Y(t, dn, 1),
-    rotate: Y(t, cn, 50),
-    scale: Y(t, fn, 1),
-    slideShadows: D(t, un, !0),
-    stretch: Y(t, pn, 0)
+function Jl(e, t) {
+  const s = F(t, Bn, "slide");
+  e.effect = s, s === "fade" ? e.fadeEffect = { mode: be(t, cn, "default") } : s === "coverflow" ? e.coverflowEffect = {
+    depth: Y(t, fn, 100),
+    modifier: Y(t, un, 1),
+    rotate: Y(t, pn, 50),
+    scale: Y(t, mn, 1),
+    slideShadows: D(t, hn, !0),
+    stretch: Y(t, gn, 0)
   } : s === "flip" ? e.flipEffect = {
-    limitRotation: D(t, mn, !0),
-    slideShadows: D(t, hn, !0)
+    limitRotation: D(t, Tn, !0),
+    slideShadows: D(t, vn, !0)
   } : s === "cube" ? e.cubeEffect = {
-    shadow: D(t, gn, !0),
-    shadowOffset: Y(t, Tn, 20),
-    shadowScale: Y(t, vn, 0.94),
-    slideShadows: D(t, En, !0)
+    shadow: D(t, En, !0),
+    shadowOffset: Y(t, Sn, 20),
+    shadowScale: Y(t, yn, 0.94),
+    slideShadows: D(t, bn, !0)
   } : s === "cards" && (e.cardsEffect = {
-    perSlideOffset: Y(t, Sn, 8),
-    perSlideRotate: Y(t, yn, 2),
-    rotate: D(t, bn, !0),
-    slideShadows: D(t, An, !0)
+    perSlideOffset: Y(t, An, 8),
+    perSlideRotate: Y(t, _n, 2),
+    rotate: D(t, xn, !0),
+    slideShadows: D(t, Cn, !0)
   });
 }
-function Jl(e, t) {
-  e.autoHeight = D(t, Ln, !1), e.centerInsufficientSlides = D(t, In, !1), e.centeredSlides = D(t, Ot, !1), e.centeredSlidesBounds = D(t, Pn, !1), e.direction = be(t, Dn, "horizontal"), e.grid = {
-    fill: be(t, Er, "column"),
-    rows: Y(t, vr, 1)
-  }, e.height = Y(t, Vn), e.slidesOffsetAfter = Y(t, Pi, 0), e.slidesOffsetBefore = Y(t, Ri, 0), e.slidesPerGroup = Y(t, wt, 1), e.slidesPerGroupAuto = D(t, Oi, !1), e.slidesPerGroupSkip = Y(t, wi, 0), e.slidesPerView = It(t, Dt, 1), e.spaceBetween = Y(t, Nt, 0), e.width = Y(t, Qi);
-}
 function eo(e, t) {
-  e.containerModifierClass = H(t, Rn, "swiper-"), e.initialSlide = Y(t, Yn, 0), e.nested = D(t, ti, !1), e.normalizeSlideIndex = D(t, ii, !0), e.slideActiveClass = H(t, bi, "swiper-slide-active"), e.slideBlankClass = H(t, _i, "swiper-slide-blank"), e.slideClass = H(t, Ai, "swiper-slide"), e.slideFullyVisibleClass = H(t, xi, "swiper-slide-fully-visible"), e.slideNextClass = H(t, Ci, "swiper-slide-next"), e.slidePrevClass = H(t, Li, "swiper-slide-prev"), e.slideVisibleClass = H(t, Ii, "swiper-slide-visible"), e.swipeHandler = H(t, Ni), e.swiperElementNodeName = H(t, zi, "SWIPER-CONTAINER"), e.wrapperClass = H(t, Ji, "swiper-wrapper");
+  e.autoHeight = D(t, Pn, !1), e.centerInsufficientSlides = D(t, On, !1), e.centeredSlides = D(t, Dt, !1), e.centeredSlidesBounds = D(t, wn, !1), e.direction = be(t, $n, "horizontal"), e.grid = {
+    fill: be(t, br, "column"),
+    rows: Y(t, yr, 1)
+  }, e.height = Y(t, Xn), e.slidesOffsetAfter = Y(t, wi, 0), e.slidesOffsetBefore = Y(t, Di, 0), e.slidesPerGroup = Y(t, Nt, 1), e.slidesPerGroupAuto = D(t, Ni, !1), e.slidesPerGroupSkip = Y(t, zi, 0), e.slidesPerView = Rt(t, zt, 1), e.spaceBetween = Y(t, $t, 0), e.width = Y(t, tr);
 }
-function to() {
+function to(e, t) {
+  e.containerModifierClass = F(t, Dn, "swiper-"), e.initialSlide = Y(t, qn, 0), e.nested = D(t, ni, !1), e.normalizeSlideIndex = D(t, oi, !0), e.slideActiveClass = F(t, xi, "swiper-slide-active"), e.slideBlankClass = F(t, Li, "swiper-slide-blank"), e.slideClass = F(t, Ci, "swiper-slide"), e.slideFullyVisibleClass = F(t, Mi, "swiper-slide-fully-visible"), e.slideNextClass = F(t, Ii, "swiper-slide-next"), e.slidePrevClass = F(t, Pi, "swiper-slide-prev"), e.slideVisibleClass = F(t, Oi, "swiper-slide-visible"), e.swipeHandler = F(t, ki), e.swiperElementNodeName = F(t, Gi, "SWIPER-CONTAINER"), e.wrapperClass = F(t, sr, "swiper-wrapper");
+}
+function so() {
   document.querySelectorAll(".swiper-wrapper").forEach((e) => {
     e.querySelectorAll(".swiper-slide").forEach((t, s) => {
-      const a = t.querySelector(`[${re}=${Bl}]`);
+      const a = t.querySelector(`[${ie}=${Gl}]`);
       a && (a.textContent = (s + 1).toString());
     });
   });
 }
-function so(e, t, s, a) {
-  const n = H(t, tt, "");
+function ao(e, t, s, a) {
+  const n = F(t, tt, "");
   if (!n || n === "")
     return;
-  const i = Rt(s, n);
+  const i = wt(s, n);
   if (!i) {
     a && console.warn("A matching thumbs waterfall was not found for ", n);
     return;
@@ -5092,60 +5128,60 @@ function so(e, t, s, a) {
   return e.thumbs = {
     autoScrollOffset: Y(t, Tl, 0),
     multipleActiveThumbs: D(t, vl, !1),
-    slideThumbActiveClass: H(t, El, "swiper-slide-thumb-active"),
+    slideThumbActiveClass: F(t, El, "swiper-slide-thumb-active"),
     swiper: i.swiper,
-    thumbsContainerClass: H(t, Sl, "swiper-thumbs")
+    thumbsContainerClass: F(t, Sl, "swiper-thumbs")
   }, e;
 }
-function ao(e, t) {
-  e.keyboard = {
-    enabled: D(t, rr, !1),
-    onlyInViewport: D(t, lr, !0),
-    pageUpDown: D(t, or, !0)
-  };
-}
 function no(e, t) {
-  e.hashNavigation = {
-    //getSlideIndex
-    replaceState: D(t, er, !1),
-    watchState: D(t, tr, !1)
+  e.keyboard = {
+    enabled: D(t, dr, !1),
+    onlyInViewport: D(t, cr, !0),
+    pageUpDown: D(t, fr, !0)
   };
 }
 function io(e, t) {
+  e.hashNavigation = {
+    //getSlideIndex
+    replaceState: D(t, ar, !1),
+    watchState: D(t, nr, !1)
+  };
+}
+function ro(e, t) {
   e.history = {
-    keepQuery: D(t, sr, !1),
-    key: H(t, ar, "slides"),
-    replaceState: D(t, nr, !1),
-    root: H(t, ir, "")
+    keepQuery: D(t, ir, !1),
+    key: F(t, rr, "slides"),
+    replaceState: D(t, lr, !1),
+    root: F(t, or, "")
   };
 }
-function ro(e, t, s, a) {
-  const n = H(t, et, "");
+function lo(e, t, s, a) {
+  const n = F(t, et, "");
   if (!n) return;
-  const i = $a(s, n, a);
+  const i = Ha(s, n, a);
   a && (i.length ? console.log(`Controller Swipers for selector "${n}":`, i) : console.error(`No controller swipers found for selector "${n}"`)), e.controller = {
-    by: be(t, nn, "slide"),
+    by: be(t, on, "slide"),
     control: i,
-    inverse: D(t, rn, !1)
+    inverse: D(t, dn, !1)
   };
 }
-function lo(e, t) {
+function oo(e, t) {
   e.a11y = {
-    containerMessage: H(t, Ha),
-    containerRole: H(t, Fa),
-    containerRoleDescriptionMessage: H(t, Va),
-    enabled: D(t, Wa, !0),
-    firstSlideMessage: H(t, Ya, "This is the first slide"),
-    id: H(t, Xa),
-    itemRoleDescriptionMessage: H(t, Ua),
-    lastSlideMessage: H(t, qa, "This is the last slide"),
-    nextSlideMessage: H(t, ja, "Next slide"),
-    notificationClass: H(t, Ka, "swiper-notification"),
-    paginationBulletMessage: H(t, Za, "Go to slide {{index}}"),
-    prevSlideMessage: H(t, Qa, "Previous slide"),
-    scrollOnFocus: D(t, Ja, !0),
-    slideLabelMessage: H(t, en, "{{index}} / {{slidesLength}}"),
-    slideRole: H(t, tn, "group")
+    containerMessage: F(t, Wa),
+    containerRole: F(t, Ya),
+    containerRoleDescriptionMessage: F(t, Xa),
+    enabled: D(t, Ua, !0),
+    firstSlideMessage: F(t, qa, "This is the first slide"),
+    id: F(t, ja),
+    itemRoleDescriptionMessage: F(t, Ka),
+    lastSlideMessage: F(t, Za, "This is the last slide"),
+    nextSlideMessage: F(t, Qa, "Next slide"),
+    notificationClass: F(t, Ja, "swiper-notification"),
+    paginationBulletMessage: F(t, en, "Go to slide {{index}}"),
+    prevSlideMessage: F(t, tn, "Previous slide"),
+    scrollOnFocus: D(t, sn, !0),
+    slideLabelMessage: F(t, an, "{{index}} / {{slidesLength}}"),
+    slideRole: F(t, nn, "group")
   };
 }
 function we(e, t) {
@@ -5157,22 +5193,22 @@ function we(e, t) {
   document.querySelectorAll(`[${e}]`).forEach((a) => {
     const n = a.getAttribute(e);
     if (!n) return;
-    const i = ka(window.waterfalls, n, a);
+    const i = Ba(window.waterfalls, n, a);
     if (!i) return;
     const u = i.swiper, d = a.cloneNode(!0);
-    if (d.removeAttribute(e), t === "add" ? d.removeAttribute(gt) : t === "remove" && d.removeAttribute(Tt), d.classList.contains("swiper-slide") || d.classList.add("swiper-slide"), t === "append")
+    if (d.removeAttribute(e), t === "add" ? d.removeAttribute(vt) : t === "remove" && d.removeAttribute(Et), d.classList.contains("swiper-slide") || d.classList.add("swiper-slide"), t === "append")
       u.appendSlide(d.outerHTML);
     else if (t === "prepend")
       u.prependSlide(d.outerHTML);
     else if (t === "add") {
-      let p = Number(a.getAttribute(gt));
+      let p = Number(a.getAttribute(vt));
       p || (p = 1);
       const c = document.createElement("div");
       c.innerHTML = d.outerHTML;
       const f = c.children[0];
       f && u.addSlide(p, f);
     } else if (t === "remove") {
-      const p = Number(a.getAttribute(Tt));
+      const p = Number(a.getAttribute(Et));
       p !== -1 ? u.removeSlide(p) : console.warn(`[MANIPULATION] Slide not found in Swiper for removal: ${n}`);
     }
     a.remove();
@@ -5180,68 +5216,68 @@ function we(e, t) {
     l && s.add(l), u.update();
   }), s.forEach((a) => a.remove());
 }
-function oo() {
+function co() {
   we(yl, "add"), we(bl, "append"), we(Al, "prepend"), we(_l, "remove");
 }
-function co(e, t) {
+function fo(e, t) {
   e.zoom = {
-    containerClass: H(t, xl, "swiper-zoom-container"),
+    containerClass: F(t, xl, "swiper-zoom-container"),
     limitToOriginalSize: D(t, Cl, !1),
     maxRatio: Y(t, Ll, 3),
     minRatio: Y(t, Ml, 1),
     panOnMouseMove: D(t, Il, !1),
     toggle: D(t, Pl, !0),
-    zoomedSlideClass: H(t, Rl, "swiper-slide-zoomed")
+    zoomedSlideClass: F(t, Rl, "swiper-slide-zoomed")
   };
-}
-function fo(e, t) {
-  e.allowTouchMove = D(t, Cn, !0), e.edgeSwipeDetection = D(t, Nn, !1), e.edgeSwipeThreshold = Y(t, zn, 20), e.focusableElements = H(
-    t,
-    Bn,
-    "input, select, option, textarea, button, video, label"
-  ), e.followFinger = D(t, Hn, !0), e.grabCursor = D(t, Fn, !1), e.longSwipes = D(t, qn, !0), e.longSwipesMs = Y(t, jn, 300), e.longSwipesRatio = Y(t, Kn, 0.5), e.noSwiping = D(t, si, !0), e.noSwipingClass = H(t, ai, "swiper-no-swiping"), e.noSwipingSelector = H(t, ni), e.preventClicks = D(t, fi, !0), e.preventClicksPropagation = D(t, ui, !0), e.preventInteractionOnTransition = D(t, pi, !1), e.resistance = D(t, mi, !0), e.resistanceRatio = Y(t, hi, 0.85), e.shortSwipes = D(t, Si, !0), e.simulateTouch = D(t, yi, !0), e.slideToClickedSlide = D(t, Mi, !1), e.threshold = Y(t, ki, 5), e.touchAngle = Y(t, $i, 45), e.touchEventsTarget = be(t, Gi, "wrapper"), e.touchMoveStopPropagation = D(t, Bi, !1), e.touchRatio = Y(t, Hi, 1), e.touchReleaseOnEdges = D(t, Fi, !1), e.touchStartForcePreventDefault = D(t, Vi, !1), e.touchStartPreventDefault = D(t, Wi, !0);
 }
 function uo(e, t) {
-  e.mousewheel = {
-    enabled: D(t, dr, !1),
-    eventsTarget: H(t, cr, "container"),
-    forceToAxis: D(t, fr, !1),
-    invert: D(t, ur, !1),
-    noMousewheelClass: H(t, pr, "swiper-no-mousewheel"),
-    releaseOnEdges: D(t, mr, !1),
-    sensitivity: Y(t, hr, 1),
-    thresholdDelta: Y(t, gr),
-    thresholdTime: Y(t, Tr)
-  };
+  e.allowTouchMove = D(t, In, !0), e.edgeSwipeDetection = D(t, kn, !1), e.edgeSwipeThreshold = Y(t, Gn, 20), e.focusableElements = F(
+    t,
+    Vn,
+    "input, select, option, textarea, button, video, label"
+  ), e.followFinger = D(t, Wn, !0), e.grabCursor = D(t, Yn, !1), e.longSwipes = D(t, Zn, !0), e.longSwipesMs = Y(t, Qn, 300), e.longSwipesRatio = Y(t, Jn, 0.5), e.noSwiping = D(t, ii, !0), e.noSwipingClass = F(t, ri, "swiper-no-swiping"), e.noSwipingSelector = F(t, li), e.preventClicks = D(t, mi, !0), e.preventClicksPropagation = D(t, hi, !0), e.preventInteractionOnTransition = D(t, gi, !1), e.resistance = D(t, Ti, !0), e.resistanceRatio = Y(t, vi, 0.85), e.shortSwipes = D(t, Ai, !0), e.simulateTouch = D(t, _i, !0), e.slideToClickedSlide = D(t, Ri, !1), e.threshold = Y(t, Bi, 5), e.touchAngle = Y(t, Hi, 45), e.touchEventsTarget = be(t, Fi, "wrapper"), e.touchMoveStopPropagation = D(t, Vi, !1), e.touchRatio = Y(t, Wi, 1), e.touchReleaseOnEdges = D(t, Yi, !1), e.touchStartForcePreventDefault = D(t, Xi, !1), e.touchStartPreventDefault = D(t, Ui, !0);
 }
 function po(e, t) {
-  e.freeMode = {
-    enabled: D(t, Jr, !1),
-    minimumVelocity: Y(t, el, 0.02),
-    momentum: D(t, tl, !0),
-    momentumBounce: D(t, sl, !0),
-    momentumBounceRatio: Y(t, al, 1),
-    momentumRatio: Y(t, nl, 1),
-    momentumVelocityRatio: Y(t, il, 1),
-    sticky: D(t, rl, !1)
+  e.mousewheel = {
+    enabled: D(t, ur, !1),
+    eventsTarget: F(t, pr, "container"),
+    forceToAxis: D(t, mr, !1),
+    invert: D(t, hr, !1),
+    noMousewheelClass: F(t, gr, "swiper-no-mousewheel"),
+    releaseOnEdges: D(t, Tr, !1),
+    sensitivity: Y(t, vr, 1),
+    thresholdDelta: Y(t, Er),
+    thresholdTime: Y(t, Sr)
   };
 }
 function mo(e, t) {
-  e.lazyPreloadPrevNext = Y(t, Xn, 0), e.lazyPreloaderClass = H(t, Un, "swiper-lazy-preloader");
+  e.freeMode = {
+    enabled: D(t, el, !1),
+    minimumVelocity: Y(t, tl, 0.02),
+    momentum: D(t, sl, !0),
+    momentumBounce: D(t, al, !0),
+    momentumBounceRatio: Y(t, nl, 1),
+    momentumRatio: Y(t, il, 1),
+    momentumVelocityRatio: Y(t, rl, 1),
+    sticky: D(t, ll, !1)
+  };
 }
 function ho(e, t) {
-  e.createElements = D(t, On, !1), e.cssMode = D(t, wn, !1), e.enabled = D(t, $n, !0), e.eventsPrefix = H(t, Gn, "swiper"), e.init = D(t, Wn, !0), e.maxBackfaceHiddenSlides = Y(t, ei, 10), e.passiveListeners = D(t, ci, !0), e.roundLengths = D(t, Ti, !1), e.runCallbacksOnInit = D(t, vi, !0), e.setWrapperSize = D(t, Ei, !1), e.uniqueNavElements = D(t, Yi, !0), e.virtualTranslate = D(t, ji, !1), e.url = H(t, Ui), e.userAgent = H(t, qi);
+  e.lazyPreloadPrevNext = Y(t, jn, 0), e.lazyPreloaderClass = F(t, Kn, "swiper-lazy-preloader");
 }
 function go(e, t) {
-  e.observeParents = D(t, ri, !1), e.observeSlideChildren = D(t, li, !1), e.observer = D(t, oi, !1), e.resizeObserver = D(t, gi, !0), e.updateOnWindowResize = D(t, Xi, !0), e.watchOverflow = D(t, Ki, !0), e.watchSlidesProgress = D(t, Zi, !1);
+  e.createElements = D(t, Nn, !1), e.cssMode = D(t, zn, !1), e.enabled = D(t, Hn, !0), e.eventsPrefix = F(t, Fn, "swiper"), e.init = D(t, Un, !0), e.maxBackfaceHiddenSlides = Y(t, ai, 10), e.passiveListeners = D(t, pi, !0), e.roundLengths = D(t, Si, !1), e.runCallbacksOnInit = D(t, yi, !0), e.setWrapperSize = D(t, bi, !1), e.uniqueNavElements = D(t, qi, !0), e.virtualTranslate = D(t, Qi, !1), e.url = F(t, Ki), e.userAgent = F(t, Zi);
 }
 function To(e, t) {
+  e.observeParents = D(t, di, !1), e.observeSlideChildren = D(t, ci, !1), e.observer = D(t, fi, !1), e.resizeObserver = D(t, Ei, !0), e.updateOnWindowResize = D(t, ji, !0), e.watchOverflow = D(t, Ji, !0), e.watchSlidesProgress = D(t, er, !1);
+}
+function vo(e, t) {
   e.parallax = {
     enabled: D(t, Ol, !1)
   };
 }
-function vo(e, t) {
-  const s = H(t, wl, void 0);
+function Eo(e, t) {
+  const s = F(t, wl, void 0);
   if (s) {
     let a = 0;
     e.on = {
@@ -5259,12 +5295,12 @@ function vo(e, t) {
     };
   }
 }
-function Eo(e, t, s) {
-  const a = D(e, Zr, !0) !== !1, n = D(e, zt, !1);
+function So(e, t, s) {
+  const a = D(e, Qr, !0) !== !1, n = D(e, kt, !1);
   if (!a || !n) return;
-  const i = `[${ce}='${t}'] [${re}='${Hl}']`, u = `[${ce}='${t}'] [${re}='${Fl}']`, d = `[${ce}='${t}'] [${re}='${Vl}']`, l = document.querySelector(i), p = document.querySelector(u), c = document.querySelector(d);
+  const i = `[${ce}='${t}'] [${ie}='${Bl}']`, u = `[${ce}='${t}'] [${ie}='${Hl}']`, d = `[${ce}='${t}'] [${ie}='${Fl}']`, l = document.querySelector(i), p = document.querySelector(u), c = document.querySelector(d);
   if (!l || !p || !c) return;
-  const f = H(e, Qr, "playing");
+  const f = F(e, Jr, "playing");
   function T(o) {
     o ? (p.style.setProperty("display", "block", "important"), p.style.setProperty("visibility", "visible", "important"), c.style.setProperty("display", "none", "important"), c.style.setProperty("visibility", "hidden", "important")) : (c.style.setProperty("display", "block", "important"), c.style.setProperty("visibility", "visible", "important"), p.style.setProperty("display", "none", "important"), p.style.setProperty("visibility", "hidden", "important"));
   }
@@ -5272,8 +5308,8 @@ function Eo(e, t, s) {
     s.autoplay && (s.autoplay.running ? (s.autoplay.stop(), T(!1)) : (s.autoplay.start(), T(!0)));
   });
 }
-function So(e, t) {
-  const s = D(e, $t, !1), a = t.params.autoplay;
+function yo(e, t) {
+  const s = D(e, Bt, !1), a = t.params.autoplay;
   if (s !== !0 || !t.autoplay || typeof a != "object" || !a.enabled || a.delay !== 0) return;
   let n = "idle", i = 0, u = 0, d = 0, l = !1, p;
   const c = () => parseFloat(getComputedStyle(t.wrapperEl).transitionDuration) * 1e3 || 0;
@@ -5317,31 +5353,31 @@ function So(e, t) {
   });
 }
 console.log(
-  "🚿 Hello from Wellspring Waterfall (v1.5.4). To learn more, visit https://heywellspring.com/apps/waterfall"
+  "🚿 Hello from Wellspring Waterfall (v1.6.0). To learn more, visit https://heywellspring.com/apps/waterfall"
 );
 const De = [];
 window.waterfalls = De;
-function vt(e, t) {
+function St(e, t) {
   let s = t;
   return document.querySelectorAll(e).forEach((a) => {
-    Gt(a, s++);
+    Ht(a, s++);
   }), s;
 }
 let _e = 0;
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(`[${ce}]`).forEach((e) => {
-    e.hasAttribute(tt) || e.hasAttribute(et) || Gt(e, _e++);
-  }), _e = vt(`[${ce}][${tt}]`, _e), _e = vt(`[${ce}][${et}]`, _e), to(), Ga();
+    e.hasAttribute(tt) || e.hasAttribute(et) || Ht(e, _e++);
+  }), _e = St(`[${ce}][${tt}]`, _e), _e = St(`[${ce}][${et}]`, _e), so(), Fa();
 });
-function Gt(e, t) {
+function Ht(e, t) {
   {
-    const s = H(e, ce, `Swiper ${t}`);
+    const s = F(e, ce, `Swiper ${t}`);
     if (!s) return;
-    const a = !!D(e, Ba, !1);
+    const a = !!D(e, Va, !1);
     a && console.warn(`Initializing Waterfall: ${s}`);
     const n = {};
-    eo(n, e), Ul(n, e), Kl(n, e), Wl(n, e, s), ql(n, e), jl(n, e), Ql(n, e), po(n, e), Jl(n, e), so(n, e, De, a), ao(n, e), uo(n, e), fo(n, e), no(n, e), io(n, e), ro(n, e, De, a), lo(n, e), mo(n, e), go(n, e), co(n, e), To(n, e), vo(n, e), ho(n, e), oo(), a && console.warn(n);
-    const i = Pt(n), u = e.querySelector(".swiper");
+    to(n, e), Xl(n, e), Zl(n, e), Vl(n, e, s), jl(n, e), Kl(n, e), Jl(n, e), mo(n, e), eo(n, e), ao(n, e, De, a), no(n, e), po(n, e), uo(n, e), io(n, e), ro(n, e), lo(n, e, De, a), oo(n, e), ho(n, e), To(n, e), fo(n, e), vo(n, e), Eo(n, e), go(n, e), co(), a && console.warn(n);
+    const i = Ot(n), u = e.querySelector(".swiper");
     a && console.log("SWIPER: ", u);
     const d = u?.querySelectorAll(".swiper-slide") || [];
     if (a && console.log("SWIPER SLIDES: ", d), d.length === 0) {
@@ -5349,178 +5385,175 @@ function Gt(e, t) {
       return;
     }
     const l = new te(u, i);
-    De.push({ name: s, swiper: l }), Eo(e, s, l), So(e, l);
+    De.push({ name: s, swiper: l }), So(e, s, l), yo(e, l);
   }
 }
 export {
-  Ha as ATTR_A11Y_CONTAINER_MESSAGE,
-  Fa as ATTR_A11Y_CONTAINER_ROLE,
-  Va as ATTR_A11Y_CONTAINER_ROLE_DESCRIPTION_MESSAGE,
-  Wa as ATTR_A11Y_ENABLED,
-  Ya as ATTR_A11Y_FIRST_SLIDE_MESSAGE,
-  Xa as ATTR_A11Y_ID,
-  Ua as ATTR_A11Y_ITEM_ROLE_DESCRIPTION_MESSAGE,
-  qa as ATTR_A11Y_LAST_SLIDE_MESSAGE,
-  ja as ATTR_A11Y_NEXT_SLIDE_MESSAGE,
-  Ka as ATTR_A11Y_NOTIFICATION_CLASS,
-  Za as ATTR_A11Y_PAGINATION_BULLET_MESSAGE,
-  Qa as ATTR_A11Y_PREV_SLIDE_MESSAGE,
-  Ja as ATTR_A11Y_SCROLL_ON_FOCUS,
-  en as ATTR_A11Y_SLIDE_LABEL_MESSAGE,
-  tn as ATTR_A11Y_SLIDE_ROLE,
-  _n as ATTR_ALLOW_SLIDE_NEXT,
-  xn as ATTR_ALLOW_SLIDE_PREV,
-  Cn as ATTR_ALLOW_TOUCH_MOVE,
-  zt as ATTR_AUTOPLAY,
-  Qr as ATTR_AUTOPLAY_CONTROL_DEFAULT_STATE,
-  Zr as ATTR_AUTOPLAY_CONTROL_ENABLED,
-  Xr as ATTR_AUTOPLAY_DELAY,
-  Ur as ATTR_AUTOPLAY_DISABLE_ON_INTERACTION,
-  $t as ATTR_AUTOPLAY_PAUSE_ON_MOUSE_ENTER,
-  qr as ATTR_AUTOPLAY_REVERSE_DIRECTION,
-  jr as ATTR_AUTOPLAY_STOP_ON_LAST_SLIDE,
-  Kr as ATTR_AUTOPLAY_WAIT_FOR_TRANSITION,
-  Ln as ATTR_AUTO_HEIGHT,
-  Mn as ATTR_BREAKPOINTS_BASE,
+  Wa as ATTR_A11Y_CONTAINER_MESSAGE,
+  Ya as ATTR_A11Y_CONTAINER_ROLE,
+  Xa as ATTR_A11Y_CONTAINER_ROLE_DESCRIPTION_MESSAGE,
+  Ua as ATTR_A11Y_ENABLED,
+  qa as ATTR_A11Y_FIRST_SLIDE_MESSAGE,
+  ja as ATTR_A11Y_ID,
+  Ka as ATTR_A11Y_ITEM_ROLE_DESCRIPTION_MESSAGE,
+  Za as ATTR_A11Y_LAST_SLIDE_MESSAGE,
+  Qa as ATTR_A11Y_NEXT_SLIDE_MESSAGE,
+  Ja as ATTR_A11Y_NOTIFICATION_CLASS,
+  en as ATTR_A11Y_PAGINATION_BULLET_MESSAGE,
+  tn as ATTR_A11Y_PREV_SLIDE_MESSAGE,
+  sn as ATTR_A11Y_SCROLL_ON_FOCUS,
+  an as ATTR_A11Y_SLIDE_LABEL_MESSAGE,
+  nn as ATTR_A11Y_SLIDE_ROLE,
+  Ln as ATTR_ALLOW_SLIDE_NEXT,
+  Mn as ATTR_ALLOW_SLIDE_PREV,
+  In as ATTR_ALLOW_TOUCH_MOVE,
+  kt as ATTR_AUTOPLAY,
+  Jr as ATTR_AUTOPLAY_CONTROL_DEFAULT_STATE,
+  Qr as ATTR_AUTOPLAY_CONTROL_ENABLED,
+  Ur as ATTR_AUTOPLAY_DELAY,
+  qr as ATTR_AUTOPLAY_DISABLE_ON_INTERACTION,
+  Bt as ATTR_AUTOPLAY_PAUSE_ON_MOUSE_ENTER,
+  jr as ATTR_AUTOPLAY_REVERSE_DIRECTION,
+  Kr as ATTR_AUTOPLAY_STOP_ON_LAST_SLIDE,
+  Zr as ATTR_AUTOPLAY_WAIT_FOR_TRANSITION,
+  Pn as ATTR_AUTO_HEIGHT,
+  Rn as ATTR_BREAKPOINTS_BASE,
   wl as ATTR_CALLBACK_SLIDE_CHANGE,
-  Sn as ATTR_CARDS_EFFECT_PER_SLIDE_OFFSET,
-  yn as ATTR_CARDS_EFFECT_PER_SLIDE_ROTATE,
-  bn as ATTR_CARDS_EFFECT_ROTATE,
-  An as ATTR_CARDS_EFFECT_SLIDE_SHADOWS,
-  Ot as ATTR_CENTERED_SLIDES,
-  Pn as ATTR_CENTERED_SLIDES_BOUNDS,
-  In as ATTR_CENTER_INSUFFICIENT_SLIDES,
-  Rn as ATTR_CONTAINER_MODIFIER_CLASS,
-  nn as ATTR_CONTROLLER_BY,
+  An as ATTR_CARDS_EFFECT_PER_SLIDE_OFFSET,
+  _n as ATTR_CARDS_EFFECT_PER_SLIDE_ROTATE,
+  xn as ATTR_CARDS_EFFECT_ROTATE,
+  Cn as ATTR_CARDS_EFFECT_SLIDE_SHADOWS,
+  Dt as ATTR_CENTERED_SLIDES,
+  wn as ATTR_CENTERED_SLIDES_BOUNDS,
+  On as ATTR_CENTER_INSUFFICIENT_SLIDES,
+  Dn as ATTR_CONTAINER_MODIFIER_CLASS,
+  on as ATTR_CONTROLLER_BY,
   et as ATTR_CONTROLLER_CONTROL,
-  rn as ATTR_CONTROLLER_INVERSE,
-  on as ATTR_COVERFLOW_EFFECT_DEPTH,
-  dn as ATTR_COVERFLOW_EFFECT_MODIFIER,
-  cn as ATTR_COVERFLOW_EFFECT_ROTATE,
-  fn as ATTR_COVERFLOW_EFFECT_SCALE,
-  un as ATTR_COVERFLOW_EFFECT_SLIDE_SHADOWS,
-  pn as ATTR_COVERFLOW_EFFECT_STRETCH,
-  On as ATTR_CREATE_ELEMENTS,
-  wn as ATTR_CSS_MODE,
-  gn as ATTR_CUBE_EFFECT_SHADOW,
-  Tn as ATTR_CUBE_EFFECT_SHADOW_OFFSET,
-  vn as ATTR_CUBE_EFFECT_SHADOW_SCALE,
-  En as ATTR_CUBE_EFFECT_SLIDE_SHADOWS,
-  Ba as ATTR_DEBUG_MODE,
-  Dn as ATTR_DIRECTION,
-  Nn as ATTR_EDGE_SWIPE_DETECTION,
-  zn as ATTR_EDGE_SWIPE_THRESHOLD,
-  kn as ATTR_EFFECT,
-  $n as ATTR_ENABLED,
-  Gn as ATTR_EVENTS_PREFIX,
-  ln as ATTR_FADE_EFFECT_MODE,
-  mn as ATTR_FLIP_EFFECT_LIMIT_ROTATION,
-  hn as ATTR_FLIP_EFFECT_SLIDE_SHADOWS,
-  Bn as ATTR_FOCUSABLE_ELEMENTS,
-  Hn as ATTR_FOLLOW_FINGER,
-  Jr as ATTR_FREE_MODE_ENABLED,
-  el as ATTR_FREE_MODE_MINIMUM_VELOCITY,
-  tl as ATTR_FREE_MODE_MOMENTUM,
-  sl as ATTR_FREE_MODE_MOMENTUM_BOUNCE,
-  al as ATTR_FREE_MODE_MOMENTUM_BOUNCE_RATIO,
-  nl as ATTR_FREE_MODE_MOMENTUM_RATIO,
-  il as ATTR_FREE_MODE_MOMENTUM_VELOCITY_RATIO,
-  rl as ATTR_FREE_MODE_STICKY,
-  Fn as ATTR_GRAB_CURSOR,
-  Er as ATTR_GRID_FILL,
-  vr as ATTR_GRID_ROWS,
-  er as ATTR_HASH_NAVIGATION_REPLACE_STATE,
-  tr as ATTR_HASH_NAVIGATION_WATCH_STATE,
-  Vn as ATTR_HEIGHT,
-  sr as ATTR_HISTORY_KEEP_QUERY,
-  ar as ATTR_HISTORY_KEY,
-  nr as ATTR_HISTORY_REPLACE_STATE,
-  ir as ATTR_HISTORY_ROOT,
-  Wn as ATTR_INIT,
-  Yn as ATTR_INITIAL_SLIDE,
-  rr as ATTR_KEYBOARD_ENABLED,
-  lr as ATTR_KEYBOARD_ONLY_IN_VIEWPORT,
-  or as ATTR_KEYBOARD_PAGE_UP_DOWN,
-  Un as ATTR_LAZY_PRELOADER_CLASS,
-  Xn as ATTR_LAZY_PRELOAD_PREV_NEXT,
-  qn as ATTR_LONG_SWIPES,
-  jn as ATTR_LONG_SWIPES_MS,
-  Kn as ATTR_LONG_SWIPES_RATIO,
-  mt as ATTR_LOOP,
-  Qn as ATTR_LOOP_ADD_ADDITIONAL_SLIDES,
-  Zn as ATTR_LOOP_ADD_BLANK_SLIDES,
-  Jn as ATTR_LOOP_PREVENTS_SLIDING,
-  gt as ATTR_MANIPULATION_ADD_INDEX,
+  dn as ATTR_CONTROLLER_INVERSE,
+  fn as ATTR_COVERFLOW_EFFECT_DEPTH,
+  un as ATTR_COVERFLOW_EFFECT_MODIFIER,
+  pn as ATTR_COVERFLOW_EFFECT_ROTATE,
+  mn as ATTR_COVERFLOW_EFFECT_SCALE,
+  hn as ATTR_COVERFLOW_EFFECT_SLIDE_SHADOWS,
+  gn as ATTR_COVERFLOW_EFFECT_STRETCH,
+  Nn as ATTR_CREATE_ELEMENTS,
+  zn as ATTR_CSS_MODE,
+  En as ATTR_CUBE_EFFECT_SHADOW,
+  Sn as ATTR_CUBE_EFFECT_SHADOW_OFFSET,
+  yn as ATTR_CUBE_EFFECT_SHADOW_SCALE,
+  bn as ATTR_CUBE_EFFECT_SLIDE_SHADOWS,
+  Va as ATTR_DEBUG_MODE,
+  $n as ATTR_DIRECTION,
+  kn as ATTR_EDGE_SWIPE_DETECTION,
+  Gn as ATTR_EDGE_SWIPE_THRESHOLD,
+  Bn as ATTR_EFFECT,
+  Hn as ATTR_ENABLED,
+  Fn as ATTR_EVENTS_PREFIX,
+  cn as ATTR_FADE_EFFECT_MODE,
+  Tn as ATTR_FLIP_EFFECT_LIMIT_ROTATION,
+  vn as ATTR_FLIP_EFFECT_SLIDE_SHADOWS,
+  Vn as ATTR_FOCUSABLE_ELEMENTS,
+  Wn as ATTR_FOLLOW_FINGER,
+  el as ATTR_FREE_MODE_ENABLED,
+  tl as ATTR_FREE_MODE_MINIMUM_VELOCITY,
+  sl as ATTR_FREE_MODE_MOMENTUM,
+  al as ATTR_FREE_MODE_MOMENTUM_BOUNCE,
+  nl as ATTR_FREE_MODE_MOMENTUM_BOUNCE_RATIO,
+  il as ATTR_FREE_MODE_MOMENTUM_RATIO,
+  rl as ATTR_FREE_MODE_MOMENTUM_VELOCITY_RATIO,
+  ll as ATTR_FREE_MODE_STICKY,
+  Yn as ATTR_GRAB_CURSOR,
+  br as ATTR_GRID_FILL,
+  yr as ATTR_GRID_ROWS,
+  ar as ATTR_HASH_NAVIGATION_REPLACE_STATE,
+  nr as ATTR_HASH_NAVIGATION_WATCH_STATE,
+  Xn as ATTR_HEIGHT,
+  ir as ATTR_HISTORY_KEEP_QUERY,
+  rr as ATTR_HISTORY_KEY,
+  lr as ATTR_HISTORY_REPLACE_STATE,
+  or as ATTR_HISTORY_ROOT,
+  Un as ATTR_INIT,
+  qn as ATTR_INITIAL_SLIDE,
+  dr as ATTR_KEYBOARD_ENABLED,
+  cr as ATTR_KEYBOARD_ONLY_IN_VIEWPORT,
+  fr as ATTR_KEYBOARD_PAGE_UP_DOWN,
+  Kn as ATTR_LAZY_PRELOADER_CLASS,
+  jn as ATTR_LAZY_PRELOAD_PREV_NEXT,
+  Zn as ATTR_LONG_SWIPES,
+  Qn as ATTR_LONG_SWIPES_MS,
+  Jn as ATTR_LONG_SWIPES_RATIO,
+  gt as ATTR_LOOP,
+  ti as ATTR_LOOP_ADD_ADDITIONAL_SLIDES,
+  ei as ATTR_LOOP_ADD_BLANK_SLIDES,
+  si as ATTR_LOOP_PREVENTS_SLIDING,
+  vt as ATTR_MANIPULATION_ADD_INDEX,
   yl as ATTR_MANIPULATION_ADD_SLIDE,
   bl as ATTR_MANIPULATION_APPEND_SLIDE,
   Al as ATTR_MANIPULATION_PREPEND_SLIDE,
-  Tt as ATTR_MANIPULATION_REMOVE_INDEX,
+  Et as ATTR_MANIPULATION_REMOVE_INDEX,
   _l as ATTR_MANIPULATION_REMOVE_SLIDE,
-  ei as ATTR_MAX_BACKFACE_HIDDEN_SLIDES,
-  dr as ATTR_MOUSEWHEEL_ENABLED,
-  cr as ATTR_MOUSEWHEEL_EVENTS_TARGET,
-  fr as ATTR_MOUSEWHEEL_FORCE_TO_AXIS,
-  ur as ATTR_MOUSEWHEEL_INVERT,
-  pr as ATTR_MOUSEWHEEL_NO_MOUSEWHEEL_CLASS,
-  mr as ATTR_MOUSEWHEEL_RELEASE_ON_EDGES,
-  hr as ATTR_MOUSEWHEEL_SENSITIVITY,
-  gr as ATTR_MOUSEWHEEL_THRESHOLD_DELTA,
-  Tr as ATTR_MOUSEWHEEL_THRESHOLD_TIME,
-  Sr as ATTR_NAVIGATION_DISABLED_CLASS,
-  yr as ATTR_NAVIGATION_ENABLED,
-  br as ATTR_NAVIGATION_HIDDEN_CLASS,
-  Ar as ATTR_NAVIGATION_HIDE_ON_CLICK,
-  _r as ATTR_NAVIGATION_LOCK_CLASS,
-  xr as ATTR_NAVIGATION_NAVIGATION_DISABLED_CLASS,
-  ti as ATTR_NESTED,
-  ii as ATTR_NORMALIZE_SLIDE_INDEX,
-  si as ATTR_NO_SWIPING,
-  ai as ATTR_NO_SWIPING_CLASS,
-  ni as ATTR_NO_SWIPING_SELECTOR,
-  oi as ATTR_OBSERVER,
-  li as ATTR_OBSERVE_SLIDE_CHILDREN,
-  ri as ATTR_OBSERVE_SLIDE_PARENTS,
-  di as ATTR_ONE_WAY_MOVEMENT,
-  Mr as ATTR_PAGINATION_BULLET_ACTIVE_CLASS,
-  Lr as ATTR_PAGINATION_BULLET_CLASS,
-  Ir as ATTR_PAGINATION_CLICKABLE,
-  Pr as ATTR_PAGINATION_CLICKABLE_CLASS,
-  Rr as ATTR_PAGINATION_CURRENT_CLASS,
-  Or as ATTR_PAGINATION_DYNAMIC_BULLETS,
-  wr as ATTR_PAGINATION_DYNAMIC_MAIN_BULLETS,
-  Dr as ATTR_PAGINATION_ENABLED,
-  Nr as ATTR_PAGINATION_HIDDEN_CLASS,
-  zr as ATTR_PAGINATION_HIDE_ON_CLICK,
+  ai as ATTR_MAX_BACKFACE_HIDDEN_SLIDES,
+  ur as ATTR_MOUSEWHEEL_ENABLED,
+  pr as ATTR_MOUSEWHEEL_EVENTS_TARGET,
+  mr as ATTR_MOUSEWHEEL_FORCE_TO_AXIS,
+  hr as ATTR_MOUSEWHEEL_INVERT,
+  gr as ATTR_MOUSEWHEEL_NO_MOUSEWHEEL_CLASS,
+  Tr as ATTR_MOUSEWHEEL_RELEASE_ON_EDGES,
+  vr as ATTR_MOUSEWHEEL_SENSITIVITY,
+  Er as ATTR_MOUSEWHEEL_THRESHOLD_DELTA,
+  Sr as ATTR_MOUSEWHEEL_THRESHOLD_TIME,
+  Ar as ATTR_NAVIGATION_DISABLED_CLASS,
+  _r as ATTR_NAVIGATION_ENABLED,
+  xr as ATTR_NAVIGATION_HIDDEN_CLASS,
+  Cr as ATTR_NAVIGATION_HIDE_ON_CLICK,
+  Lr as ATTR_NAVIGATION_LOCK_CLASS,
+  Mr as ATTR_NAVIGATION_NAVIGATION_DISABLED_CLASS,
+  ni as ATTR_NESTED,
+  oi as ATTR_NORMALIZE_SLIDE_INDEX,
+  ii as ATTR_NO_SWIPING,
+  ri as ATTR_NO_SWIPING_CLASS,
+  li as ATTR_NO_SWIPING_SELECTOR,
+  fi as ATTR_OBSERVER,
+  ci as ATTR_OBSERVE_SLIDE_CHILDREN,
+  di as ATTR_OBSERVE_SLIDE_PARENTS,
+  ui as ATTR_ONE_WAY_MOVEMENT,
+  Pr as ATTR_PAGINATION_CLICKABLE,
+  Rr as ATTR_PAGINATION_CLICKABLE_CLASS,
+  Or as ATTR_PAGINATION_CURRENT_CLASS,
+  wr as ATTR_PAGINATION_DYNAMIC_BULLETS,
+  Dr as ATTR_PAGINATION_DYNAMIC_MAIN_BULLETS,
+  Nr as ATTR_PAGINATION_ENABLED,
+  zr as ATTR_PAGINATION_HIDDEN_CLASS,
+  $r as ATTR_PAGINATION_HIDE_ON_CLICK,
   kr as ATTR_PAGINATION_HORIZONTAL_CLASS,
-  $r as ATTR_PAGINATION_LOCK_CLASS,
-  Gr as ATTR_PAGINATION_MODIFIER_CLASS,
-  Br as ATTR_PAGINATION_PAGINATION_DISABLED_CLASS,
-  Hr as ATTR_PAGINATION_PROGRESSBAR_FILL_CLASS,
-  Fr as ATTR_PAGINATION_PROGRESSBAR_OPPOSITE,
-  Vr as ATTR_PAGINATION_PROGRESSBAR_OPPOSITE_CLASS,
-  Wr as ATTR_PAGINATION_TOTAL_CLASS,
-  Cr as ATTR_PAGINATION_TYPE,
-  Yr as ATTR_PAGINATION_VERTICAL_CLASS,
-  yo as ATTR_PARALLAX,
-  Lo as ATTR_PARALLAX_DURATION,
+  Gr as ATTR_PAGINATION_LOCK_CLASS,
+  Br as ATTR_PAGINATION_MODIFIER_CLASS,
+  Hr as ATTR_PAGINATION_PAGINATION_DISABLED_CLASS,
+  Fr as ATTR_PAGINATION_PROGRESSBAR_FILL_CLASS,
+  Vr as ATTR_PAGINATION_PROGRESSBAR_OPPOSITE,
+  Wr as ATTR_PAGINATION_PROGRESSBAR_OPPOSITE_CLASS,
+  Yr as ATTR_PAGINATION_TOTAL_CLASS,
+  Ir as ATTR_PAGINATION_TYPE,
+  Xr as ATTR_PAGINATION_VERTICAL_CLASS,
+  bo as ATTR_PARALLAX,
+  Mo as ATTR_PARALLAX_DURATION,
   Ol as ATTR_PARALLAX_ENABLED,
-  xo as ATTR_PARALLAX_OPACITY,
-  Co as ATTR_PARALLAX_ROTATE,
-  _o as ATTR_PARALLAX_SCALE,
-  bo as ATTR_PARALLAX_X,
-  Ao as ATTR_PARALLAX_Y,
-  ci as ATTR_PASSIVE_LISTENERS,
-  fi as ATTR_PREVENT_CLICKS,
-  ui as ATTR_PREVENT_CLICKS_PROPAGATION,
-  pi as ATTR_PREVENT_INTERACTION_ON_TRANSITION,
-  mi as ATTR_RESISTANCE,
-  hi as ATTR_RESISTANCE_RATIO,
-  gi as ATTR_RESIZE_OBSERVER,
-  ht as ATTR_REWIND,
-  Ti as ATTR_ROUND_LENGTHS,
-  vi as ATTR_RUN_CALLBACKS_ON_INIT,
+  Co as ATTR_PARALLAX_OPACITY,
+  Lo as ATTR_PARALLAX_ROTATE,
+  xo as ATTR_PARALLAX_SCALE,
+  Ao as ATTR_PARALLAX_X,
+  _o as ATTR_PARALLAX_Y,
+  pi as ATTR_PASSIVE_LISTENERS,
+  mi as ATTR_PREVENT_CLICKS,
+  hi as ATTR_PREVENT_CLICKS_PROPAGATION,
+  gi as ATTR_PREVENT_INTERACTION_ON_TRANSITION,
+  Ti as ATTR_RESISTANCE,
+  vi as ATTR_RESISTANCE_RATIO,
+  Ei as ATTR_RESIZE_OBSERVER,
+  Tt as ATTR_REWIND,
+  Si as ATTR_ROUND_LENGTHS,
+  yi as ATTR_RUN_CALLBACKS_ON_INIT,
   dl as ATTR_SCROLLBAR_DRAGGABLE,
-  ll as ATTR_SCROLLBAR_DRAG_CLASS,
   ol as ATTR_SCROLLBAR_DRAG_SIZE,
   cl as ATTR_SCROLLBAR_ENABLED,
   fl as ATTR_SCROLLBAR_HIDE,
@@ -5529,52 +5562,52 @@ export {
   ml as ATTR_SCROLLBAR_SCROLLBAR_DISABLED_CLASS,
   gl as ATTR_SCROLLBAR_SNAP_ON_RELEASE,
   hl as ATTR_SCROLLBAR_VERTICAL_CLASS,
-  Ei as ATTR_SET_WRAPPER_SIZE,
-  Si as ATTR_SHORT_SWIPES,
-  yi as ATTR_SIMULATE_TOUCH,
-  Pi as ATTR_SLIDES_OFFSET_AFTER,
-  Ri as ATTR_SLIDES_OFFSET_BEFORE,
-  wt as ATTR_SLIDES_PER_GROUP,
-  Oi as ATTR_SLIDES_PER_GROUP_AUTO,
-  wi as ATTR_SLIDES_PER_GROUP_SKIP,
-  Dt as ATTR_SLIDES_PER_VIEW,
-  bi as ATTR_SLIDE_ACTIVE_CLASS,
-  _i as ATTR_SLIDE_BLANK_CLASS,
-  Ai as ATTR_SLIDE_CLASS,
-  xi as ATTR_SLIDE_FULLY_VISIBLE_CLASS,
-  Ci as ATTR_SLIDE_NEXT_CLASS,
-  Li as ATTR_SLIDE_PREV_CLASS,
-  Mi as ATTR_SLIDE_TO_CLICKED_SLIDE,
-  Ii as ATTR_SLIDE_VISIBLE_CLASS,
-  kt as ATTR_SMOOTH_AUTOPLAY,
-  Nt as ATTR_SPACE_BETWEEN,
-  Di as ATTR_SPEED,
-  zi as ATTR_SWIPER_ELEMENT_NODE_NAME,
-  Ni as ATTR_SWIPE_HANDLER,
-  ki as ATTR_THRESHOLD,
+  bi as ATTR_SET_WRAPPER_SIZE,
+  Ai as ATTR_SHORT_SWIPES,
+  _i as ATTR_SIMULATE_TOUCH,
+  wi as ATTR_SLIDES_OFFSET_AFTER,
+  Di as ATTR_SLIDES_OFFSET_BEFORE,
+  Nt as ATTR_SLIDES_PER_GROUP,
+  Ni as ATTR_SLIDES_PER_GROUP_AUTO,
+  zi as ATTR_SLIDES_PER_GROUP_SKIP,
+  zt as ATTR_SLIDES_PER_VIEW,
+  xi as ATTR_SLIDE_ACTIVE_CLASS,
+  Li as ATTR_SLIDE_BLANK_CLASS,
+  Ci as ATTR_SLIDE_CLASS,
+  Mi as ATTR_SLIDE_FULLY_VISIBLE_CLASS,
+  Ii as ATTR_SLIDE_NEXT_CLASS,
+  Pi as ATTR_SLIDE_PREV_CLASS,
+  Ri as ATTR_SLIDE_TO_CLICKED_SLIDE,
+  Oi as ATTR_SLIDE_VISIBLE_CLASS,
+  Gt as ATTR_SMOOTH_AUTOPLAY,
+  $t as ATTR_SPACE_BETWEEN,
+  $i as ATTR_SPEED,
+  Gi as ATTR_SWIPER_ELEMENT_NODE_NAME,
+  ki as ATTR_SWIPE_HANDLER,
+  Bi as ATTR_THRESHOLD,
   Tl as ATTR_THUMBS_AUTO_SCROLL_OFFSET,
   vl as ATTR_THUMBS_MULTIPLE_ACTIVE_THUMBS,
   El as ATTR_THUMBS_SLIDE_THUMB_ACTIVE_CLASS,
   tt as ATTR_THUMBS_SWIPER,
   Sl as ATTR_THUMBS_THUMBS_CONTAINER_CLASS,
-  $i as ATTR_TOUCH_ANGLE,
-  Gi as ATTR_TOUCH_EVENTS_TARGET,
-  Bi as ATTR_TOUCH_MOVE_STOP_PROPAGATION,
-  Hi as ATTR_TOUCH_RATIO,
-  Fi as ATTR_TOUCH_RELEASE_ON_EDGES,
-  Vi as ATTR_TOUCH_START_FORCE_PREVENT_DEFAULT,
-  Wi as ATTR_TOUCH_START_PREVENT_DEFAULT,
-  Yi as ATTR_UNIQUE_NAV_ELEMENTS,
-  Xi as ATTR_UPDATE_ON_WINDOW_RESIZE,
-  Ui as ATTR_URL,
-  qi as ATTR_USER_AGENT,
-  ji as ATTR_VIRTUAL_TRANSLATE,
-  Ki as ATTR_WATCH_OVERFLOW,
-  Zi as ATTR_WATCH_SLIDES_PROGRESS,
+  Hi as ATTR_TOUCH_ANGLE,
+  Fi as ATTR_TOUCH_EVENTS_TARGET,
+  Vi as ATTR_TOUCH_MOVE_STOP_PROPAGATION,
+  Wi as ATTR_TOUCH_RATIO,
+  Yi as ATTR_TOUCH_RELEASE_ON_EDGES,
+  Xi as ATTR_TOUCH_START_FORCE_PREVENT_DEFAULT,
+  Ui as ATTR_TOUCH_START_PREVENT_DEFAULT,
+  qi as ATTR_UNIQUE_NAV_ELEMENTS,
+  ji as ATTR_UPDATE_ON_WINDOW_RESIZE,
+  Ki as ATTR_URL,
+  Zi as ATTR_USER_AGENT,
+  Qi as ATTR_VIRTUAL_TRANSLATE,
+  Ji as ATTR_WATCH_OVERFLOW,
+  er as ATTR_WATCH_SLIDES_PROGRESS,
   ce as ATTR_WATERFALL,
-  re as ATTR_WATERFALL_ELEMENT,
-  Qi as ATTR_WIDTH,
-  Ji as ATTR_WRAPPER_CLASS,
+  ie as ATTR_WATERFALL_ELEMENT,
+  tr as ATTR_WIDTH,
+  sr as ATTR_WRAPPER_CLASS,
   xl as ATTR_ZOOM_CONTAINER_CLASS,
   Cl as ATTR_ZOOM_LIMIT_TO_ORIGINAL_SIZE,
   Ll as ATTR_ZOOM_MAX_RATIO,
@@ -5582,17 +5615,18 @@ export {
   Il as ATTR_ZOOM_PAN_ON_MOUSE_MOVE,
   Pl as ATTR_ZOOM_TOGGLE,
   Rl as ATTR_ZOOM_ZOOMED_SLIDE_CLASS,
-  sn as BREAKPOINTS,
-  Hl as EL_AUTOPLAY_CONTROL,
-  Fl as EL_AUTOPLAY_CONTROL_PAUSE,
-  Vl as EL_AUTOPLAY_CONTROL_PLAY,
-  zl as EL_NAVIGATION_NEXT,
-  kl as EL_NAVIGATION_PREV,
+  rn as BREAKPOINTS,
+  Bl as EL_AUTOPLAY_CONTROL,
+  Hl as EL_AUTOPLAY_CONTROL_PAUSE,
+  Fl as EL_AUTOPLAY_CONTROL_PLAY,
+  Nl as EL_NAVIGATION_NEXT,
+  zl as EL_NAVIGATION_PREV,
   Dl as EL_PAGINATION,
-  Nl as EL_PAGINATION_BULLET,
+  st as EL_PAGINATION_BULLET,
+  at as EL_PAGINATION_BULLET_ACTIVE,
   $l as EL_SCROLLBAR,
-  Gl as EL_SCROLLBAR_DRAG,
-  Bl as EL_SLIDE_COUNT,
-  an as breakpointAttr
+  kl as EL_SCROLLBAR_DRAG,
+  Gl as EL_SLIDE_COUNT,
+  ln as breakpointAttr
 };
 //# sourceMappingURL=well-waterfall.es.js.map

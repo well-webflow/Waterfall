@@ -584,13 +584,6 @@
               "Draws the progress bar in the opposite direction to the slider (e.g. vertical on a horizontal slider)."
             ],
             [
-              "`waterfall-pagination-bullet-active-class`",
-              "`pagination.bulletActiveClass`",
-              "string",
-              "`swiper-pagination-bullet-active`",
-              "Class on the active bullet."
-            ],
-            [
               "`waterfall-pagination-clickable-class`",
               "`pagination.clickableClass`",
               "string",
@@ -666,13 +659,6 @@
               "string",
               "`swiper-pagination-progressbar-opposite`",
               "Class added with an opposite progress bar."
-            ],
-            [
-              "`waterfall-pagination-bullet-class`",
-              "`pagination.bulletClass`",
-              "string",
-              "the `pagination-bullet` element's class",
-              "Class applied to every generated bullet. Overrides the class donated by the `pagination-bullet` element."
             ]
           ]
         }
@@ -754,13 +740,6 @@
               "string",
               "`swiper-scrollbar-disabled`",
               "Class added when the scrollbar is disabled."
-            ],
-            [
-              "`waterfall-scrollbar-drag-class`",
-              "`scrollbar.dragClass`",
-              "string",
-              "the `scrollbar-drag` element's class",
-              "Class applied to the drag handle. Overrides the class donated by the `scrollbar-drag` element."
             ]
           ]
         }
@@ -2210,7 +2189,11 @@
             ],
             [
               "`pagination-bullet`",
-              "Optional bullet template. Donates its **tag name** and its **classes** to every generated bullet; `waterfall-pagination-bullet-class` overrides the classes."
+              "Optional bullet template. Donates its **tag name** and its **classes** to every generated bullet."
+            ],
+            [
+              "`pagination-bullet-active`",
+              "Optional active-bullet template beside `pagination-bullet`. Donates the **one class it adds** on top of that bullet to the active bullet."
             ],
             [
               "`scrollbar`",
@@ -2218,7 +2201,7 @@
             ],
             [
               "`scrollbar-drag`",
-              "Optional drag handle template inside `scrollbar`. Donates its **classes** to the handle Swiper builds; `waterfall-scrollbar-drag-class` overrides them."
+              "Optional drag handle template inside `scrollbar`. Donates its **classes** to the handle, which Swiper then finds by those classes and reuses in place."
             ],
             [
               "`slide-count`",

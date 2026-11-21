@@ -170,8 +170,6 @@ export const ATTR_NAVIGATION_LOCK_CLASS = "waterfall-navigation-lock-class";
 export const ATTR_NAVIGATION_NAVIGATION_DISABLED_CLASS = "waterfall-navigation-navigation-disabled-class";
 // Pagination
 export const ATTR_PAGINATION_TYPE = "waterfall-pagination-type";
-export const ATTR_PAGINATION_BULLET_CLASS = "waterfall-pagination-bullet-class";
-export const ATTR_PAGINATION_BULLET_ACTIVE_CLASS = "waterfall-pagination-bullet-active-class";
 export const ATTR_PAGINATION_CLICKABLE = "waterfall-pagination-clickable";
 export const ATTR_PAGINATION_CLICKABLE_CLASS = "waterfall-pagination-clickable-class";
 export const ATTR_PAGINATION_CURRENT_CLASS = "waterfall-pagination-current-class";
@@ -211,7 +209,6 @@ export const ATTR_FREE_MODE_MOMENTUM_RATIO = "waterfall-free-mode-momentum-ratio
 export const ATTR_FREE_MODE_MOMENTUM_VELOCITY_RATIO = "waterfall-free-mode-momentum-velocity-ratio";
 export const ATTR_FREE_MODE_STICKY = "waterfall-free-mode-sticky";
 // Scrollbar
-export const ATTR_SCROLLBAR_DRAG_CLASS = "waterfall-scrollbar-drag-class";
 export const ATTR_SCROLLBAR_DRAG_SIZE = "waterfall-scrollbar-drag-size";
 export const ATTR_SCROLLBAR_DRAGGABLE = "waterfall-scrollbar-draggable";
 export const ATTR_SCROLLBAR_ENABLED = "waterfall-scrollbar-enabled";

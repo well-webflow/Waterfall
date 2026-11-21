@@ -1,5 +1,4 @@
 import {
-  ATTR_SCROLLBAR_DRAG_CLASS,
   ATTR_SCROLLBAR_DRAG_SIZE,
   ATTR_SCROLLBAR_DRAGGABLE,
   ATTR_SCROLLBAR_ENABLED,
@@ -18,15 +17,12 @@ export function scrollbarConfig(config: SwiperOptions, element: HTMLElement) {
   const scrollbar = element.querySelector<HTMLElement>(`[${ATTR_WATERFALL_ELEMENT}=${EL_SCROLLBAR}]`);
   if (!scrollbar) return;
 
-  // The drag element donates its classes to the handle, so Swiper reuses it in place.
-  // An explicit class overrides that, and Swiper then builds its own handle — leaving the
-  // donor behind in the track as a second, unstyled one unless we take it out.
+  // The drag element donates its classes to the handle, and Swiper then finds it by those
+  // classes and reuses it in place rather than building one of its own.
   const scrollbarDrag = scrollbar.querySelector<HTMLElement>(`[${ATTR_WATERFALL_ELEMENT}=${EL_SCROLLBAR_DRAG}]`);
-  const dragClassAttr = parseString(element, ATTR_SCROLLBAR_DRAG_CLASS);
-  if (dragClassAttr) scrollbarDrag?.remove();
 
   config.scrollbar = {
-    dragClass: dragClassAttr ?? getDonatedClasses(scrollbarDrag),
+    dragClass: getDonatedClasses(scrollbarDrag),
     dragSize: parseAny(element, ATTR_SCROLLBAR_DRAG_SIZE, "auto"),
     draggable: parseBoolean(element, ATTR_SCROLLBAR_DRAGGABLE, false),
     el: scrollbar || null,
