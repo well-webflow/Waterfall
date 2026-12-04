@@ -1,4 +1,4 @@
-export const ATTR_WATERFALL_ELEMENT = "waterfall-el";
+export const ATTR_WATERFALL_ELEMENT = "wtf-el";
 // Pagination
 export const EL_PAGINATION = "pagination";
 export const EL_PAGINATION_BULLET = "pagination-bullet";

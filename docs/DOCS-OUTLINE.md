@@ -38,12 +38,12 @@ Proposed structure for Waterfall's user-facing documentation (v1.5.0, SwiperJS 1
 
 End-to-end build in the Designer, ~10 steps, with a screenshot per step:
 
-1. Add the wrapper div, give it `waterfall="hero"`.
+1. Add the wrapper div, give it `wtf-instance="hero"`.
 2. Add `.swiper` → `.swiper-wrapper` → `.swiper-slide` structure.
 3. Add three slides with content.
 4. Publish, confirm it swipes.
-5. Set `waterfall-slides-per-view="3"` and `waterfall-space-between="24"`.
-6. Add next/prev buttons with `waterfall-el`.
+5. Set `wtf-slides-per-view="3"` and `wtf-space-between="24"`.
+6. Add next/prev buttons with `wtf-el`.
 7. Add pagination.
 8. Make it responsive with breakpoint attributes.
 9. Turn it into a Webflow component.
@@ -51,7 +51,7 @@ End-to-end build in the Designer, ~10 steps, with a screenshot per step:
 ### 1.4 Anatomy of a Waterfall
 
 - Annotated diagram of the markup: wrapper → `.swiper` → `.swiper-wrapper` → `.swiper-slide`, with optional elements alongside.
-- Why the extra `[waterfall]` wrapper exists (settings holder + scope boundary for controls).
+- Why the extra `[wtf-instance]` wrapper exists (settings holder + scope boundary for controls).
 - The name: unique per slider, used for linking (thumbs, controller) and targeting (slide manipulation).
 - Initialization timing: `DOMContentLoaded`.
 
@@ -63,15 +63,15 @@ End-to-end build in the Designer, ~10 steps, with a screenshot per step:
 
 Promote the README section and expand it:
 
-- Placement: on the `[waterfall]` wrapper unless stated otherwise.
-- Naming convention: Swiper param → kebab-case → `waterfall-` prefix; grouped params include the group name (`freeMode.enabled` → `waterfall-free-mode-enabled`).
+- Placement: on the `[wtf-instance]` wrapper unless stated otherwise.
+- Naming convention: Swiper param → kebab-case → `wtf-` prefix; grouped params include the group name (`freeMode.enabled` → `wtf-free-mode-enabled`).
 - Value types: `boolean` must be literal `true`/`false`; `number` has no units; `string` is trimmed.
 - Defaults: omitting an attribute = the Swiper default.
 - **New:** what happens with an invalid value (silently ignored) and how to notice.
 
-### 2.2 Elements (`waterfall-el`)
+### 2.2 Elements (`wtf-el`)
 
-- The scoping rule: elements must live inside their own `[waterfall]` wrapper.
+- The scoping rule: elements must live inside their own `[wtf-instance]` wrapper.
 - Table of the 10 documented element values (`src/lib/elements.ts` exports 12; two are unused — see the audit).
 - Template elements explained — `pagination-bullet` and `scrollbar-drag` donate their tag and classes rather than being used directly. This is the most non-obvious concept in the library and deserves its own diagram.
 
@@ -82,12 +82,12 @@ Promote the README section and expand it:
 - Which Swiper CSS ships bundled and what it already does for you.
 - Styling slides in Webflow vs. styling Swiper's generated elements.
 - The state classes designers can target: `swiper-slide-active`, `-next`, `-prev`, `-visible`, `-fully-visible`.
-- Overriding class names (`waterfall-slide-class` et al.) and when not to.
+- Overriding class names (`wtf-slide-class` et al.) and when not to.
 - Common layout traps: slide height, overflow/clipping, `space-between` vs. Webflow margins.
 
 ### 2.4 Debugging
 
-- `waterfall-debug-mode="true"`: what it prints (generated config, elements found, linking).
+- `wtf-debug-mode="true"`: what it prints (generated config, elements found, linking).
 - Reading the output to answer "why isn't this setting applying?"
 
 ---
@@ -191,7 +191,7 @@ The highest-value new material; nothing like it exists today.
 
 ### 5.2 Callbacks
 
-- `waterfall-callback-slide-change` and the global-function pattern.
+- `wtf-callback-slide-change` and the global-function pattern.
 - The callback payload, and `SlideChangeCallbackParams` for TypeScript.
 
 ### 5.3 npm and the attributes subpath
@@ -215,7 +215,7 @@ Generated or copied from the README so there is exactly one source of truth.
 
 ### 6.2 Element reference
 
-The `waterfall-el` table, generated from the same data file.
+The `wtf-el` table, generated from the same data file.
 
 ### 6.3 Not supported
 
@@ -248,7 +248,7 @@ Symptom-first, since that is how people arrive:
 - Links inside slides not clickable.
 - Two sliders controlling each other.
 
-Each entry: symptom → cause → fix, with `waterfall-debug-mode` as the first diagnostic step.
+Each entry: symptom → cause → fix, with `wtf-debug-mode` as the first diagnostic step.
 
 ### 7.2 FAQ
 

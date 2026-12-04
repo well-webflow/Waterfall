@@ -6,7 +6,7 @@ export function printDebug(debug: boolean, str: string, el: unknown) {
   console.log(`${str}:`, el);
 }
 
-// Classes on a `waterfall-el` template element, donated to the Swiper part it stands in for.
+// Classes on a `wtf-el` template element, donated to the Swiper part it stands in for.
 export function getDonatedClasses(el: HTMLElement | null | undefined): string | undefined {
   return el?.getAttribute("class")?.trim() || undefined;
 }
@@ -135,7 +135,7 @@ export function getWaterfallsByName(waterfalls: Waterfall[], selector: string, d
 }
 
 export function fixWebflowCMSListARIARole() {
-  document.querySelectorAll('[waterfall] .swiper-wrapper[role="list"]').forEach((wrapper) => {
+  document.querySelectorAll('[wtf-instance] .swiper-wrapper[role="list"]').forEach((wrapper) => {
     wrapper.removeAttribute("role");
   });
 }

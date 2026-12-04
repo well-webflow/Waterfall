@@ -1,4 +1,4 @@
-export declare const ATTR_WATERFALL_ELEMENT = "waterfall-el";
+export declare const ATTR_WATERFALL_ELEMENT = "wtf-el";
 export declare const EL_PAGINATION = "pagination";
 export declare const EL_PAGINATION_BULLET = "pagination-bullet";
 export declare const EL_PAGINATION_BULLET_ACTIVE = "pagination-bullet-active";

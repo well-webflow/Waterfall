@@ -345,12 +345,12 @@
         <p>A classic slider with previous/next navigation buttons, continuous loop, and autoplay.</p>
 
         <div
-          waterfall="basic-slider"
-          waterfall-navigation-enabled="true"
-          waterfall-loop="true"
-          waterfall-autoplay="true"
-          waterfall-autoplay-delay="3000"
-          waterfall-speed="600"
+          wtf-instance="basic-slider"
+          wtf-navigation-enabled="true"
+          wtf-loop="true"
+          wtf-autoplay="true"
+          wtf-autoplay-delay="3000"
+          wtf-speed="600"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -360,14 +360,14 @@
               <div class="swiper-slide">Slide 4</div>
               <div class="swiper-slide">Slide 5</div>
             </div>
-            <div class="swiper-button-prev" waterfall-el="navigation-prev"></div>
-            <div class="swiper-button-next" waterfall-el="navigation-next"></div>
+            <div class="swiper-button-prev" wtf-el="navigation-prev"></div>
+            <div class="swiper-button-next" wtf-el="navigation-next"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="basic-slider" waterfall-navigation-enabled="true" waterfall-loop="true"
-          waterfall-autoplay="true" waterfall-autoplay-delay="3000"&gt;
+          &lt;div wtf-instance="basic-slider" wtf-navigation-enabled="true" wtf-loop="true"
+          wtf-autoplay="true" wtf-autoplay-delay="3000"&gt;
         </div>
       </div>
 
@@ -381,11 +381,11 @@
         <p>Navigate between slides using clickable pagination bullets with dynamic highlighting.</p>
 
         <div
-          waterfall="pagination-slider"
-          waterfall-pagination-enabled="true"
-          waterfall-pagination-clickable="true"
-          waterfall-pagination-dynamic-bullets="true"
-          waterfall-speed="800"
+          wtf-instance="pagination-slider"
+          wtf-pagination-enabled="true"
+          wtf-pagination-clickable="true"
+          wtf-pagination-dynamic-bullets="true"
+          wtf-speed="800"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -397,13 +397,13 @@
               <div class="swiper-slide">Slide 6</div>
               <div class="swiper-slide">Slide 7</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="pagination-slider" waterfall-pagination-enabled="true"
-          waterfall-pagination-clickable="true" waterfall-pagination-dynamic-bullets="true"&gt;
+          &lt;div wtf-instance="pagination-slider" wtf-pagination-enabled="true"
+          wtf-pagination-clickable="true" wtf-pagination-dynamic-bullets="true"&gt;
         </div>
       </div>
 
@@ -417,11 +417,11 @@
         <p>Visual progress bar showing your position in the slider.</p>
 
         <div
-          waterfall="progressbar-slider"
-          waterfall-pagination-enabled="true"
-          waterfall-pagination-type="progressbar"
-          waterfall-autoplay="true"
-          waterfall-autoplay-delay="2500"
+          wtf-instance="progressbar-slider"
+          wtf-pagination-enabled="true"
+          wtf-pagination-type="progressbar"
+          wtf-autoplay="true"
+          wtf-autoplay-delay="2500"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -430,13 +430,13 @@
               <div class="swiper-slide">Slide 3</div>
               <div class="swiper-slide">Slide 4</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="progressbar-slider" waterfall-pagination-type="progressbar"
-          waterfall-autoplay="true"&gt;
+          &lt;div wtf-instance="progressbar-slider" wtf-pagination-type="progressbar"
+          wtf-autoplay="true"&gt;
         </div>
       </div>
 
@@ -450,14 +450,14 @@
         <p>Display multiple slides at once with responsive breakpoints.</p>
 
         <div
-          waterfall="multi-slide"
-          waterfall-slides-per-view="3"
-          waterfall-space-between="30"
-          waterfall-slides-per-view-tablet="2"
-          waterfall-space-between-tablet="20"
-          waterfall-slides-per-view-mobile-large="1"
-          waterfall-space-between-mobile-large="10"
-          waterfall-pagination-enabled="true"
+          wtf-instance="multi-slide"
+          wtf-slides-per-view="3"
+          wtf-space-between="30"
+          wtf-slides-per-view-tablet="2"
+          wtf-space-between-tablet="20"
+          wtf-slides-per-view-mobile-large="1"
+          wtf-space-between-mobile-large="10"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -468,13 +468,13 @@
               <div class="swiper-slide">Slide 5</div>
               <div class="swiper-slide">Slide 6</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="multi-slide" waterfall-slides-per-view="3" waterfall-space-between="30"
-          waterfall-slides-per-view-tablet="2"&gt;
+          &lt;div wtf-instance="multi-slide" wtf-slides-per-view="3" wtf-space-between="30"
+          wtf-slides-per-view-tablet="2"&gt;
         </div>
       </div>
 
@@ -485,12 +485,12 @@
         <p>Keep the active slide centered with smooth infinite scrolling.</p>
 
         <div
-          waterfall="centered-slider"
-          waterfall-centered-slides="true"
-          waterfall-slides-per-view="2.5"
-          waterfall-space-between="20"
-          waterfall-loop="true"
-          waterfall-pagination-enabled="true"
+          wtf-instance="centered-slider"
+          wtf-centered-slides="true"
+          wtf-slides-per-view="2.5"
+          wtf-space-between="20"
+          wtf-loop="true"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -500,13 +500,13 @@
               <div class="swiper-slide">Slide 4</div>
               <div class="swiper-slide">Slide 5</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="centered-slider" waterfall-centered-slides="true" waterfall-slides-per-view="2.5"
-          waterfall-loop="true"&gt;
+          &lt;div wtf-instance="centered-slider" wtf-centered-slides="true" wtf-slides-per-view="2.5"
+          wtf-loop="true"&gt;
         </div>
       </div>
 
@@ -520,12 +520,12 @@
         <p>Smooth crossfade transition between slides.</p>
 
         <div
-          waterfall="fade-slider"
-          waterfall-effect="fade"
-          waterfall-fade-effect-mode="cross-fade"
-          waterfall-autoplay="true"
-          waterfall-autoplay-delay="2000"
-          waterfall-pagination-enabled="true"
+          wtf-instance="fade-slider"
+          wtf-effect="fade"
+          wtf-fade-effect-mode="cross-fade"
+          wtf-autoplay="true"
+          wtf-autoplay-delay="2000"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -534,13 +534,13 @@
               <div class="swiper-slide">Fade Slide 3</div>
               <div class="swiper-slide">Fade Slide 4</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="fade-slider" waterfall-effect="fade" waterfall-fade-effect-mode="cross-fade"
-          waterfall-autoplay="true"&gt;
+          &lt;div wtf-instance="fade-slider" wtf-effect="fade" wtf-fade-effect-mode="cross-fade"
+          wtf-autoplay="true"&gt;
         </div>
       </div>
 
@@ -554,12 +554,12 @@
         <p>3D cube rotation effect for dramatic transitions.</p>
 
         <div
-          waterfall="cube-slider"
-          waterfall-effect="cube"
-          waterfall-cube-effect-shadow="true"
-          waterfall-cube-effect-slide-shadows="true"
-          waterfall-speed="1000"
-          waterfall-pagination-enabled="true"
+          wtf-instance="cube-slider"
+          wtf-effect="cube"
+          wtf-cube-effect-shadow="true"
+          wtf-cube-effect-slide-shadows="true"
+          wtf-speed="1000"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -568,13 +568,13 @@
               <div class="swiper-slide">Cube 3</div>
               <div class="swiper-slide">Cube 4</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="cube-slider" waterfall-effect="cube" waterfall-cube-effect-shadow="true"
-          waterfall-cube-effect-slide-shadows="true"&gt;
+          &lt;div wtf-instance="cube-slider" wtf-effect="cube" wtf-cube-effect-shadow="true"
+          wtf-cube-effect-slide-shadows="true"&gt;
         </div>
       </div>
 
@@ -588,16 +588,16 @@
         <p>Album cover-style 3D carousel with depth and rotation.</p>
 
         <div
-          waterfall="coverflow-slider"
-          waterfall-effect="coverflow"
-          waterfall-coverflow-effect-rotate="50"
-          waterfall-coverflow-effect-stretch="0"
-          waterfall-coverflow-effect-depth="100"
-          waterfall-coverflow-effect-modifier="1"
-          waterfall-coverflow-effect-slide-shadows="true"
-          waterfall-centered-slides="true"
-          waterfall-slides-per-view="3"
-          waterfall-pagination-enabled="true"
+          wtf-instance="coverflow-slider"
+          wtf-effect="coverflow"
+          wtf-coverflow-effect-rotate="50"
+          wtf-coverflow-effect-stretch="0"
+          wtf-coverflow-effect-depth="100"
+          wtf-coverflow-effect-modifier="1"
+          wtf-coverflow-effect-slide-shadows="true"
+          wtf-centered-slides="true"
+          wtf-slides-per-view="3"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -607,13 +607,13 @@
               <div class="swiper-slide">Cover 4</div>
               <div class="swiper-slide">Cover 5</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="coverflow-slider" waterfall-effect="coverflow" waterfall-centered-slides="true"
-          waterfall-slides-per-view="3"&gt;
+          &lt;div wtf-instance="coverflow-slider" wtf-effect="coverflow" wtf-centered-slides="true"
+          wtf-slides-per-view="3"&gt;
         </div>
       </div>
 
@@ -624,12 +624,12 @@
         <p>Display slides in a grid with multiple rows.</p>
 
         <div
-          waterfall="grid-slider"
-          waterfall-slides-per-view="3"
-          waterfall-grid-rows="3"
-          waterfall-grid-fill="row"
-          waterfall-space-between="20"
-          waterfall-pagination-enabled="true"
+          wtf-instance="grid-slider"
+          wtf-slides-per-view="3"
+          wtf-grid-rows="3"
+          wtf-grid-fill="row"
+          wtf-space-between="20"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -643,13 +643,13 @@
               <div class="swiper-slide">Grid 8</div>
               <div class="swiper-slide">Grid 9</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="grid-slider" waterfall-slides-per-view="3" waterfall-grid-rows="3"
-          waterfall-grid-fill="row"&gt;
+          &lt;div wtf-instance="grid-slider" wtf-slides-per-view="3" wtf-grid-rows="3"
+          wtf-grid-fill="row"&gt;
         </div>
       </div>
 
@@ -663,12 +663,12 @@
         <p>Scroll vertically with mousewheel and keyboard support.</p>
 
         <div
-          waterfall="vertical-slider"
-          waterfall-direction="vertical"
-          waterfall-mousewheel-enabled="true"
-          waterfall-keyboard-enabled="true"
-          waterfall-pagination-enabled="true"
-          waterfall-slides-per-view="1"
+          wtf-instance="vertical-slider"
+          wtf-direction="vertical"
+          wtf-mousewheel-enabled="true"
+          wtf-keyboard-enabled="true"
+          wtf-pagination-enabled="true"
+          wtf-slides-per-view="1"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -678,13 +678,13 @@
               <div class="swiper-slide">Vertical 4</div>
               <div class="swiper-slide">Vertical 5</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="vertical-slider" waterfall-direction="vertical" waterfall-mousewheel-enabled="true"
-          waterfall-keyboard-enabled="true"&gt;
+          &lt;div wtf-instance="vertical-slider" wtf-direction="vertical" wtf-mousewheel-enabled="true"
+          wtf-keyboard-enabled="true"&gt;
         </div>
       </div>
 
@@ -695,12 +695,12 @@
         <p>Scroll freely with physics-based momentum. Drag and release!</p>
 
         <div
-          waterfall="freemode-slider"
-          waterfall-free-mode-enabled="true"
-          waterfall-free-mode-momentum="true"
-          waterfall-free-mode-sticky="false"
-          waterfall-slides-per-view="auto"
-          waterfall-space-between="20"
+          wtf-instance="freemode-slider"
+          wtf-free-mode-enabled="true"
+          wtf-free-mode-momentum="true"
+          wtf-free-mode-sticky="false"
+          wtf-slides-per-view="auto"
+          wtf-space-between="20"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -715,7 +715,7 @@
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="freemode-slider" waterfall-free-mode-enabled="true" waterfall-free-mode-momentum="true"&gt;
+          &lt;div wtf-instance="freemode-slider" wtf-free-mode-enabled="true" wtf-free-mode-momentum="true"&gt;
         </div>
       </div>
 
@@ -726,11 +726,11 @@
         <p>Navigate using a draggable scrollbar.</p>
 
         <div
-          waterfall="scrollbar-slider"
-          waterfall-scrollbar-enabled="true"
-          waterfall-scrollbar-draggable="true"
-          waterfall-slides-per-view="3"
-          waterfall-space-between="20"
+          wtf-instance="scrollbar-slider"
+          wtf-scrollbar-enabled="true"
+          wtf-scrollbar-draggable="true"
+          wtf-slides-per-view="3"
+          wtf-space-between="20"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -742,13 +742,13 @@
               <div class="swiper-slide">Scroll 6</div>
               <div class="swiper-slide">Scroll 7</div>
             </div>
-            <div class="swiper-scrollbar" waterfall-el="scrollbar"></div>
+            <div class="swiper-scrollbar" wtf-el="scrollbar"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="scrollbar-slider" waterfall-scrollbar-enabled="true"
-          waterfall-scrollbar-draggable="true"&gt;
+          &lt;div wtf-instance="scrollbar-slider" wtf-scrollbar-enabled="true"
+          wtf-scrollbar-draggable="true"&gt;
         </div>
       </div>
 
@@ -762,7 +762,7 @@
         <p>Main slider controlled by thumbnail navigation below.</p>
 
         <!-- Main Slider -->
-        <div waterfall="thumbs-main" waterfall-thumbs-swiper="thumbs-nav" waterfall-space-between="10">
+        <div wtf-instance="thumbs-main" wtf-thumbs-swiper="thumbs-nav" wtf-space-between="10">
           <div class="swiper swiper-main">
             <div class="swiper-wrapper">
               <div class="swiper-slide">Gallery 1</div>
@@ -776,11 +776,11 @@
 
         <!-- Thumbnail Navigation -->
         <div
-          waterfall="thumbs-nav"
-          waterfall-slides-per-view="5"
-          waterfall-space-between="10"
-          waterfall-free-mode-enabled="true"
-          waterfall-watch-slides-progress="true"
+          wtf-instance="thumbs-nav"
+          wtf-slides-per-view="5"
+          wtf-space-between="10"
+          wtf-free-mode-enabled="true"
+          wtf-watch-slides-progress="true"
         >
           <div class="swiper swiper-thumbs">
             <div class="swiper-wrapper">
@@ -794,8 +794,8 @@
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="thumbs-main" waterfall-thumbs-swiper="thumbs-nav"&gt; &lt;div waterfall="thumbs-nav"
-          waterfall-watch-slides-progress="true"&gt;
+          &lt;div wtf-instance="thumbs-main" wtf-thumbs-swiper="thumbs-nav"&gt; &lt;div wtf-instance="thumbs-nav"
+          wtf-watch-slides-progress="true"&gt;
         </div>
       </div>
 
@@ -805,15 +805,15 @@
         <p><span class="feature-badge">Parallax</span><span class="feature-badge">Multi-layer</span></p>
         <p>
           Create depth with parallax scrolling elements at different speeds. Switch it on with
-          <code>waterfall-parallax-enabled="true"</code>, then give the elements you want to move a
+          <code>wtf-parallax-enabled="true"</code>, then give the elements you want to move a
           <code>data-swiper-parallax</code> value.
         </p>
 
         <div
-          waterfall="parallax-slider"
-          waterfall-parallax-enabled="true"
-          waterfall-speed="800"
-          waterfall-pagination-enabled="true"
+          wtf-instance="parallax-slider"
+          wtf-parallax-enabled="true"
+          wtf-speed="800"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -836,12 +836,12 @@
                 </div>
               </div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="parallax-slider" waterfall-parallax-enabled="true"&gt; &lt;div
+          &lt;div wtf-instance="parallax-slider" wtf-parallax-enabled="true"&gt; &lt;div
           data-swiper-parallax="-300"&gt;Title&lt;/div&gt;
         </div>
       </div>
@@ -853,10 +853,10 @@
         <p>Slides sync with URL hash for bookmarkable navigation.</p>
 
         <div
-          waterfall="hash-slider"
-          waterfall-hash-navigation-watch-state="true"
-          waterfall-pagination-enabled="true"
-          waterfall-navigation-enabled="true"
+          wtf-instance="hash-slider"
+          wtf-hash-navigation-watch-state="true"
+          wtf-pagination-enabled="true"
+          wtf-navigation-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -865,14 +865,14 @@
               <div class="swiper-slide" data-hash="slide3">Hash Slide 3</div>
               <div class="swiper-slide" data-hash="slide4">Hash Slide 4</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
-            <div class="swiper-button-prev" waterfall-el="navigation-prev"></div>
-            <div class="swiper-button-next" waterfall-el="navigation-next"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
+            <div class="swiper-button-prev" wtf-el="navigation-prev"></div>
+            <div class="swiper-button-next" wtf-el="navigation-next"></div>
           </div>
         </div>
 
         <div class="code-snippet">
-          &lt;div waterfall="hash-slider" waterfall-hash-navigation-watch-state="true"&gt; &lt;div class="swiper-slide"
+          &lt;div wtf-instance="hash-slider" wtf-hash-navigation-watch-state="true"&gt; &lt;div class="swiper-slide"
           data-hash="slide1"&gt;Content&lt;/div&gt;
         </div>
       </div>
@@ -891,14 +891,14 @@
         </p>
 
         <div
-          waterfall="marquee-slider"
-          waterfall-autoplay="true"
-          waterfall-smooth-autoplay="true"
-          waterfall-autoplay-pause-on-mouse-enter="true"
-          waterfall-loop="true"
-          waterfall-speed="12000"
-          waterfall-slides-per-view="3"
-          waterfall-space-between="20"
+          wtf-instance="marquee-slider"
+          wtf-autoplay="true"
+          wtf-smooth-autoplay="true"
+          wtf-autoplay-pause-on-mouse-enter="true"
+          wtf-loop="true"
+          wtf-speed="12000"
+          wtf-slides-per-view="3"
+          wtf-space-between="20"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -917,8 +917,8 @@
         </p>
 
         <div class="code-snippet">
-          &lt;div waterfall="marquee-slider" waterfall-autoplay="true" waterfall-smooth-autoplay="true"
-          waterfall-autoplay-pause-on-mouse-enter="true" waterfall-loop="true" waterfall-speed="12000"&gt;
+          &lt;div wtf-instance="marquee-slider" wtf-autoplay="true" wtf-smooth-autoplay="true"
+          wtf-autoplay-pause-on-mouse-enter="true" wtf-loop="true" wtf-speed="12000"&gt;
         </div>
       </div>
 
@@ -931,22 +931,22 @@
         </p>
         <p>
           A play/pause toggle for an autoplaying slider. There is no attribute switching it on &mdash; the three
-          <code>waterfall-el</code> elements below (<code>autoplay-control</code>, plus an
+          <code>wtf-el</code> elements below (<code>autoplay-control</code>, plus an
           <code>autoplay-control-pause</code> and an <code>autoplay-control-play</code> label) are the whole setup, and
           the library shows whichever label matches the current state. All three are required; leave one out and the
           control does nothing.
         </p>
 
         <div
-          waterfall="control-slider"
-          waterfall-autoplay="true"
-          waterfall-autoplay-delay="1800"
-          waterfall-autoplay-control-default-state="playing"
-          waterfall-loop="true"
-          waterfall-speed="600"
-          waterfall-slides-per-view="3"
-          waterfall-space-between="20"
-          waterfall-pagination-enabled="true"
+          wtf-instance="control-slider"
+          wtf-autoplay="true"
+          wtf-autoplay-delay="1800"
+          wtf-autoplay-control-default-state="playing"
+          wtf-loop="true"
+          wtf-speed="600"
+          wtf-slides-per-view="3"
+          wtf-space-between="20"
+          wtf-pagination-enabled="true"
         >
           <div class="swiper">
             <div class="swiper-wrapper">
@@ -957,12 +957,12 @@
               <div class="swiper-slide">Slide 5</div>
               <div class="swiper-slide">Slide 6</div>
             </div>
-            <div class="swiper-pagination" waterfall-el="pagination"></div>
+            <div class="swiper-pagination" wtf-el="pagination"></div>
           </div>
 
-          <button class="autoplay-control" waterfall-el="autoplay-control" type="button" aria-label="Toggle autoplay">
-            <span waterfall-el="autoplay-control-pause">&#9208;&nbsp; Pause</span>
-            <span waterfall-el="autoplay-control-play">&#9654;&nbsp; Play</span>
+          <button class="autoplay-control" wtf-el="autoplay-control" type="button" aria-label="Toggle autoplay">
+            <span wtf-el="autoplay-control-pause">&#9208;&nbsp; Pause</span>
+            <span wtf-el="autoplay-control-play">&#9654;&nbsp; Play</span>
           </button>
         </div>
 
@@ -971,9 +971,9 @@
         </p>
 
         <div class="code-snippet">
-          &lt;div waterfall="control-slider" waterfall-autoplay="true" waterfall-autoplay-delay="1800"&gt; &lt;button
-          waterfall-el="autoplay-control"&gt; &lt;span waterfall-el="autoplay-control-pause"&gt;Pause&lt;/span&gt;
-          &lt;span waterfall-el="autoplay-control-play"&gt;Play&lt;/span&gt; &lt;/button&gt;
+          &lt;div wtf-instance="control-slider" wtf-autoplay="true" wtf-autoplay-delay="1800"&gt; &lt;button
+          wtf-el="autoplay-control"&gt; &lt;span wtf-el="autoplay-control-pause"&gt;Pause&lt;/span&gt;
+          &lt;span wtf-el="autoplay-control-play"&gt;Play&lt;/span&gt; &lt;/button&gt;
         </div>
       </div>
 
