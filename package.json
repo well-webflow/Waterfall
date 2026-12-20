@@ -1,6 +1,6 @@
 {
   "name": "well-waterfall",
-  "version": "1.7.0",
+  "version": "1.7.1",
   "description": "Create Swipers in Webflow with attributes",
   "type": "module",
   "main": "./dist/well-waterfall.umd.js",
@@ -14,6 +14,7 @@
       "import": "./dist/well-waterfall.es.js",
       "default": "./dist/well-waterfall.umd.js"
     },
+    "./well-waterfall.css": "./dist/well-waterfall.css",
     "./attributes": {
       "types": "./dist/attributes.d.ts",
       "import": "./dist/attributes.js"
@@ -53,7 +54,6 @@
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^7.1.2",
-    "vite-plugin-css-injected-by-js": "^3.5.2",
     "vite-plugin-dts": "^4.5.4"
   },
   "allowScripts": {

@@ -9,7 +9,7 @@ Waterfall is a free-forever JavaScript library for Webflow that lets you build [
 3.  **Full Documentation.** Every attribute is listed below, and each setting is explained directly in the Wellspring App.
 4.  **Turn Swipers into Components.** After creating a swiper, you can turn it into a Webflow component for reuse.
 
-Current version: **v<!-- version -->1.7.0<!-- /version -->** · Bundled SwiperJS: **<!-- swiper-version -->14.4.0<!-- /swiper-version -->**
+Current version: **v<!-- version -->1.7.1<!-- /version -->** · Bundled SwiperJS: **<!-- swiper-version -->14.4.0<!-- /swiper-version -->**
 
 ## Table of contents
 
@@ -66,7 +66,7 @@ Use the Wellspring App to install the code onto your site. If you are installing
 **Specific Version (Stable - Recommended)**
 
 ```html
-<script type="module" src="https://cdn.jsdelivr.net/npm/well-waterfall@1.7.0"></script>
+<script type="module" src="https://cdn.jsdelivr.net/npm/well-waterfall@1.7.1"></script>
 ```
 
 **Latest Version**
@@ -86,6 +86,8 @@ To use the attribute and element names in your own tools without loading Swiper 
 ```js
 import { ATTR_WATERFALL, EL_NAVIGATION_NEXT, breakpointAttr } from "well-waterfall/attributes";
 ```
+
+Swiper's CSS ships as a separate file, `dist/well-waterfall.css`, rather than being written into the page from the script, so Waterfall works on sites with a strict Content Security Policy. The script links it for you, with an `integrity` hash, from next to the script, or from jsDelivr at the same version when it cannot tell where it was loaded from. If you link the stylesheet yourself (a `<link rel="stylesheet">` whose URL contains `well-waterfall.css`), Waterfall uses yours. With npm, import it from `well-waterfall/well-waterfall.css`.
 
 Once loaded, the console prints `🚿 Hello from Wellspring Waterfall (vX.Y.Z)`, so you can confirm which version is running.
 

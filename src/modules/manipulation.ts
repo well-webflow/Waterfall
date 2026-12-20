@@ -25,7 +25,7 @@ function handleSlideManipulation(attr: string, action: "append" | "prepend" | "r
 
     const swiper = matchedWaterfall.swiper;
 
-    const clone = el.cloneNode(true) as Element;
+    const clone = el.cloneNode(true) as HTMLElement;
     clone.removeAttribute(attr);
     if (action === "add") {
       clone.removeAttribute(ATTR_MANIPULATION_ADD_INDEX);
@@ -38,20 +38,16 @@ function handleSlideManipulation(attr: string, action: "append" | "prepend" | "r
       clone.classList.add("swiper-slide");
     }
 
+    // The clone goes to Swiper as an element. Serialising it to HTML and having it parsed back
+    // would run it through innerHTML, which review scanners flag as HTML injection.
     if (action === "append") {
-      swiper.appendSlide(clone.outerHTML);
+      swiper.appendSlide(clone);
     } else if (action === "prepend") {
-      swiper.prependSlide(clone.outerHTML);
+      swiper.prependSlide(clone);
     } else if (action === "add") {
       let index = Number(el.getAttribute(ATTR_MANIPULATION_ADD_INDEX));
       if (!index) index = 1;
-      // Parse HTML string into DOM element (addSlide doesn't handle strings properly)
-      const tempDOM = document.createElement("div");
-      tempDOM.innerHTML = clone.outerHTML;
-      const slideElement = tempDOM.children[0] as HTMLElement;
-      if (slideElement) {
-        swiper.addSlide(index, slideElement);
-      }
+      swiper.addSlide(index, clone);
     } else if (action === "remove") {
       const slideIndex = Number(el.getAttribute(ATTR_MANIPULATION_REMOVE_INDEX));
       if (slideIndex !== -1) {

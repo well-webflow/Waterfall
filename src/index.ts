@@ -33,10 +33,14 @@ import { initAutoplayControl } from "./modules/autoplayControl";
 import { initSmoothAutoplayHover } from "./modules/smoothAutoplayHover";
 
 import { ATTR_WATERFALL, ATTR_DEBUG_MODE, ATTR_THUMBS_SWIPER, ATTR_CONTROLLER_CONTROL } from "./lib/attributes";
+import { linkStylesheet } from "./lib/stylesheet";
 
 export * from "./lib/attributes";
 export * from "./lib/elements";
 export type { SlideChangeCallbackParams } from "./modules/callbacks";
+
+// Straight away rather than on DOMContentLoaded, so the styles are on their way before sliders start.
+linkStylesheet();
 
 console.log(
   `🚿 Hello from Wellspring Waterfall (v${APP_VERSION}). To learn more, visit https://heywellspring.com/apps/waterfall`,
