@@ -1,6 +1,6 @@
 {
   "name": "well-waterfall",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Create Swipers in Webflow with attributes",
   "type": "module",
   "main": "./dist/well-waterfall.umd.js",

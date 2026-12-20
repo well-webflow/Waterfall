@@ -5349,7 +5349,7 @@ function _l(e, t) {
 }
 const at = "well-waterfall.css", bt = "sha256-5FVTiR06ZHfQse5wT5wKAEANfGpgUVO82bDItJrfX+U=", Ke = document.currentScript?.src;
 function xl() {
-  return Ke && /\/well-waterfall\.(umd|es)\.js([?#]|$)/.test(Ke) ? new URL(at, Ke).href : `https://cdn.jsdelivr.net/npm/well-waterfall@1.7.1/dist/${at}`;
+  return Ke && /\/well-waterfall\.(umd|es)\.js([?#]|$)/.test(Ke) ? new URL(at, Ke).href : `https://cdn.jsdelivr.net/npm/well-waterfall@1.7.2/dist/${at}`;
 }
 function Cl() {
   if (document.querySelector(`link[rel~="stylesheet"][href*="${at}"]`)) return;
@@ -5358,7 +5358,7 @@ function Cl() {
 }
 Cl();
 console.log(
-  "🚿 Hello from Wellspring Waterfall (v1.7.1). To learn more, visit https://heywellspring.com/apps/waterfall"
+  "🚿 Hello from Wellspring Waterfall (v1.7.2). To learn more, visit https://heywellspring.com/apps/waterfall"
 );
 const De = [];
 window.waterfalls = De;
