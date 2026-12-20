@@ -5372,7 +5372,7 @@ let _e = 0;
 document.addEventListener("DOMContentLoaded", () => {
   document.querySelectorAll(`[${ce}]`).forEach((e) => {
     e.hasAttribute(st) || e.hasAttribute(tt) || Yt(e, _e++);
-  }), _e = At(`[${ce}][${st}]`, _e), _e = At(`[${ce}][${tt}]`, _e), rl(), Xn();
+  }), _e = At(`[${ce}][${st}]`, _e), _e = At(`[${ce}][${tt}]`, _e), pl(), rl(), Xn();
 });
 function Yt(e, t) {
   {
@@ -5381,7 +5381,7 @@ function Yt(e, t) {
     const n = !!D(e, Un, !1);
     n && console.warn(`Initializing Waterfall: ${s}`);
     const i = {};
-    al(i, e), Ko(i, e), tl(i, e), Uo(i, e, s), Jo(i, e), el(i, e), nl(i, e), Tl(i, e), il(i, e), ol(i, e, De, n), ll(i, e), gl(i, e), hl(i, e), dl(i, e), cl(i, e), fl(i, e, De, n), ul(i, e), vl(i, e), Sl(i, e), ml(i, e), yl(i, e), bl(i, e), El(i, e), pl(), n && console.warn(i);
+    al(i, e), Ko(i, e), tl(i, e), Uo(i, e, s), Jo(i, e), el(i, e), nl(i, e), Tl(i, e), il(i, e), ol(i, e, De, n), ll(i, e), gl(i, e), hl(i, e), dl(i, e), cl(i, e), fl(i, e, De, n), ul(i, e), vl(i, e), Sl(i, e), ml(i, e), yl(i, e), bl(i, e), El(i, e), n && console.warn(i);
     const a = Nt(i), u = e.querySelector(".swiper");
     n && console.log("SWIPER: ", u);
     const d = u?.querySelectorAll(".swiper-slide") || [];

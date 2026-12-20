@@ -70,6 +70,11 @@ document.addEventListener("DOMContentLoaded", () => {
   indexCounter = initAll(`[${ATTR_WATERFALL}][${ATTR_THUMBS_SWIPER}]`, indexCounter);
   indexCounter = initAll(`[${ATTR_WATERFALL}][${ATTR_CONTROLLER_CONTROL}]`, indexCounter);
 
+  // MANIPULATION - Add or remove slides. Once every slider exists: run while a slider was still
+  // being set up, it could only reach sliders created before it, so a page's last (or only)
+  // slider never received its slides.
+  manipulateSlides();
+
   // SLIDE COUNT
   initSlideCount();
 
@@ -112,9 +117,6 @@ function initConfig(el: HTMLElement, index: number) {
     parallaxConfig(swiperConfig, el);
     callbacksConfig(swiperConfig, el);
     advancedConfig(swiperConfig, el);
-
-    // MANIPULATION - Add or remove slides
-    manipulateSlides();
 
     // Clean up the config and debug
     if (debug) console.warn(swiperConfig);
